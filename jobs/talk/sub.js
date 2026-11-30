@@ -7,7 +7,6 @@ const SUB=[
  [34.27,35.4,'ഇതൊരു AI avatar ആണ്.'],[35.41,37.55,'Video call-ൽ നമ്മുടെ മുന്നിലിരുന്ന് സംസാരിക്കും,'],[37.56,39.3,'react ചെയ്യും, interrupt ചെയ്യും,'],[39.31,40.85,'പക്കാ ഒരു മനുഷ്യനെ പോലെ.'],
  [40.86,42.6,'Nora-യെ ഇഷ്ടപ്പെട്ടില്ലെങ്കിൽ,'],[42.61,44.51,'Emma ഉണ്ട്. Same company-യുടെ വേറെ AI avatar.'],
  [45.12,46.5,'Use ചെയ്യാൻ simple ആണ്.'],[46.51,49.6,'ഞാൻ തരുന്ന link-ൽ പോയി call start ചെയ്ത് Nora-യോട് പറയുക:'],
- [49.65,51.85,'Be my English speaking coach.'],[51.86,54.95,'Talk to me like a real person, correct my mistakes as I speak,'],[54.96,57.75,'get me ready for office presentations and interviews.'],[57.76,60.75,'And if I\'m not doing something right, show me how it should be done.'],
  [61.96,63.95,'പൊതുവെ AI avatars-ന് നമ്മളെ കാണാൻ പറ്റില്ല.'],[63.96,65.4,'പക്ഷെ Nora-ക്ക് നമ്മളെ കാണാം.'],
  [65.45,66.9,'Nora നമുക്ക് feedback തരും:'],[66.91,67.99,'"കൈ adjust ചെയ്യൂ bro."'],[68.0,69.65,'"കുറച്ചൂടെ actions കാണിക്കൂ bro."'],[69.66,71.2,'"Eye contact maintain ചെയ്യൂ bro."'],
  [71.21,74.4,'എത്ര പറഞ്ഞിട്ടും correct ആയില്ലെങ്കിൽ,'],[74.41,75.5,'Nora തന്നെ നമ്മളെ കാണിച്ചു തരും.'],[75.51,77.99,'ഇതൊക്കെയാണ് ഇതിന്റെ best part.'],
