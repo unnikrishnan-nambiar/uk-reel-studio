@@ -1,0 +1,16 @@
+const SUB=[
+ [0.3,4.5,'With ChatGPT, I improved my English by 90%. For free.'],[4.94,6.25,'But there\'s one problem.'],
+ [6.8,9.4,'With this English, I gave a presentation at the office.'],[9.45,12.25,'The English was perfect. But no hand actions,'],[12.46,13.95,'and I didn\'t look at anyone.'],
+ [14.2,16.9,'Because I only practised with a voice model.'],[16.95,18.1,'It has no face.'],
+ [18.3,19.35,'This can happen to anyone.'],[19.36,22.4,'In front of your manager, in an interview, meeting someone new,'],[22.41,23.65,'the English is in your head,'],[23.8,27.66,'but you might miss the actions and eye contact a conversation needs.'],
+ [28.0,29.95,'There\'s an AI solution for this.'],[29.96,31.8,'Not ChatGPT. You can\'t use ChatGPT for everything.'],[32.15,34.12,'The tool is called Nora.'],
+ [34.27,35.4,'It\'s an AI avatar.'],[35.41,37.55,'It sits in front of you on a video call and talks,'],[37.56,39.3,'reacts, interrupts,'],[39.31,40.85,'just like a real person.'],
+ [40.86,42.6,'If you don\'t like Nora,'],[42.61,44.51,'there\'s Emma, another avatar from the same company.'],
+ [45.12,46.5,'Using it is simple.'],[46.51,49.6,'Open the link I give you, start a call and tell Nora:'],
+ [61.96,63.95,'Other AI avatars can\'t see you.'],[63.96,65.4,'But Nora can.'],
+ [65.45,66.9,'Nora gives you feedback:'],[66.91,67.99,'"Adjust your hands, bro."'],[68.0,69.65,'"Show more actions, bro."'],[69.66,71.2,'"Keep eye contact, bro."'],
+ [71.21,74.4,'If you still don\'t get it right after all that,'],[74.41,75.5,'Nora shows you how.'],[75.51,77.99,'That\'s the best part.'],
+ [78.36,79.9,'It also has your history,'],[79.91,83.2,'so it gives you a progress report from Day 1 to Day 10.'],[83.21,85.05,'You can see how much you improved.'],
+ [85.1,87.6,'Use this along with ChatGPT,'],[87.61,90.2,'and your confidence and actions improve.'],
+ [90.4,92.4,'For the link and guide, comment TALK.'],[92.41,94.6,'I\'ll send it to your DMs.'],
+ [94.62,95.95,'Send this to your friends.'],[95.96,98.4,'Haven\'t seen the ChatGPT video? Go watch that too.']];

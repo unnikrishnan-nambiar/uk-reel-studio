@@ -104,3 +104,4 @@ jobs/*/snip/
 jobs/privacy/scr/
 jobs/emma/raw/
 jobs/*.log
+jobs/*/snip/raw/
