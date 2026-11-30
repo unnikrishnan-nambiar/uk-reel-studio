@@ -47,8 +47,7 @@ const SEGS=[[0.04, 4.58], [4.94, 6.27], [6.76, 12.25], [12.46, 13.98], [14.17, 1
 function src(t){let b=0;for(const [a,e] of SEGS){const d=e-a;if(t<b+d)return a+(t-b);b+=d}return SEGS[SEGS.length-1][1]}
 // ---------- cues (SOURCE time): [a, b, top word (behind head), bottom word, ui] ----------
 const CUES=[
- [0.0,3.1,'','','k1'],
- [3.1,6.35,'','','h1'],
+ [0.0,6.35,'','','h1'],
  [6.7,9.95,'','','pres'],
  [9.96,14.1,'','','stiff'],
  [14.15,18.15,'','','voice'],
@@ -69,7 +68,7 @@ function cue(s){return CUES.find(c=>s>=c[0]&&s<c[1])}
 const HOOK={h1:'90% better English with ChatGPT.<br>But you can\'t present?'};
 // ---------- subtitles (SOURCE time) ----------
 const SUB=[
- [3.25,4.5,'അതും free ആയിട്ട്.'],[4.94,6.25,'പക്ഷെ ഇതിനൊരു പ്രശ്നമുണ്ട്.'],
+ [0.3,4.5,'ChatGPT വെച്ച് ഞാൻ എന്റെ English 90% improve ചെയ്തു, അതും free ആയിട്ട്.'],[4.94,6.25,'പക്ഷെ ഇതിനൊരു പ്രശ്നമുണ്ട്.'],
  [6.8,9.4,'ഈ English-ഉം കൊണ്ട് ഞാൻ office-ൽ ഒരു presentation ചെയ്തു.'],[9.45,12.25,'English perfect. പക്ഷെ കൈ കൊണ്ട് ഒരു actions-ഉം ഇല്ല,'],[12.46,13.95,'ആരുടെ മുഖത്തും നോക്കിയില്ല.'],
  [14.2,16.9,'കാരണം ഞാൻ practice ചെയ്തതൊക്കെ ഒരു voice model-നോടാണ്.'],[16.95,18.1,'അതിന് മുഖമില്ല.'],
  [18.3,19.35,'ഇത് ആർക്കും സംഭവിക്കാം.'],[19.36,22.4,'Manager-ന്റെ മുന്നിൽ, interview-ൽ, പുതിയ ഒരാളെ കാണുമ്പോൾ,'],[22.41,23.65,'English മനസ്സിലുണ്ടാവും.'],[23.8,27.66,'പക്ഷെ conversation-ന് വേണ്ട actions-ഉം eye contact-ഉം നമ്മൾ miss ചെയ്തേക്കാം.'],
