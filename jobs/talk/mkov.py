@@ -10,5 +10,5 @@ u0=js.index('function win('); u1=js.index('window.setCaps')
 js=js[:u0]+open('icons.js',encoding='utf-8').read()+'\n'+open('logos.js',encoding='utf-8').read()+'\n'+open('helpers.js',encoding='utf-8').read()+open('ui.js',encoding='utf-8').read()+js[u1:]
 js=js.replace("if(c[4]&&!hk)return ui(s,c);else{$('ui').innerHTML='';$('ui').dataset.k=''}","if(c[4])return ui(s,c);$('ui').innerHTML='';$('ui').dataset.k=''")
 assert 'if(c[4])return ui(s,c)' in js
-js=js.replace("setWord(bt,c[3],c[3].length>9?120:160,960)","setWord(bt,c[3],c[3].length>9?110:150,820)").replace("bt.style.top='1180px'","bt.style.top='300px'")
+js=js.replace("setWord(bt,c[3],c[3].length>9?120:160,960)","setWord(bt,c[3],c[3].length>9?110:150,820)")
 open('overlay.html','w',encoding='utf-8').write(head+js); print('ok')
