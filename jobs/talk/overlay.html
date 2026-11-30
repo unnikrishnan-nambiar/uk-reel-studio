@@ -55,7 +55,12 @@ const CUES=[
  [27.95,33.5,'','','notgpt'],
  [33.5,40.85,'','','nora'],
  [40.86,49.6,'','','app'],
- [49.65,60.75,'','','prompt'],
+ [49.65,51.85,'','ENGLISH COACH',''],
+ [51.86,53.25,'','REAL PERSON',''],
+ [53.26,54.95,'','CORRECT ME',''],
+ [54.96,57.75,'','GET ME READY',''],
+ [57.76,59.45,'','NOT RIGHT?',''],
+ [59.46,60.75,'','SHOW ME HOW',''],
  [61.9,65.4,'','','sees'],
  [65.45,72.1,'','','fb'],
  [72.2,78.05,'','','show'],
@@ -69,21 +74,22 @@ function cue(s){return CUES.find(c=>s>=c[0]&&s<c[1])}
 const HOOK={h1:'90% better English with ChatGPT.<br>But you can\'t present?'};
 // ---------- subtitles (SOURCE time) ----------
 const SUB=[
- [0.3,4.5,'With ChatGPT, I improved my English by 90%. For free.'],[4.94,6.25,'But there\'s one problem.'],
- [6.8,9.4,'With this English, I gave a presentation at the office.'],[9.45,12.25,'The English was perfect. But no hand actions,'],[12.46,13.95,'and I didn\'t look at anyone.'],
- [14.2,16.9,'Because I only practised with a voice model.'],[16.95,18.1,'It has no face.'],
- [18.3,19.35,'This can happen to anyone.'],[19.36,22.4,'In front of your manager, in an interview, meeting someone new,'],[22.41,23.65,'the English is in your head,'],[23.8,27.66,'but you might miss the actions and eye contact a conversation needs.'],
- [28.0,29.95,'There\'s an AI solution for this.'],[29.96,31.8,'Not ChatGPT. You can\'t use ChatGPT for everything.'],[32.15,34.12,'The tool is called Nora.'],
- [34.27,35.4,'It\'s an AI avatar.'],[35.41,37.55,'It sits in front of you on a video call and talks,'],[37.56,39.3,'reacts, interrupts,'],[39.31,40.85,'just like a real person.'],
- [40.86,42.6,'If you don\'t like Nora,'],[42.61,44.51,'there\'s Emma, another avatar from the same company.'],
- [45.12,46.5,'Using it is simple.'],[46.51,49.6,'Open the link I give you, start a call and tell Nora:'],
- [61.96,63.95,'Other AI avatars can\'t see you.'],[63.96,65.4,'But Nora can.'],
- [65.45,66.9,'Nora gives you feedback:'],[66.91,67.99,'"Adjust your hands, bro."'],[68.0,69.65,'"Show more actions, bro."'],[69.66,71.2,'"Keep eye contact, bro."'],
- [71.21,74.4,'If you still don\'t get it right after all that,'],[74.41,75.5,'Nora shows you how.'],[75.51,77.99,'That\'s the best part.'],
- [78.36,79.9,'It also has your history,'],[79.91,83.2,'so it gives you a progress report from Day 1 to Day 10.'],[83.21,85.05,'You can see how much you improved.'],
- [85.1,87.6,'Use this along with ChatGPT,'],[87.61,90.2,'and your confidence and actions improve.'],
- [90.4,92.4,'For the link and guide, comment TALK.'],[92.41,94.6,'I\'ll send it to your DMs.'],
- [94.62,95.95,'Send this to your friends.'],[95.96,98.4,'Haven\'t seen the ChatGPT video? Go watch that too.']];
+ [0.3,4.5,'ChatGPT വെച്ച് ഞാൻ എന്റെ English 90% improve ചെയ്തു, അതും free ആയിട്ട്.'],[4.94,6.25,'പക്ഷെ ഇതിനൊരു പ്രശ്നമുണ്ട്.'],
+ [6.8,9.4,'ഈ English-ഉം കൊണ്ട് ഞാൻ office-ൽ ഒരു presentation ചെയ്തു.'],[9.45,12.25,'English perfect. പക്ഷെ കൈ കൊണ്ട് ഒരു actions-ഉം ഇല്ല,'],[12.46,13.95,'ആരുടെ മുഖത്തും നോക്കിയില്ല.'],
+ [14.2,16.9,'കാരണം ഞാൻ practice ചെയ്തതൊക്കെ ഒരു voice model-നോടാണ്.'],[16.95,18.1,'അതിന് മുഖമില്ല.'],
+ [18.3,19.35,'ഇത് ആർക്കും സംഭവിക്കാം.'],[19.36,22.4,'Manager-ന്റെ മുന്നിൽ, interview-ൽ, പുതിയ ഒരാളെ കാണുമ്പോൾ,'],[22.41,23.65,'English മനസ്സിലുണ്ടാവും.'],[23.8,27.66,'പക്ഷെ conversation-ന് വേണ്ട actions-ഉം eye contact-ഉം നമ്മൾ miss ചെയ്തേക്കാം.'],
+ [28.0,29.95,'ഇതിനൊരു AI solution ഉണ്ട്.'],[29.96,31.8,'ChatGPT അല്ല. എല്ലാത്തിനും ChatGPT use ചെയ്താൽ പോരല്ലോ.'],[32.15,34.12,'ആ tool-ന്റെ പേരാണ് Nora.'],
+ [34.27,35.4,'ഇതൊരു AI avatar ആണ്.'],[35.41,37.55,'Video call-ൽ നമ്മുടെ മുന്നിലിരുന്ന് സംസാരിക്കും,'],[37.56,39.3,'react ചെയ്യും, interrupt ചെയ്യും,'],[39.31,40.85,'പക്കാ ഒരു മനുഷ്യനെ പോലെ.'],
+ [40.86,42.6,'Nora-യെ ഇഷ്ടപ്പെട്ടില്ലെങ്കിൽ,'],[42.61,44.51,'Emma ഉണ്ട്. Same company-യുടെ വേറെ AI avatar.'],
+ [45.12,46.5,'Use ചെയ്യാൻ simple ആണ്.'],[46.51,49.6,'ഞാൻ തരുന്ന link-ൽ പോയി call start ചെയ്ത് Nora-യോട് പറയുക:'],
+ [49.65,51.85,'Be my English speaking coach.'],[51.86,54.95,'Talk to me like a real person, correct my mistakes as I speak,'],[54.96,57.75,'get me ready for office presentations and interviews.'],[57.76,60.75,'And if I\'m not doing something right, show me how it should be done.'],
+ [61.96,63.95,'പൊതുവെ AI avatars-ന് നമ്മളെ കാണാൻ പറ്റില്ല.'],[63.96,65.4,'പക്ഷെ Nora-ക്ക് നമ്മളെ കാണാം.'],
+ [65.45,66.9,'Nora നമുക്ക് feedback തരും:'],[66.91,67.99,'"കൈ adjust ചെയ്യൂ bro."'],[68.0,69.65,'"കുറച്ചൂടെ actions കാണിക്കൂ bro."'],[69.66,71.2,'"Eye contact maintain ചെയ്യൂ bro."'],
+ [71.21,74.4,'എത്ര പറഞ്ഞിട്ടും correct ആയില്ലെങ്കിൽ,'],[74.41,75.5,'Nora തന്നെ നമ്മളെ കാണിച്ചു തരും.'],[75.51,77.99,'ഇതൊക്കെയാണ് ഇതിന്റെ best part.'],
+ [78.36,79.9,'ഇതിന് history ഉണ്ട്.'],[79.91,83.2,'അതുകൊണ്ട് Day 1 തൊട്ട് Day 10 വരെയുള്ള progress report തരും.'],[83.21,85.05,'നമ്മൾ എത്ര improve ആയി എന്ന് കാണാം.'],
+ [85.1,87.6,'ChatGPT-യുടെ കൂടെ ഇതുകൂടി use ചെയ്താൽ,'],[87.61,90.2,'നമ്മുടെ confidence-ഉം actions-ഉം improve ആവും.'],
+ [90.4,92.4,'Link-ഉം guide-ഉം വേണമെങ്കിൽ TALK എന്ന് comment ചെയ്യൂ.'],[92.41,94.6,'ഞാൻ DM അയക്കാം.'],
+ [94.62,95.95,'നിങ്ങളുടെ friends-ന് അയച്ചു കൊടുത്തോ.'],[95.96,98.4,'ChatGPT video കാണാത്തവർ, അതും പോയി കണ്ടോ.']];
 
 function subAt(s){return SUB.find(c=>s>=c[0]&&s<c[1])}
 function setSub(s){const el=$('sub');const c=subAt(s);if(!c){el.innerHTML='';el.dataset.k='';return}
@@ -116,29 +122,29 @@ const FS=inner=>`<div class="a fsc" style="inset:0;${FSBG}">${inner}</div>`;
 const CH=(t,bg='#FFD84D',fg='#0d0d0d',id='',st='')=>`<span ${id?`id="${id}"`:''} style="display:inline-block;font:800 40px IN;letter-spacing:.06em;color:${fg};background:${bg};border-radius:999px;padding:14px 30px;box-shadow:0 0 0 5px #0d0d0d,0 10px 24px rgba(0,0,0,.5);${st}">${t}</span>`;
 const PH=(inner,st)=>`<div class="a" style="${st};border-radius:64px;background:#0d0d0d;padding:20px;box-sizing:border-box;box-shadow:0 0 0 4px #2a2a2a,0 18px 44px rgba(0,0,0,.6)"><div style="width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;position:relative">${inner}</div></div>`;
 const PR="Be my English speaking coach. Talk to me like a real person, correct my mistakes as I speak, and get me ready for office presentations and interviews. And if I'm not doing something right, show me how it should be done.";
-const BN={b0:120,b1:136,b2:226,app:121,k:71};
+const BN={b0:120,b1:136,b2:226,app:121,k:90};
 const GP=(inner,st)=>`<div class="a" style="${st};border-radius:34px;background:#fff;color:#0d0d0d;box-shadow:0 0 0 6px #0d0d0d,0 18px 44px rgba(0,0,0,.5);overflow:hidden">${inner}</div>`;
 const OAI=(sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="${LG.openai.d}" fill="#0d0d0d"/></svg>`;
 const OLOGO=(x,y,sz,id='')=>`<g transform="translate(${x},${y})"><g ${id?`id="${id}"`:''} style="transform-box:fill-box;transform-origin:center"><circle r="${sz*.62}" fill="#fff" stroke="#0d0d0d" stroke-width="7"/><g transform="translate(${-sz*.4},${-sz*.4}) scale(${sz*.8/24})"><path d="${LG.openai.d}" fill="#0d0d0d"/></g></g></g>`;
 const VID=(nm,st,r=40,id='')=>`<div class="a vidc" data-n="${nm}" ${id?`id="${id}"`:''} style="${st};border-radius:${r}px;overflow:hidden;box-shadow:0 0 0 7px #0d0d0d,0 22px 50px rgba(0,0,0,.55);background:#555"><img src="snip/${nm}/001.jpg" style="display:block;width:100%"></div>`;
 const CHI=(ic,t,bg,id,st='')=>CH(`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-9px;margin-right:10px">${TI[ic]}</svg>${t}`,bg,'#0d0d0d',id,'opacity:0;font-size:38px;'+st);
 const XM=(x,y,r,id='')=>`<g ${id?`id="${id}"`:''} opacity="0"><path d="M${x-r} ${y-r} L${x+r} ${y+r} M${x+r} ${y-r} L${x-r} ${y+r}" stroke="#0d0d0d" stroke-width="30" stroke-linecap="round"/><path d="M${x-r} ${y-r} L${x+r} ${y+r} M${x+r} ${y-r} L${x-r} ${y+r}" stroke="#ff4b72" stroke-width="16" stroke-linecap="round"/></g>`;
+const W=(t,col,top,sz=46,id='')=>`<div class="a" ${id?`id="${id}"`:''} style="left:60px;right:140px;top:${top}px;text-align:center;font:800 ${sz}px IN;color:${col};-webkit-text-stroke:${Math.round(sz/5)}px #0d0d0d;paint-order:stroke fill;letter-spacing:.02em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));opacity:0">${t}</div>`;
 function ui(s,c){const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
- if(k==='h1'||k==='k2')h=`${VID('k',k==='h1'?'left:70px;top:470px;width:300px':'left:70px;top:190px;width:300px',30)}<div class="a" id="kv" style="left:0px;width:440px;white-space:nowrap;top:${k==='h1'?1060:780}px;text-align:center;opacity:0">${CHI('eye','329K VIEWS','#FFD84D','','opacity:1;font-size:40px')}</div>`;
+ if(k==='h1'||k==='k2')h=`${VID('k','left:270px;top:440px;width:470px',36,'kc')}${W('300K+ VIEWS','#FFD84D',1225,62,'kv')}`;
  if(k==='pres')h=SV(`<g id="pb">${I('presentation',480,150,200,'#FFD84D','','#1b1b22')}</g>${[0,1,2,3].map(i=>`<g id="au${i}" opacity="0">${I('user',210+i*180,360,90,'#fff','','#1b1b22')}</g>`).join('')}`);
- if(k==='stiff')h=`<div class="a" style="left:60px;right:140px;top:200px;display:flex;flex-direction:column;align-items:center;gap:22px">${CHI('circle-check','ENGLISH PERFECT','#45dd6c','s0')}${CHI('hand-stop','NO HAND ACTIONS','#ff4b72','s1')}${CHI('eye-off','NO EYE CONTACT','#ff4b72','s2')}</div>`;
+ if(k==='stiff')h=SV(`<g id="s0" opacity="0">${I('circle-check',160,130,110,'#45dd6c','','#1b1b22')}${TX(160,270,'ENGLISH',38,'#45dd6c')}</g><g id="s1" opacity="0">${I('hand-stop',480,130,110,'#ff4b72','','#1b1b22')}${TX(480,270,'NO ACTIONS',38,'#ff4b72')}</g><g id="s2" opacity="0">${I('eye-off',800,130,110,'#ff4b72','','#1b1b22')}${TX(800,270,'NO EYE CONTACT',38,'#ff4b72')}</g>`);
  if(k==='voice')h=SV(`${OLOGO(300,200,170,'vl')}${[0,1,2,3,4].map(i=>`<rect class="vb" x="${430+i*26}" y="170" width="14" height="60" rx="7" fill="#FFD84D" stroke="#0d0d0d" stroke-width="3"/>`).join('')}${TX(300,400,'VOICE ONLY',40,'#fff')}<g id="nf" opacity="0">${I('user-off',720,200,170,'#ff4b72','','#1b1b22')}${TX(720,400,'NO FACE',44,'#ff4b72')}</g>`);
  if(k==='any')h=SV(`${[['briefcase','MANAGER',19.4],['user','INTERVIEW',20.5],['user-plus','NEW PERSON',21.2]].map(([n,t,tt],i)=>`<g class="an" data-t="${tt}" opacity="0">${I(n,180+i*300,140,120,'#fff','','#1b1b22')}${TX(180+i*300,265,t,36,'#FFD84D')}</g>`).join('')}<g id="hd" opacity="0">${TX(250,400,'ENGLISH ✓',48,'#45dd6c')}</g><g id="ms" opacity="0">${TX(690,400,'ACTIONS ✗  EYES ✗',48,'#ff4b72')}</g>`);
  if(k==='notgpt')h=SV(`${TX(480,90,'AI SOLUTION',56,'#FFD84D','middle','as')}<g id="og" opacity="0">${OLOGO(480,270,170)}</g>${XM(480,270,90,'ox')}${TX(480,450,'NOT CHATGPT',44,'#ff4b72','middle','nc')}`);
- if(k==='nora')h=`${VID('b0','left:300px;top:180px;width:480px',40,'nv')}<div class="a" id="nt" style="left:60px;right:140px;top:640px;text-align:center;opacity:0">${CH('NORA · AI AVATAR','#FFD84D','#0d0d0d','','font-size:42px')}</div><div class="a" style="left:40px;width:250px;top:220px;display:flex;flex-direction:column;align-items:flex-start;gap:20px">${['TALKS','REACTS','INTERRUPTS'].map((t,i)=>CH(t,'#fff','#0d0d0d','nr'+i,'opacity:0;font-size:32px;padding:12px 22px')).join('')}</div>`;
- if(k==='app')h=`${VID('app','left:290px;top:170px;width:440px',36,'av')}<div class="a" id="em" style="left:60px;right:140px;top:720px;text-align:center;opacity:0">${CH('OR EMMA','#FFD84D','#0d0d0d','','font-size:42px')}</div><svg class="a" id="tap" style="left:560px;top:540px;opacity:0;overflow:visible" width="120" height="120" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d0d0d" stroke-width="4">${TI['hand-click']}</g><g stroke="#fff" stroke-width="2">${TI['hand-click']}</g></g></svg>`;
- if(k==='prompt')h=GP(`<div style="display:flex;align-items:center;gap:14px;padding:16px 26px;border-bottom:3px solid #eee"><img src="snip/b0/001.jpg" style="width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #0d0d0d"><span style="font:800 34px IN">Say this to Nora</span></div><div style="padding:18px 28px;font:700 33px/1.3 IN;min-height:300px"><span id="pt"></span><span style="display:inline-block;width:5px;height:38px;background:#FFD84D;vertical-align:-6px"></span></div>`,'left:90px;top:180px;width:820px')+`<div class="a" id="dn" style="left:60px;right:140px;top:690px;text-align:center;opacity:0">${CH('THAT\'S IT','#FFD84D','#0d0d0d','','font-size:42px')}</div>`;
+ if(k==='nora')h=`${VID('b0','left:300px;top:180px;width:480px',40,'nv')}${W('NORA · AI AVATAR','#FFD84D',630,50,'nt')}${SV(`${['TALKS','REACTS','INTERRUPTS'].map((t,i)=>`<g id="nr${i}" opacity="0">${TX(150,110+i*110,t,42,'#fff')}</g>`).join('')}`,'left:20px;top:170px')}`;
+ if(k==='app')h=`${VID('app','left:290px;top:170px;width:440px',36,'av')}${W('OR EMMA','#FFD84D',710,52,'em')}<svg class="a" id="tap" style="left:560px;top:540px;opacity:0;overflow:visible" width="120" height="120" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d0d0d" stroke-width="4">${TI['hand-click']}</g><g stroke="#fff" stroke-width="2">${TI['hand-click']}</g></g></svg>`;
  if(k==='sees')h=SV(`<g id="oa">${I('user',250,190,170,'#9a9aa8','','#1b1b22')}${XM(250,190,70,'ox2')}${TX(250,400,'OTHER AVATARS',36,'#fff')}</g><g id="nb" opacity="0">${I('eye',720,190,170,'#45dd6c','','#1b1b22')}${TX(720,400,'NORA SEES YOU',40,'#45dd6c')}</g>`);
- if(k==='fb')h=`${VID('b2','left:60px;top:190px;width:250px',125)}<div class="a" style="left:340px;top:190px;width:600px;display:flex;flex-direction:column;gap:18px">${[['hand-move','Adjust your hands, bro.',66.95],['hand-finger','Show more actions, bro.',68.07],['eye','Keep eye contact, bro.',69.73]].map(([n,t,tt])=>`<div class="cb" data-t="${tt}" style="opacity:0;align-self:flex-start;display:flex;gap:12px;align-items:center;background:#fff;color:#0d0d0d;border-radius:26px;padding:14px 22px;font:700 34px/1.25 IN;box-shadow:0 0 0 4px #0d0d0d"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${TI[n]}</svg>${t}</div>`).join('')}</div>`;
- if(k==='show')h=`${VID('b1','left:300px;top:180px;width:480px',40)}<div class="a" id="sh" style="left:60px;right:140px;top:640px;text-align:center;opacity:0">${CHI('player-play','SHOWS YOU HOW','#fff','','opacity:1;font-size:40px')}</div><div class="a" id="bp" style="left:60px;right:140px;top:740px;text-align:center;opacity:0">${CH('BEST PART','#FFD84D','#0d0d0d','','font-size:46px')}</div>`;
+ if(k==='fb')h=`${VID('b2','left:60px;top:190px;width:250px',125)}${SV(`${[['hand-move','ADJUST YOUR HANDS',66.95],['hand-finger','MORE ACTIONS',68.07],['eye','KEEP EYE CONTACT',69.73]].map(([n,t,tt],i)=>`<g class="cb" data-t="${tt}" opacity="0">${I(n,330,70+i*120,70,'#FFD84D')}${TX(390,92+i*120,t,44,'#fff','start')}</g>`).join('')}`,'left:0px;top:180px')}`;
+ if(k==='show')h=`${VID('b1','left:300px;top:180px;width:480px',40)}${W('SHOWS YOU HOW','#fff',630,50,'sh')}${W('BEST PART','#FFD84D',710,60,'bp')}`;
  if(k==='prog')h=SV(`${TX(480,60,'PROGRESS REPORT',48,'#FFD84D')}<line x1="120" y1="380" x2="860" y2="380" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>`<rect class="pg" data-h="${60+i*62}" x="${160+i*145}" y="380" width="100" height="0" rx="14" fill="${i==4?'#45dd6c':'#fff'}" stroke="#0d0d0d" stroke-width="6"/>`).join('')}${TX(210,430,'DAY 1',34,'#fff')}${TX(790,430,'DAY 10',34,'#45dd6c')}`);
  if(k==='combo')h=SV(`${OLOGO(260,200,150)}${TX(480,230,'+',140,'#FFD84D')}<image href="snip/b0/001.jpg" x="610" y="105" width="190" height="190" clip-path="circle(95px at 95px 95px)" preserveAspectRatio="xMidYMid slice"/><circle cx="705" cy="200" r="95" fill="none" stroke="#0d0d0d" stroke-width="8"/><g id="cf" opacity="0">${TX(480,410,'CONFIDENCE ↑  ACTIONS ↑',44,'#45dd6c')}</g>`);
- if(k==='cta')h=`<div class="a" id="cbx" style="left:80px;top:300px;width:860px;height:120px;border-radius:999px;background:#fff;box-shadow:0 0 0 6px #0d0d0d,0 14px 34px rgba(0,0,0,.5);display:flex;align-items:center;gap:24px;padding:0 34px;box-sizing:border-box">${LH('instagram',66)}<span id="cmt" style="font:800 56px IN;color:#0d0d0d;letter-spacing:.04em"></span><span id="cur" style="width:5px;height:58px;background:#FF0069"></span><span style="margin-left:auto;font:800 38px IN;color:#FF0069">Post</span></div><div class="a" id="dm" style="left:60px;right:140px;top:470px;text-align:center;opacity:0">${CHI('send','LINK + GUIDE IN DM','#FFD84D','','opacity:1;font-size:40px')}</div>`;
+ if(k==='cta')h=`<div class="a" id="cbx" style="left:80px;top:300px;width:860px;height:120px;border-radius:999px;background:#fff;box-shadow:0 0 0 6px #0d0d0d,0 14px 34px rgba(0,0,0,.5);display:flex;align-items:center;gap:24px;padding:0 34px;box-sizing:border-box">${LH('instagram',66)}<span id="cmt" style="font:800 56px IN;color:#0d0d0d;letter-spacing:.04em"></span><span id="cur" style="width:5px;height:58px;background:#FF0069"></span><span style="margin-left:auto;font:800 38px IN;color:#FF0069">Post</span></div>${W('LINK + GUIDE IN DM','#FFD84D',460,50,'dm')}`;
  if(k==='share')h=SV(`${LO('whatsapp',300,220,150)}${I('send',480,220,90,'#FFD84D','sd')}<g id="fr" opacity="0">${I('users',680,220,130,'#2fd0f2','','#1b1b22')}</g>${TX(480,410,'SEND TO A FRIEND',44,'#fff')}`);
  if(el.dataset.k!==k+a){el.dataset.k=k+a;el.innerHTML=h}
  const out=cl((b-s)/.12);
@@ -154,17 +160,16 @@ function ui(s,c){const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
    else if(nm==='k'){fi=1+Math.min(n-1,Math.floor(lt*30))}
    else fi=1+Math.floor(lt*30)%n;
    const src='snip/'+nm+'/'+String(fi).padStart(3,'0')+'.jpg',im=v.firstElementChild;if(!im.src.endsWith(src)){im.src=src;pr.push(im.decode().catch(()=>{}))}});
- if(k==='h1'||k==='k2')show('kv',a+.6,.3);
+ if(k==='h1'||k==='k2'){show('kv',a+.5,.3);if(k==='h1'){const o=1-eo(p(s,3.0,.25));['kc','kv'].forEach(id=>{const e=$(id);if(e){e.style.opacity=(+e.style.opacity||0)*o;}})}}
  if(k==='pres'){[7.9,8.4,8.9,9.3].forEach((t,i)=>fade('au'+i,t,.25))}
- if(k==='stiff'){show('s0',10.0,.25);show('s1',10.9,.25);show('s2',12.66,.25)}
+ if(k==='stiff'){fade('s0',10.0,.25);fade('s1',10.9,.25);fade('s2',12.66,.25)}
  if(k==='voice'){wv();fade('nf',17.2,.25)}
  if(k==='any'){document.querySelectorAll('.an').forEach(e=>e.setAttribute('opacity',eo(p(s,+e.dataset.t,.25))));fade('hd',22.45,.25);fade('ms',25.44,.25)}
  if(k==='notgpt'){fade('og',29.28,.25);fade('ox',29.98,.2);fade('nc',29.98,.2)}
- if(k==='nora'){show('nt',33.64,.3);['nr0','nr1','nr2'].forEach((id,i)=>show(id,[37.02,37.62,38.32][i],.25,0))}
+ if(k==='nora'){show('nt',33.64,.3);['nr0','nr1','nr2'].forEach((id,i)=>fade(id,[37.02,37.62,38.32][i],.25))}
  if(k==='app'){show('em',42.6,.3);show('tap',47.78,.25,0);const t=$('tap');if(t&&s>47.78){const q=Math.max(0,Math.sin((s-47.78)*8));t.style.transform=`scale(${1-.12*q})`}}
- if(k==='prompt'){type('pt',PR,49.8,10.6);show('dn',60.4,.2)}
  if(k==='sees'){fade('ox2',63.6,.2);fade('nb',64.25,.25)}
- if(k==='fb'){document.querySelectorAll('.cb').forEach(e=>{const q=eo(p(s,+e.dataset.t,.3));e.style.opacity=q*out;e.style.transform=`translateY(${(1-q)*24}px)`})}
+ if(k==='fb'){document.querySelectorAll('.cb').forEach(e=>e.setAttribute('opacity',eo(p(s,+e.dataset.t,.3))))}
  if(k==='show'){show('sh',74.11,.3);show('bp',75.55,.3)}
  if(k==='prog'){document.querySelectorAll('.pg').forEach((e,i)=>{const q=eo(p(s,80.0+i*.35,.4));const hh=+e.dataset.h*q;e.setAttribute('height',hh);e.setAttribute('y',380-hh)})}
  if(k==='combo'){fade('cf',88.0,.3)}
@@ -182,7 +187,7 @@ window.frame=t=>{const s=src(t),c=cue(s);
   setSub(s);
   if(!c){bt.innerHTML='';bt.dataset.k='';$('top2').innerHTML='';$('top2').dataset.k='';$('ui').innerHTML='';$('ui').dataset.k='';return}
   const t2=$('top2');if(c&&c[2]){setWord(t2,c[2],230,980);t2.style.top='200px';animWord(t2,s,c[0],c[1])}else{t2.innerHTML='';t2.dataset.k=''}
-  if(c[3]){setWord(bt,c[3],c[3].length>9?110:150,820);bt.style.top='1180px';animWord(bt,s,c[0]+(hk?.6:.15),c[1])}else{bt.innerHTML='';bt.dataset.k=''}
+  if(c[3]){setWord(bt,c[3],c[3].length>9?110:150,820);bt.style.top='300px';animWord(bt,s,c[0]+(hk?.6:.15),c[1])}else{bt.innerHTML='';bt.dataset.k=''}
   if(c[4])return ui(s,c);$('ui').innerHTML='';$('ui').dataset.k=''
 };
 </script></body></html>
