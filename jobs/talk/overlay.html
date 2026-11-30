@@ -134,7 +134,7 @@ function ui(s,c){const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='notgpt')h=SV(`${TX(480,90,'AI SOLUTION',56,'#FFD84D','middle','as')}<g id="og" opacity="0">${OLOGO(480,270,170)}</g>${XM(480,270,90,'ox')}${TX(480,450,'NOT CHATGPT',44,'#ff4b72','middle','nc')}`);
  if(k==='nora')h=`${VID('b0','left:300px;top:180px;width:480px',40,'nv')}${W('NORA · AI AVATAR','#FFD84D',630,50,'nt')}${SV(`${['TALKS','REACTS','INTERRUPTS'].map((t,i)=>`<g id="nr${i}" opacity="0">${TX(150,110+i*110,t,42,'#fff')}</g>`).join('')}`,'left:20px;top:170px')}`;
  if(k==='app')h=`${VID('app','left:290px;top:170px;width:440px',36,'av')}${W('OR EMMA','#FFD84D',710,52,'em')}<svg class="a" id="tap" style="left:560px;top:540px;opacity:0;overflow:visible" width="120" height="120" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d0d0d" stroke-width="4">${TI['hand-click']}</g><g stroke="#fff" stroke-width="2">${TI['hand-click']}</g></g></svg>`;
- if(k==='prompt')h=`<div class="a" id="pwr" style="left:60px;right:140px;top:190px;text-align:center;font:800 50px/1.32 IN;letter-spacing:.01em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))">${PW.map(([t],i)=>`<span class="pw" style="color:#fff;-webkit-text-stroke:10px #0d0d0d;paint-order:stroke fill">${t}</span>`).join(' ')}</div>`;
+ if(k==='prompt'){const pg=s<54.75?0:1,R=pg?[18,41]:[0,18];h=`<div class="a" id="pwr" style="left:50px;right:130px;top:170px;text-align:center;font:800 60px/1.3 IN;letter-spacing:.005em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))">${PW.slice(R[0],R[1]).map(([t],i)=>`<span class="pw" data-i="${R[0]+i}" style="color:#fff;-webkit-text-stroke:12px #0d0d0d;paint-order:stroke fill">${t}</span>`).join(' ')}</div>`;if($('ui').dataset.pg!==''+pg){$('ui').dataset.pg=''+pg;$('ui').dataset.k=''}}
  if(k==='sees')h=SV(`<g id="oa">${I('user',250,190,170,'#9a9aa8','','#1b1b22')}${XM(250,190,70,'ox2')}${TX(250,400,'OTHER AVATARS',36,'#fff')}</g><g id="nb" opacity="0">${I('eye',720,190,170,'#45dd6c','','#1b1b22')}${TX(720,400,'NORA SEES YOU',40,'#45dd6c')}</g>`);
  if(k==='fb')h=`${VID('b2','left:60px;top:190px;width:250px',125)}${SV(`${[['hand-move','ADJUST YOUR HANDS',66.95],['hand-finger','MORE ACTIONS',68.07],['eye','KEEP EYE CONTACT',69.73]].map(([n,t,tt],i)=>`<g class="cb" data-t="${tt}" opacity="0">${I(n,330,70+i*120,70,'#FFD84D')}${TX(390,92+i*120,t,44,'#fff','start')}</g>`).join('')}`,'left:0px;top:180px')}`;
  if(k==='show')h=`${VID('b1','left:300px;top:180px;width:480px',40)}${W('SHOWS YOU HOW','#fff',630,50,'sh')}${W('BEST PART','#FFD84D',710,60,'bp')}`;
@@ -164,7 +164,7 @@ function ui(s,c){const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='notgpt'){fade('og',29.28,.25);fade('ox',29.98,.2);fade('nc',29.98,.2)}
  if(k==='nora'){show('nt',33.64,.3);['nr0','nr1','nr2'].forEach((id,i)=>fade(id,[37.02,37.62,38.32][i],.25))}
  if(k==='app'){show('em',42.6,.3);show('tap',47.78,.25,0);const t=$('tap');if(t&&s>47.78){const q=Math.max(0,Math.sin((s-47.78)*8));t.style.transform=`scale(${1-.12*q})`}}
- if(k==='prompt'){document.querySelectorAll('.pw').forEach((e,i)=>{e.style.color=s>=PW[i][1]-.05?'#FFD84D':'#fff'})}
+ if(k==='prompt'){document.querySelectorAll('.pw').forEach(e=>{e.style.color=s>=PW[+e.dataset.i][1]-.05?'#FFD84D':'#fff'})}
  if(k==='sees'){fade('ox2',63.6,.2);fade('nb',64.25,.25)}
  if(k==='fb'){document.querySelectorAll('.cb').forEach(e=>e.setAttribute('opacity',eo(p(s,+e.dataset.t,.3))))}
  if(k==='show'){show('sh',74.11,.3);show('bp',75.55,.3)}
