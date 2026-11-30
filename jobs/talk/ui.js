@@ -7,11 +7,11 @@ const OLOGO=(x,y,sz,id='')=>`<g transform="translate(${x},${y})"><g ${id?`id="${
 const VID=(nm,st,r=40,id='')=>`<div class="a vidc" data-n="${nm}" ${id?`id="${id}"`:''} style="${st};border-radius:${r}px;overflow:hidden;box-shadow:0 0 0 7px #0d0d0d,0 22px 50px rgba(0,0,0,.55);background:#555"><img src="snip/${nm}/001.jpg" style="display:block;width:100%"></div>`;
 const CHI=(ic,t,bg,id,st='')=>CH(`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-9px;margin-right:10px">${TI[ic]}</svg>${t}`,bg,'#0d0d0d',id,'opacity:0;font-size:38px;'+st);
 const XM=(x,y,r,id='')=>`<g ${id?`id="${id}"`:''} opacity="0"><path d="M${x-r} ${y-r} L${x+r} ${y+r} M${x+r} ${y-r} L${x-r} ${y+r}" stroke="#0d0d0d" stroke-width="30" stroke-linecap="round"/><path d="M${x-r} ${y-r} L${x+r} ${y+r} M${x+r} ${y-r} L${x-r} ${y+r}" stroke="#ff4b72" stroke-width="16" stroke-linecap="round"/></g>`;
-const BIG=[[3.1,4.9,'FREE'],[4.94,6.3,'ONE PROBLEM'],[18.3,19.35,'ANYONE'],[33.64,35.4,'NORA'],[45.12,46.5,'SIMPLE'],[63.96,65.4,'NORA CAN'],[75.51,78.0,'BEST PART'],[87.61,90.2,'CONFIDENCE'],[91.97,94.6,'COMMENT TALK']];
+const BIG=[[3.1,4.9,'FREE'],[18.3,19.35,'ANYONE'],[33.64,35.4,'NORA'],[45.12,46.5,'SIMPLE'],[63.96,65.4,'NORA CAN'],[75.51,78.0,'BEST PART'],[87.61,90.2,'CONFIDENCE'],[91.97,94.6,'COMMENT TALK']];
 function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt.innerHTML='';bt.dataset.k='';return}setWord(bt,g[2],g[2].length>9?110:150,820);bt.style.top='1150px';animWord(bt,s,g[0],g[1])}
 const W=(t,col,top,sz=46,id='')=>`<div class="a" ${id?`id="${id}"`:''} style="left:60px;right:140px;top:${top}px;text-align:center;font:800 ${sz}px IN;color:${col};-webkit-text-stroke:${Math.round(sz/5)}px #0d0d0d;paint-order:stroke fill;letter-spacing:.02em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));opacity:0">${t}</div>`;
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
- if(k==='h1'||k==='k2')h=`${VID('k',k==='h1'?'left:250px;top:450px;width:580px':'left:270px;top:440px;width:470px',38,'kc')}${W('300K+ VIEWS','#FFD84D',k==='h1'?1420:1225,66,'kv')}`;
+ if(k==='k1'||k==='k2')h=`${VID('k',k==='k1'?'left:230px;top:220px;width:620px':'left:270px;top:440px;width:470px',40,'kc')}${W('300K+ VIEWS','#FFD84D',k==='k1'?1240:1225,70,'kv')}`;
  if(k==='pres')h=SV(`<g id="pb">${I('presentation',480,150,200,'#FFD84D','','#1b1b22')}</g>${[0,1,2,3].map(i=>`<g id="au${i}" opacity="0">${I('user',210+i*180,360,90,'#fff','','#1b1b22')}</g>`).join('')}`);
  if(k==='stiff')h=SV(`<g id="s0" opacity="0">${I('circle-check',160,130,110,'#45dd6c','','#1b1b22')}${TX(160,270,'ENGLISH',38,'#45dd6c')}</g><g id="s1" opacity="0">${I('hand-stop',480,130,110,'#ff4b72','','#1b1b22')}${TX(480,270,'NO ACTIONS',38,'#ff4b72')}</g><g id="s2" opacity="0">${I('eye-off',800,130,110,'#ff4b72','','#1b1b22')}${TX(800,270,'NO EYE CONTACT',38,'#ff4b72')}</g>`);
  if(k==='voice')h=SV(`${OLOGO(300,200,170,'vl')}${[0,1,2,3,4].map(i=>`<rect class="vb" x="${430+i*26}" y="170" width="14" height="60" rx="7" fill="#FFD84D" stroke="#0d0d0d" stroke-width="3"/>`).join('')}${TX(300,400,'VOICE ONLY',40,'#fff')}<g id="nf" opacity="0">${I('user-off',720,200,170,'#ff4b72','','#1b1b22')}${TX(720,400,'NO FACE',44,'#ff4b72')}</g>`);
@@ -41,7 +41,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
    else if(nm==='k'){fi=1+Math.min(n-1,Math.floor(lt*30))}
    else fi=1+Math.floor(lt*30)%n;
    const src='snip/'+nm+'/'+String(fi).padStart(3,'0')+'.jpg',im=v.firstElementChild;if(!im.src.endsWith(src)){im.src=src;pr.push(im.decode().catch(()=>{}))}});
- if(k==='h1'||k==='k2'){show('kv',a+.5,.3);if(k==='h1'){const o=1-eo(p(s,3.0,.25));['kc','kv'].forEach(id=>{const e=$(id);if(e){e.style.opacity=(+e.style.opacity||0)*o;}})}}
+ if(k==='k1'||k==='k2'){show('kv',a+.5,.3)}
  if(k==='pres'){[7.9,8.4,8.9,9.3].forEach((t,i)=>fade('au'+i,t,.25))}
  if(k==='stiff'){fade('s0',10.0,.25);fade('s1',10.9,.25);fade('s2',12.66,.25)}
  if(k==='voice'){wv();fade('nf',17.2,.25)}
