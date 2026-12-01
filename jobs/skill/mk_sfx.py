@@ -54,27 +54,34 @@ def bell():
     return sum(np.sin(2 * np.pi * f * t) * a for f, a in [(1250, 1), (2830, .4), (4100, .2)]) * env(n, 0.002, 0.45) * tr * 0.28
 def key():
     n = int(0.04 * SR); return lp(rng.standard_normal(n).astype(np.float32), 0.5) * env(n, 0.0005, 0.008) * 0.9
+# ---- samples from his SFX pack ----
+import subprocess
+def smp(name):
+    b=subprocess.run(['ffmpeg','-v','error','-i',f'/home/claude/uk-reel-studio/assets/sfx/{name}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+    x=np.frombuffer(b,np.float32).copy(); m=np.abs(x).max() or 1; return x/m*0.9
+WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ----
-CUES = [3.81,8.90,12.35,15.32,21.70,26.23,27.95,29.85,32.48,47.14,50.99,54.67,58.06,62.22,66.41,68.31,71.54]
-for c in CUES:
-    put(c - 0.10, whoosh(), 0.5)
-put(0.80, boom(0.7), 0.55)
-put(4.4, pop(900, 0.08), 0.45); put(5.9, pop(1100, 0.08), 0.45)
-put(9.1, pop(1000, 0.08), 0.45); put(11.5, pop(1200, 0.08), 0.45)
-put(12.6, down(0.8), 0.35)
-for i, t in enumerate((16.0, 16.5, 17.0, 17.5, 18.0)): put(t, pop(1300 - i * 120, 0.07), 0.4)
-put(22.0, riser(1.2), 0.35); put(23.5, boom(0.6), 0.5)
-put(26.4, chime(), 0.35); put(28.1, boom(0.7), 0.55)
-put(30.1, ding(1568, 0.6), 0.4)
-for i in range(60): put(34.5 + i * 0.19, key(), 0.25)
-put(46.0, ding(1760, 0.7), 0.5)
-put(47.4, riser(0.8), 0.3)
-for i in range(20): put(51.3 + i * 0.09, key(), 0.3)
-put(55.2, riser(1.2), 0.35); put(56.6, boom(0.7), 0.55)
-for i in range(8): put(58.4 + i * 0.4, tick(2600), 0.35)
-put(63.0, down(0.8), 0.35); put(66.6, boom(0.6), 0.45)
-for i in range(5): put(68.9 + i * 0.12, key(), 0.6)
-put(72.6, pop(800, 0.08), 0.5); put(73.6, whoosh(0.4), 0.45)
+# riser builds into the first "hacked" (2.16 s)
+put(max(0.0, 2.16 - len(RISER)/SR), RISER, 0.55)
+put(2.16, boom(0.7), 0.5)
+put(3.28, CLICK, 0.45)
+CUES = [3.81,8.90,15.32,21.70,26.23,27.95,29.85,32.48,47.14,50.99,54.67,58.06,62.22,68.31,71.54]
+for c in CUES: put(c - 0.12, WOOSH, 0.32)
+for t in (5.0, 5.6, 9.2, 10.3): put(t, CLICK, 0.4)
+put(12.6, down(0.8), 0.3)
+for i, t in enumerate((16.2, 16.8, 17.4)): put(t, CLICK, 0.4)
+put(22.1, riser(1.6), 0.3); put(23.7, boom(0.6), 0.45)
+put(26.73, chime(), 0.3); put(28.25, boom(0.7), 0.5)
+put(30.1, ding(1568, 0.6), 0.35)
+for i in range(60): put(34.5 + i * 0.19, key(), 0.22)
+put(46.0, ding(1760, 0.7), 0.45)
+put(47.3, CLICK, 0.4)
+for t in (51.49, 52.29, 53.09): put(t, CLICK, 0.4)
+put(55.27, ding(1568, 0.5), 0.3); put(56.07, down(0.7), 0.3)
+for i in range(4): put(58.3 + i, tick(), 0.4)
+put(63.0, CLICK, 0.4); put(63.5, CLICK, 0.4)
+for i in range(5): put(68.6 + i * 0.12, key(), 0.35)
+put(71.9, WOOSH, 0.35)
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:
