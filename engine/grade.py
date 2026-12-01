@@ -35,5 +35,18 @@ def grade(img, amt=1.0, vig=True, warm=None):
         x=x+teal
         x=l3+(x-l3)*(1-0.14*cool)
         x=np.clip((x-0.03*cool)/(1-0.03*cool),0,1)**(1+0.08*cool)
-    if vig: x=x*vignette(*img.shape[:2],strength=0.30+0.15*float(os.environ.get('REEL_COOL','0')))
+    look=os.environ.get('REEL_LOOK','')
+    if look:
+        l4=(0.114*x[:,:,0]+0.587*x[:,:,1]+0.299*x[:,:,2])[:,:,None]
+        skin=np.clip((x[:,:,2:3]-x[:,:,0:1])*4-0.2,0,1)
+        if look=='moody':   # darker, neutral, desaturated, deep blacks
+            x=l4+(x-l4)*0.68; x=np.clip((x-0.07)/0.93,0,1)**1.3; x=x+np.array([0.008,0.0,-0.004],np.float32)
+        elif look=='film':  # teal-orange film: teal shadows, warm skin, rolled highlights
+            sh=np.clip(1-l4*1.6,0,1); x=x+np.concatenate([0.05*sh,0.02*sh,-0.03*sh],axis=2)*(1-skin)+np.array([-0.015,0.004,0.02],np.float32)*skin
+            x=np.clip((x-0.035)/0.965,0,1); x=x-0.08*np.clip(x-0.75,0,1)
+        elif look=='softcool': # gentle cool, airy
+            x=x+np.array([0.025,0.01,-0.015],np.float32)*(1-0.7*skin); x=l4+(x-l4)*0.9
+        elif look=='warm':  # warm golden-hour, rich
+            x=x+np.array([-0.035,0.008,0.035],np.float32); x=l4+(x-l4)*1.08; x=np.clip((x-0.02)/0.98,0,1)
+    if vig: x=x*vignette(*img.shape[:2],strength=0.30+0.15*float(os.environ.get('REEL_COOL','0'))+(0.12 if look in ('moody','film') else 0))
     return np.clip(x*255+0.5,0,255).astype(np.uint8)
