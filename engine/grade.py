@@ -26,5 +26,14 @@ def grade(img, amt=1.0, vig=True, warm=None):
     l2=(0.114*x[:,:,0]+0.587*x[:,:,1]+0.299*x[:,:,2])[:,:,None]
     sat=np.abs(x-l2).max(axis=2,keepdims=True)
     x=l2+(x-l2)*(1+0.18*amt*(1-np.clip(sat*2.5,0,1)))
-    if vig: x=x*vignette(*img.shape[:2])
+    cool=float(os.environ.get('REEL_COOL','0'))
+    if cool:  # cool cinematic: teal shadows/mids, keep skin warm, slight desat, deeper blacks
+        l3=(0.114*x[:,:,0]+0.587*x[:,:,1]+0.299*x[:,:,2])[:,:,None]
+        skin=np.clip((x[:,:,2:3]-x[:,:,0:1])*4-0.2,0,1)  # red>blue areas = skin
+        sh=np.clip(1-l3*1.4,0,1)
+        teal=np.concatenate([0.08*sh+0.05, 0.035*sh+0.015, -0.05*sh-0.045],axis=2)*cool*(1-0.85*skin)
+        x=x+teal
+        x=l3+(x-l3)*(1-0.14*cool)
+        x=np.clip((x-0.03*cool)/(1-0.03*cool),0,1)**(1+0.08*cool)
+    if vig: x=x*vignette(*img.shape[:2],strength=0.30+0.15*float(os.environ.get('REEL_COOL','0')))
     return np.clip(x*255+0.5,0,255).astype(np.uint8)
