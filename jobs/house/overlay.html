@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IN;src:url(../../templates/fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:IN;src:url(../../templates/fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:IN;src:url(../../templates/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:ML;src:url(../../templates/fonts/noto-sans-malayalam-malayalam-700-normal.woff2);font-weight:700}
+@font-face{font-family:ML;src:url(../../templates/fonts/noto-sans-malayalam-malayalam-800-normal.woff2);font-weight:800}
+html,body{margin:0;background:transparent}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:IN;color:#fff;-webkit-font-smoothing:antialiased}
+.a{position:absolute}.hide{display:none!important}
+.word{position:absolute;left:60px;right:140px;text-align:center;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.92}
+.word span{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent}
+.win{background:none;box-sizing:border-box;filter:drop-shadow(2px 0 0 #0d0d0d) drop-shadow(-2px 0 0 #0d0d0d) drop-shadow(0 2px 0 #0d0d0d) drop-shadow(0 -2px 0 #0d0d0d) drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.win .lab{color:#fff;font-size:28px!important}
+.bar{display:none}
+.dot{width:14px;height:14px;border-radius:50%}
+.wt{margin:0 auto;font:700 18px IN;letter-spacing:.22em;color:#9aa3d6;padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.06)}
+.lab{font:700 20px IN;letter-spacing:.18em;color:#9aa3d6}
+.pill{display:inline-flex;align-items:center;gap:10px;font:800 24px IN;letter-spacing:.12em;color:#0d0d0d;background:#FFD84D;border-radius:999px;padding:12px 22px}
+.btn{display:inline-flex;align-items:center;gap:14px;border-radius:999px;font:800 44px IN;padding:24px 46px;color:#fff}
+.shot{display:block;width:936px;border-radius:14px}
+.bub{max-width:640px;font:700 38px/1.3 IN,ML;padding:20px 26px;border-radius:26px}
+/* hook: ONE box, yellow text on black, static */
+#hook{left:50%;top:230px;transform:translateX(-50%);width:max-content;max-width:1010px;text-align:center;background:#0d0d0d;color:#FFF06A;font:800 54px/1.16 IN;letter-spacing:-.02em;padding:24px 36px 30px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+/* subtitles: no box, line shown in full, then covered word by word */
+#sub{left:80px;right:150px;top:1370px;text-align:center;font:700 44px/1.38 ML,IN}
+#sub b{font-weight:700;position:relative;display:inline-block;margin:0 .12em;color:#fff;
+  text-shadow:0 0 3px #000,0 0 3px #000,0 2px 0 #000,0 3px 10px rgba(0,0,0,.8)}
+#sub b i{position:absolute;left:0;top:0;font-style:normal;color:#FFD84D;white-space:nowrap}
+</style></head><body><div id="st">
+<div id="B" class="a" style="inset:0"><div id="top" class="word"></div></div>
+<div id="T" class="a" style="inset:0">
+  <div id="fade" class="a" style="left:0;right:0;top:1200px;height:720px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45) 55%,rgba(0,0,0,.6))"></div>
+  <div id="ui" class="a" style="inset:0"></div>
+  <div id="top2" class="word"></div>
+  <div id="bot" class="word"></div>
+  <div id="hook" class="a hide"></div>
+  <div id="sub" class="a"></div>
+</div>
+</div>
+<script>
+const Q=new URLSearchParams(location.search),PASS=Q.get('pass')||'T';
+const $=id=>document.getElementById(id);const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d=.4)=>cl((t-a)/d);
+// edit order (source in/out). Must match segs.py ALL.
+const SEGS=[[0, 4.2], [4.51, 8.61], [8.73, 11.36], [11.54, 16.06], [16.69, 18.62], [19.49, 26.63], [26.86, 28.14], [28.29, 31.35], [31.56, 33.97], [34.28, 41.46], [41.83, 46.72]];
+function src(t){let b=0;for(const [a,e] of SEGS){const d=e-a;if(t<b+d)return a+(t-b);b+=d}return SEGS[SEGS.length-1][1]}
+// ---------- cues (SOURCE time): [a, b, top word (behind head), bottom word, ui] ----------
+const CUES=[
+ [0.0,4.2,'','','h1'],
+ [4.51,8.61,'','','plot'],
+ [8.73,11.36,'','','fear'],
+ [11.54,16.06,'','','arch'],
+ [16.69,18.62,'','','solve'],
+ [19.49,24.9,'','','upload'],
+ [24.9,26.63,'','','view'],
+ [26.86,33.97,'','','best'],
+ [34.28,37.1,'','','check'],
+ [37.1,41.46,'','','video'],
+ [41.83,44.5,'','','cta'],
+ [44.5,46.72,'','','share']];
+
+function cue(s){return CUES.find(c=>s>=c[0]&&s<c[1])}
+const HOOK={h1:'Claude made my 2D house plan<br>3D, free. Don&#39;t pay for yours.'};
+// ---------- subtitles (SOURCE time) ----------
+const SUB=[
+ [0.2,3.0,'Claude വെച്ച് ഒരു 2D floor plan ഞാൻ 3D ആക്കി,'],[3.05,4.2,'അതും free ആയിട്ട്.'],
+ [4.55,6.3,'Plot വാങ്ങാൻ നോക്കുന്നവരായാലും'],[6.35,7.35,'plot already ഉള്ളവരായാലും,'],[7.4,8.6,'എല്ലാവർക്കും ഒരു പേടിയുണ്ടാവും.'],
+ [8.75,11.35,'വീട് പൊങ്ങി വരുമ്പോൾ നമ്മൾ ഉദ്ദേശിച്ച മാതിരി set ആവുമോ?'],
+ [11.6,13.75,'അത് അറിയാൻ architect-നെ കൊണ്ട് 3D ചെയ്യിക്കണം.'],[13.8,16.05,'പക്ഷെ അതിന് extra സമയം എടുക്കും, extra പൈസയും വേണം.'],
+ [16.7,18.6,'Claude വെച്ച് ഇത് easy ആയി solve ചെയ്യാം.'],
+ [19.55,23.5,'നിങ്ങളുടെ floor plan, അല്ലെങ്കിൽ plot-ന്റെ അളവിലുള്ള ഒരു plan, directly Claude-ൽ upload ചെയ്യുക.'],[23.55,26.6,'ഞാൻ തരുന്ന prompt കൂടി കൊടുത്താൽ നിങ്ങൾക്ക് 3D view കിട്ടും.'],
+ [26.9,28.2,'ഇതിന്റെ best part?'],[28.25,31.0,'Plot വാങ്ങുന്നതിന് മുന്നേ തന്നെ, ഒരു napkin-ലോ'],[31.05,33.95,'ഒരു സാദാ paper-ലോ ഒരു plan വരച്ചിട്ട്,'],
+ [34.3,37.05,'നിങ്ങൾ ഉദ്ദേശിച്ച മാതിരി വരുന്നുണ്ടോ എന്ന് അപ്പോൾ തന്നെ അറിയാം.'],
+ [37.15,39.1,'ഇത് ഒരു video ആക്കി എല്ലാവരുമായിട്ടും share ചെയ്യാം,'],[39.15,41.45,'വേണ്ടപ്പെട്ടവരുടെ അഭിപ്രായം എടുക്കാം.'],
+ [41.85,44.5,'Full details വേണമെങ്കിൽ HOUSE എന്ന് comment ചെയ്താൽ മതി.'],
+ [44.55,46.7,'വീട് വെക്കാൻ plan ഉള്ള friend-ന് വേഗം അയച്ചു കൊടുത്തോ.']];
+
+function subAt(s){return SUB.find(c=>s>=c[0]&&s<c[1])}
+function setSub(s){const el=$('sub');const c=subAt(s);if(!c){el.innerHTML='';el.dataset.k='';return}
+  if(el.dataset.k!==c[2]){el.dataset.k=c[2];el.innerHTML=c[2].split(' ').map(w=>`<b>${w}<i>${w}</i></b>`).join(' ')}
+  const ws=[...el.children],L=ws.map(w=>w.textContent.length/2),T=L.reduce((x,y)=>x+y,0);
+  const d=c[1]-c[0],a=c[0]+Math.min(.25,d*.1),e=c[1]-Math.min(.35,d*.15);const pr=cl((s-a)/(e-a))*T;let acc=0;
+  ws.forEach((w,i)=>{const f=cl((pr-acc)/L[i]);acc+=L[i];const ii=w.firstElementChild;ii.style.clipPath=`inset(-20% ${100-f*100}% -20% 0)`});
+  el.style.opacity=cl((s-c[0])/.08)}
+// ---------- big 3D words (yellow + black) ----------
+function style(el,size){el.style.fontSize=size+'px';const o=Math.max(3,Math.round(size*.022));
+  el.style.filter=`drop-shadow(${o}px 0 0 #0d0d0d) drop-shadow(-${o}px 0 0 #0d0d0d) drop-shadow(0 ${o}px 0 #0d0d0d) drop-shadow(0 -${o}px 0 #0d0d0d) drop-shadow(0 5px 0 #0d0d0d) drop-shadow(0 10px 0 #0d0d0d) drop-shadow(0 16px 24px rgba(0,0,0,.55))`;
+  [...el.children].forEach(sp=>{sp.style.backgroundImage='linear-gradient(#FFD84D,#FFD84D)'})}
+function setWord(el,txt,maxSize,maxW){if(el.dataset.k!==txt){el.dataset.k=txt;el.innerHTML=txt.split('').map(ch=>`<span>${ch===' '?'&nbsp;':ch}</span>`).join('');
+  style(el,maxSize);const W=[...el.children].reduce((s,x)=>s+x.getBoundingClientRect().width,0);if(W>maxW)style(el,maxSize*maxW/W)}}
+function animWord(el,t,a,b){const n=el.children.length;const ord=[...Array(n).keys()].sort((x,y)=>((x*7+3)%n)-((y*7+3)%n));
+  [...el.children].forEach((sp,i)=>{const k=p(t,a+ord.indexOf(i)*.03,.22);sp.style.opacity=eo(k);sp.style.transform=`translateY(${(1-eo(k))*-40}px) scale(${1.5-.5*back(k)})`});
+  el.style.opacity=cl((b-t)/.1)}
+// ---------- UI ----------
+const TI={"map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />\n  <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z\" />", "home": "<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" />\n  <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" />\n  <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />", "home-question": "<path d=\"M20.136 11.136l-8.136 -8.136l-9 9h2v7a2 2 0 0 0 2 2h7\" />\n  <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2c.467 0 .896 .16 1.236 .428\" />\n  <path d=\"M19 22v.01\" />\n  <path d=\"M19 19a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483\" />", "user": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" />\n  <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />", "clock": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" />\n  <path d=\"M12 7v5l3 3\" />", "currency-rupee": "<path d=\"M18 5h-11h3a4 4 0 0 1 0 8h-3l6 6\" />\n  <path d=\"M7 9l11 0\" />", "upload": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" />\n  <path d=\"M7 9l5 -5l5 5\" />\n  <path d=\"M12 4l0 12\" />", "file-upload": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" />\n  <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z\" />\n  <path d=\"M12 11v6\" />\n  <path d=\"M9.5 13.5l2.5 -2.5l2.5 2.5\" />", "cube-3d-sphere": "<path d=\"M6 17.6l-2 -1.1v-2.5\" />\n  <path d=\"M4 10v-2.5l2 -1.1\" />\n  <path d=\"M10 4.1l2 -1.1l2 1.1\" />\n  <path d=\"M18 6.4l2 1.1v2.5\" />\n  <path d=\"M20 14v2.5l-2 1.12\" />\n  <path d=\"M14 19.9l-2 1.1l-2 -1.1\" />\n  <path d=\"M12 12l2 -1.1\" />\n  <path d=\"M18 8.6l2 -1.1\" />\n  <path d=\"M12 12l0 2.5\" />\n  <path d=\"M12 18.5l0 2.5\" />\n  <path d=\"M12 12l-2 -1.12\" />\n  <path d=\"M6 8.6l-2 -1.1\" />", "view-360": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n  <path d=\"M12 12m-4 0a4 9 0 1 0 8 0a4 9 0 1 0 -8 0\" />\n  <path d=\"M3 12c0 2.21 4.03 4 9 4s9 -1.79 9 -4s-4.03 -4 -9 -4s-9 1.79 -9 4z\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" />\n  <path d=\"M13.5 6.5l4 4\" />", "walk": "<path d=\"M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M7 21l3 -4\" />\n  <path d=\"M16 21l-2 -4l-3 -3l1 -6\" />\n  <path d=\"M6 12l2 -3l4 -1l3 3l3 1\" />", "share": "<path d=\"M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n  <path d=\"M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n  <path d=\"M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n  <path d=\"M8.7 10.7l6.6 -3.4\" />\n  <path d=\"M8.7 13.3l6.6 3.4\" />", "users": "<path d=\"M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" />\n  <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />\n  <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />\n  <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />", "send": "<path d=\"M10 14l11 -11\" />\n  <path d=\"M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5\" />", "circle-check": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n  <path d=\"M9 12l2 2l4 -4\" />", "x": "<path d=\"M18 6l-12 12\" />\n  <path d=\"M6 6l12 12\" />", "eye": "<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" />\n  <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />", "bolt": "<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />"};
+const LG={"claude":{d:"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z",hex:"D97757"},"openai":{d:"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z",hex:"412991"},"instagram":{d:"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",hex:"FF0069"},"whatsapp":{d:"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z",hex:"25D366"},};
+
+const SV=(inner,sty='')=>`<svg class="a" style="left:60px;top:170px;overflow:visible;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4));${sty}" width="960" height="440" viewBox="0 0 960 440">${inner}</svg>`;
+const TX=(x,y,t,sz,col,an='middle',id='',fam='IN')=>`<text ${id?`id="${id}"`:''} x="${x}" y="${y}" text-anchor="${an}" font-family="${fam}" font-weight="800" font-size="${sz}" fill="${col}" paint-order="stroke" stroke="#0d0d0d" stroke-width="${Math.max(8,sz/5.5)}" stroke-linejoin="round" style="transform-box:fill-box;transform-origin:center">${t}</text>`;
+const I=(n,x,y,sz,col,id='',disc='')=>`<g transform="translate(${x},${y})"><g ${id?`id="${id}"`:''} style="transform-box:fill-box;transform-origin:center">${disc?`<circle cx="0" cy="0" r="${sz*.62}" fill="${disc}" stroke="#0d0d0d" stroke-width="6"/>`:''}<g transform="translate(${-sz/2},${-sz/2}) scale(${sz/24})" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d0d0d" stroke-width="${2+60/sz}">${TI[n]}</g><g stroke="${col}" stroke-width="2">${TI[n]}</g></g></g></g>`;
+// real brand logo (simple-icons) on a white app tile
+const LO=(n,x,y,sz,id='',bg='#fff')=>`<g transform="translate(${x},${y})"><g ${id?`id="${id}"`:''} style="transform-box:fill-box;transform-origin:center"><rect x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" rx="${sz*.24}" fill="${bg}" stroke="#0d0d0d" stroke-width="6"/><g transform="translate(${-sz*.31},${-sz*.31}) scale(${sz*.62/24})"><path d="${LG[n].d}" fill="#${LG[n].hex.replace('#','')}"/></g></g></g>`;
+const LH=(n,sz,st='')=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="${st}"><path d="${LG[n].d}" fill="#${LG[n].hex.replace('#','')}"/></svg>`;
+const FSBG='background:#0f0f12;background-image:radial-gradient(circle at 50% 38%,rgba(255,216,77,.16),rgba(0,0,0,0) 58%),linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);background-size:100% 100%,60px 60px,60px 60px';
+const FS=inner=>`<div class="a fsc" style="inset:0;${FSBG}">${inner}</div>`;
+const CH=(t,bg='#FFD84D',fg='#0d0d0d',id='',st='')=>`<span ${id?`id="${id}"`:''} style="display:inline-block;font:800 40px IN;letter-spacing:.06em;color:${fg};background:${bg};border-radius:999px;padding:14px 30px;box-shadow:0 0 0 5px #0d0d0d,0 10px 24px rgba(0,0,0,.5);${st}">${t}</span>`;
+const PH=(inner,st)=>`<div class="a" style="${st};border-radius:64px;background:#0d0d0d;padding:20px;box-sizing:border-box;box-shadow:0 0 0 4px #2a2a2a,0 18px 44px rgba(0,0,0,.6)"><div style="width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;position:relative">${inner}</div></div>`;
+const BN={plan:70,napkin:58,model:60,walk:73,claude:156,b3d:45,real:24};
+const BIG=[[7.4,8.6,'ONE FEAR'],[8.8,11.3,'WILL IT FIT?'],[14.2,16.0,'TIME + MONEY'],[16.75,18.6,'EASY FIX'],[25.4,26.6,'3D VIEW'],[27.3,28.2,'BEST PART'],[30.3,33.9,'NAPKIN SKETCH'],[37.5,39.0,'VIDEO'],[43.4,44.5,'COMMENT HOUSE']];
+function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt.innerHTML='';bt.dataset.k='';return}setWord(bt,g[2],g[2].length>9?110:150,820);bt.style.top='1150px';animWord(bt,s,g[0],g[1])}
+const W=(t,col,top,sz=46,id='')=>`<div class="a" ${id?`id="${id}"`:''} style="left:60px;right:140px;top:${top}px;text-align:center;font:800 ${sz}px IN;color:${col};-webkit-text-stroke:${Math.round(sz/5)}px #0d0d0d;paint-order:stroke fill;letter-spacing:.02em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));opacity:0">${t}</div>`;
+const VID=(nm,st,r=34,id='')=>`<div class="a vidc" data-n="${nm}" ${id?`id="${id}"`:''} style="${st};border-radius:${r}px;overflow:hidden;box-shadow:0 0 0 7px #0d0d0d,0 22px 50px rgba(0,0,0,.55);background:#222"><img src="snip/${nm}/001.jpg" style="display:block;width:100%"></div>`;
+const LOGO=(n,x,y,sz,col)=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/24})"><path d="${LG[n].d}" fill="${col}" stroke="#0d0d0d" stroke-width="1.2" paint-order="stroke"/></g>`;
+function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
+ if(k==='h1')h=`${VID('plan','left:250px;top:445px;width:560px',36,'hv')}`;
+ if(k==='plot')h=SV(`<g id="p1" opacity="0">${I('map-pin',220,150,150,'#FFD84D','','rgba(13,13,13,.6)')}${TX(220,320,'BUYING A PLOT',40,'#FFD84D')}</g><g id="p2" opacity="0">${I('home',720,150,150,'#fff','','rgba(13,13,13,.6)')}${TX(720,320,'ALREADY HAVE ONE',40,'#fff')}</g>`);
+ if(k==='fear')h=SV(`${I('home-question',480,150,190,'#FFD84D','hq','rgba(13,13,13,.6)')}${TX(480,350,'HOW WILL IT LOOK?',52,'#fff')}`);
+ if(k==='arch')h=SV(`<g id="a1" opacity="0">${I('user',160,150,140,'#fff','','rgba(13,13,13,.6)')}${TX(160,300,'ARCHITECT',36,'#fff')}${TX(160,345,'3D',36,'#fff')}</g><g id="a2" opacity="0">${I('clock',480,150,140,'#ff4b72','ck','rgba(13,13,13,.6)')}${TX(480,300,'EXTRA TIME',36,'#ff4b72')}</g><g id="a3" opacity="0">${I('currency-rupee',800,150,140,'#ff4b72','','rgba(13,13,13,.6)')}${TX(800,300,'EXTRA MONEY',36,'#ff4b72')}</g>`);
+ if(k==='solve')h=SV(`<g id="cl">${LOGO('claude',480,140,200,'#D97757')}</g>${TX(480,330,'CLAUDE SOLVES IT',54,'#FFD84D')}`);
+ if(k==='upload')h=`${VID('claude','left:330px;top:175px;width:420px',30)}${W('UPLOAD PLAN + PROMPT','#FFD84D',640,46,'ul')}`;
+ if(k==='view')h=`${VID('model','left:310px;top:180px;width:460px',30)}${W('YOUR HOUSE IN 3D','#45dd6c',620,48,'vl')}`;
+ if(k==='best')h=`${VID('napkin','left:310px;top:180px;width:460px',30,'nk')}${W('BEFORE YOU BUY THE PLOT','#FFD84D',590,44,'bl')}`;
+ if(k==='check')h=`${VID('real','left:340px;top:175px;width:400px',30)}${W('SEE IT BEFORE YOU BUILD','#45dd6c',590,44,'cl2')}`;
+ if(k==='video')h=`${VID('walk','left:300px;top:180px;width:480px',30,'wv')}${W('WALKTHROUGH VIDEO','#FFD84D',580,46,'vw')}`;
+ if(k==='cta')h=`<div class="a" id="cbx" style="left:80px;top:300px;width:860px;height:120px;border-radius:999px;background:#fff;box-shadow:0 0 0 6px #0d0d0d,0 14px 34px rgba(0,0,0,.5);display:flex;align-items:center;gap:24px;padding:0 34px;box-sizing:border-box">${LH('instagram',66)}<span id="cmt" style="font:800 56px IN;color:#0d0d0d;letter-spacing:.04em"></span><span id="cur" style="width:5px;height:58px;background:#FF0069"></span><span style="margin-left:auto;font:800 38px IN;color:#FF0069">Post</span></div>${W('PROMPT + STEPS IN DM','#FFD84D',460,46,'dm')}`;
+ if(k==='share')h=SV(`${LO('whatsapp',300,190,150)}${I('send',480,190,90,'#FFD84D','sd')}<g id="fr" opacity="0">${I('users',680,190,130,'#2fd0f2','','rgba(13,13,13,.6)')}</g>${TX(480,370,'SEND TO A FRIEND',48,'#fff')}`);
+ if(el.dataset.k!==k+a){el.dataset.k=k+a;el.innerHTML=h}
+ const out=cl((b-s)/.12);
+ [...el.children].forEach((e,i)=>{const q=p(s,a+.03+i*.08,.32);e.style.opacity=eo(q)*out;e.style.transform=`translateY(${(1-eo(q))*50}px) scale(${.88+.12*back(q)})`});
+ const lt=s-a;
+ const show=(id,t,d=.3,dy=30)=>{const e=$(id);if(!e)return;const q=eo(p(s,t,d));e.style.opacity=q*out;e.style.transform=`translateY(${(1-q)*dy}px)`};
+ const fade=(id,t,d=.3)=>{const e=$(id);if(e)e.setAttribute('opacity',eo(p(s,t,d)))};
+ const type=(id,txt,t0,dur)=>{const e=$(id);if(e)e.textContent=txt.slice(0,Math.round(cl((s-t0)/dur)*txt.length))};
+ let pr=[];
+ el.querySelectorAll('.vidc').forEach(v=>{let nm=v.dataset.n,t0=a,sp=1;
+   if(k==='h1'){nm=s<2.3?'plan':'model';t0=s<2.3?0:2.3}
+   if(k==='upload'){sp=1.0}
+   if(k==='best'){t0=29.8}
+   if(k==='video'){nm=s<39.6?'walk':'real';t0=s<39.6?37.1:39.6}
+   const n=BN[nm];const fi=1+Math.min(n-1,Math.max(0,Math.floor((s-t0)*30*sp)));
+   const src='snip/'+nm+'/'+String(fi).padStart(3,'0')+'.jpg',im=v.firstElementChild;if(!im.src.endsWith(src)){im.src=src;pr.push(im.decode().catch(()=>{}))}});
+ if(k==='plot'){fade('p1',5.0);fade('p2',6.3)}
+ if(k==='fear'){const e=$('hq');if(e)e.style.transform=`rotate(${Math.sin(lt*5)*6}deg)`}
+ if(k==='arch'){fade('a1',12.1);fade('a2',14.5);fade('a3',15.0);const e=$('ck');if(e)e.style.transform=`rotate(${lt*120}deg)`}
+ if(k==='solve'){const e=$('cl');if(e){e.style.transformBox='fill-box';e.style.transformOrigin='center';e.style.transform=`rotate(${lt*40}deg)`}}
+ if(k==='upload')show('ul',22.3,.3);
+ if(k==='view')show('vl',25.5,.3);
+ if(k==='best')show('bl',28.3,.3);
+ if(k==='check')show('cl2',34.6,.3);
+ if(k==='video'){show('vw',37.5,.3)}
+ if(k==='cta'){type('cmt','HOUSE',43.5,.45);$('cur').style.opacity=(Math.floor(s*3)%2)?1:0;show('dm',44.0,.3)}
+ if(k==='share'){const e=$('sd');if(e)e.style.transform=`translateX(${Math.sin(lt*6)*14}px)`;fade('fr',45.4,.25)}
+ if(pr.length)return Promise.all(pr);
+}
+window.setCaps=()=>{};
+window.frame=t=>{const s=src(t),c=cue(s);
+  if(PASS==='B'){$('T').classList.add('hide');const tp=$('top');
+    if(!c||!c[2]){tp.innerHTML='';tp.dataset.k='';return}
+    setWord(tp,c[2],230,980);tp.style.top='200px';animWord(tp,s,c[0],c[1]);return}
+  $('B').classList.add('hide');const bt=$('bot');
+  const hk=c&&HOOK[c[4]];$('hook').classList.toggle('hide',!hk);if(hk&&$('hook').dataset.k!==c[4]){$('hook').dataset.k=c[4];$('hook').innerHTML=hk}
+  setSub(s);
+  if(!c){bt.innerHTML='';bt.dataset.k='';$('top2').innerHTML='';$('top2').dataset.k='';$('ui').innerHTML='';$('ui').dataset.k='';return}
+  const t2=$('top2');if(c&&c[2]){setWord(t2,c[2],230,980);t2.style.top='200px';animWord(t2,s,c[0],c[1])}else{t2.innerHTML='';t2.dataset.k=''}
+  if(c[3]){setWord(bt,c[3],c[3].length>9?110:150,820);bt.style.top='1180px';animWord(bt,s,c[0]+(hk?.6:.15),c[1])}else{bt.innerHTML='';bt.dataset.k=''}
+  if(c[4])return ui(s,c);$('ui').innerHTML='';$('ui').dataset.k=''
+};
+</script></body></html>
