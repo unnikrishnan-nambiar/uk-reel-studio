@@ -60,7 +60,7 @@ def smp(name):
     x=np.frombuffer(b,np.float32).copy(); return x/(np.abs(x).max() or 1)*0.9
 WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ----
-for t in (1.35, 2.85): put(t, CLICK, 0.5)                      # plan pops, 3D pops
+for t in (1.35, 2.15, 2.85): put(t, CLICK, 0.5)                      # plan pops, 3D pops
 for t in (5.0, 6.3, 12.1, 14.5, 15.0, 22.3, 25.5, 28.3, 34.6, 37.5, 44.0, 45.4): put(t, CLICK, 0.38)
 for c in (4.51, 8.73, 11.54, 19.49, 26.86, 34.28, 37.1, 41.83): put(c - 0.1, WOOSH, 0.28)
 put(16.69 - len(RISER)/SR, RISER, 0.55); put(16.69, boom(0.6), 0.4)   # tension into "Claude solves it"
