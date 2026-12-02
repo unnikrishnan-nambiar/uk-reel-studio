@@ -54,12 +54,18 @@ def bell():
     return sum(np.sin(2 * np.pi * f * t) * a for f, a in [(1250, 1), (2830, .4), (4100, .2)]) * env(n, 0.002, 0.45) * tr * 0.28
 def key():
     n = int(0.04 * SR); return lp(rng.standard_normal(n).astype(np.float32), 0.5) * env(n, 0.0005, 0.008) * 0.9
+import subprocess
+def smp(name):
+    b=subprocess.run(['ffmpeg','-v','error','-i',f'/home/claude/uk-reel-studio/assets/sfx/{name}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+    x=np.frombuffer(b,np.float32).copy(); return x/(np.abs(x).max() or 1)*0.9
+WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ----
-for c in [6.8,18.3,28.0,33.6,40.9,49.7,61.96,72.2,78.4,90.3]: put(c+0.02, whoosh(), 0.28)
-for t in (8.0,10.0,10.9,12.66,17.2,19.4,20.5,21.2,37.02,37.62,38.32,66.95,68.07,69.73,74.11): put(t, pop(1000,0.06), 0.22)
-put(29.98, boom(0.5), 0.3)
-put(64.25, ding(1568,0.5), 0.22); put(75.55, chime(), 0.22)
-for i in range(4): put(91.97+i*.1, key(), 0.35)
+for t in (1.35, 2.85): put(t, CLICK, 0.5)                      # plan pops, 3D pops
+for t in (5.0, 6.3, 12.1, 14.5, 15.0, 22.3, 25.5, 28.3, 34.6, 37.5, 44.0, 45.4): put(t, CLICK, 0.38)
+for c in (4.51, 8.73, 11.54, 19.49, 26.86, 34.28, 37.1, 41.83): put(c - 0.1, WOOSH, 0.28)
+put(16.69 - len(RISER)/SR, RISER, 0.55); put(16.69, boom(0.6), 0.4)   # tension into "Claude solves it"
+put(27.3 - len(RISER)/SR, RISER, 0.45)                                # into "best part"
+for i in range(5): put(43.5 + i * 0.09, key(), 0.3)
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:
