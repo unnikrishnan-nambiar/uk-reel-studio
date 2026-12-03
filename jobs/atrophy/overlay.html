@@ -20,7 +20,7 @@ html,body{margin:0;background:transparent}
 .shot{display:block;width:936px;border-radius:14px}
 .bub{max-width:640px;font:700 38px/1.3 IN,ML;padding:20px 26px;border-radius:26px}
 /* hook: ONE box, yellow text on black, static */
-#hook{left:0;right:0;top:170px;text-align:center;color:#FFD84D;font:800 92px/1.0 IN;letter-spacing:-.02em;-webkit-text-stroke:18px #0d0d0d;paint-order:stroke fill;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+#hook{left:0;right:0;top:290px;text-align:center;color:#FFD84D;font:800 92px/1.0 IN;letter-spacing:-.02em;-webkit-text-stroke:18px #0d0d0d;paint-order:stroke fill;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
 /* subtitles: no box, line shown in full, then covered word by word */
 #sub{left:100px;right:100px;top:1370px;text-align:center;font:700 44px/1.38 ML,IN}
 #sub b{font-weight:700;position:relative;display:inline-block;margin:0 .12em;color:#fff;
@@ -30,7 +30,7 @@ html,body{margin:0;background:transparent}
 <div id="B" class="a" style="inset:0"><div id="top" class="word"></div></div>
 <div id="T" class="a" style="inset:0">
   <div id="fade" class="a" style="left:0;right:0;top:1200px;height:720px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45) 55%,rgba(0,0,0,.6))"></div>
-  <div id="ui" class="a" style="inset:0"></div>
+  <div id="ui" class="a" style="inset:0;transform:translateY(70px)"></div>
   <div id="top2" class="word"></div>
   <div id="bot" class="word"></div>
   <div id="hook" class="a hide"></div>
@@ -131,7 +131,7 @@ const BAR=(x,h,col,lab,id,t0)=>`<g data-t="${t0}" opacity="0"><rect id="${id}" x
 const MAIL=()=>{let l='';for(let i=0;i<12;i++){const k=[1,4,7,10].includes(i);l+=`<rect class="ml${k?' keep':''}" x="${360}" y="${95+i*20}" width="${k?240:200+((i*53)%60)}" height="9" rx="4" fill="${k?'#FFD84D':'#9a9a9a'}"/>`}
  return `<rect x="330" y="40" width="300" height="320" rx="24" fill="#fff" stroke="#0d0d0d" stroke-width="7"/><rect x="330" y="40" width="300" height="42" rx="20" fill="#0d0d0d"/>${TX(480,70,'25 LINES',26,'#fff','middle','mlab')}${l}`};
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
- if(k==='h1')h=SHOT('mit',4.85,430,800);
+ if(k==='h1')h=SHOT('mit',4.85,440,720);
  if(k==='study')h=SHOT('paper',6.3,420,860)+W('54 PEOPLE · 3 GROUPS','#fff',330,52,'',7.7);
  if(k==='groups')h=SV(G(10.7,`${LO('openai',180,150,150)}${TX(180,300,'CHATGPT',40,'#fff')}`)+G(12.4,`${LO('google',480,150,150)}${TX(480,300,'GOOGLE',40,'#fff')}`)+G(13.9,`${I('brain',780,150,150,'#FFD84D','','rgba(13,13,13,.6)')}${TX(780,300,'BRAIN ONLY',40,'#FFD84D')}`));
  if(k==='result')h=SHOT('headline',16.2,400,980,'hl')+SV(BAR(180,90,'#ff4b4b','CHATGPT','b1',17.6)+BAR(480,170,'#bbbbbb','GOOGLE','b2',17.6)+BAR(780,260,'#FFD84D','BRAIN','b3',17.6),'top:120px')+W('LEAST BRAIN ACTIVITY','#ff4b4b',560,50,'',18.3);
