@@ -46,7 +46,9 @@ def grade(img, amt=1.0, vig=True, warm=None):
             x=np.clip((x-0.035)/0.965,0,1); x=x-0.08*np.clip(x-0.75,0,1)
         elif look=='softcool': # gentle cool, airy
             x=x+np.array([0.025,0.01,-0.015],np.float32)*(1-0.7*skin); x=l4+(x-l4)*0.9
+        elif look=='lift':  # brighten an underexposed face: lift shadows/mids, keep highlights
+            l5=np.clip(l4,1e-4,1); g=np.clip(l5,0,1)**0.72; x=np.clip(x*(g/l5),0,1); x=x-0.06*np.clip(x-0.85,0,1)
         elif look=='warm':  # warm golden-hour, rich
             x=x+np.array([-0.035,0.008,0.035],np.float32); x=l4+(x-l4)*1.08; x=np.clip((x-0.02)/0.98,0,1)
-    if vig: x=x*vignette(*img.shape[:2],strength=0.30+0.15*float(os.environ.get('REEL_COOL','0'))+(0.12 if look in ('moody','film') else 0))
+    if vig and look!='lift': x=x*vignette(*img.shape[:2],strength=0.30+0.15*float(os.environ.get('REEL_COOL','0'))+(0.12 if look in ('moody','film') else 0))
     return np.clip(x*255+0.5,0,255).astype(np.uint8)

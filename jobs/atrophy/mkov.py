@@ -13,4 +13,5 @@ assert 'if(c[4])return ui(s,c)' in js
 js=js.replace("setWord(bt,c[3],c[3].length>9?120:160,960)","setWord(bt,c[3],c[3].length>9?110:150,900)")
 src_dummy=0
 head=head.replace('<div id="ui" class="a" style="inset:0">','<div id="ui" class="a" style="inset:0;transform:translateY(70px)">')
+head=head.replace('rgba(0,0,0,.45) 55%,rgba(0,0,0,.6)','rgba(0,0,0,.22) 55%,rgba(0,0,0,.32)')
 open('overlay.html','w',encoding='utf-8').write(head+js); print('ok')
