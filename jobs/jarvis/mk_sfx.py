@@ -59,13 +59,12 @@ def smp(name):
     b=subprocess.run(['ffmpeg','-v','error','-i',f'/home/claude/uk-reel-studio/assets/sfx/{name}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     x=np.frombuffer(b,np.float32).copy(); return x/(np.abs(x).max() or 1)*0.9
 WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
-# ---- cues (source times) ---- few, cinematic
-put(0.0, RISER, 0.42)                                   # riser under the hook
-put(5.0, CLICK, 0.4); put(5.0, boom(0.6), 0.28)         # MIT proof screenshot lands
-for t in (6.4, 17.6): put(t, CLICK, 0.32)               # paper + headline screenshots
-put(22.2 - len(RISER)/SR, RISER, 0.4)                   # build into "AI Atrophy"
-for t in (49.68, 61.4, 74.6): put(t - 0.1, WOOSH, 0.22) # 3 solutions
-put(88.3, WOOSH, 0.18)                                  # CTA
+# ---- cues (source times) ---- minimal: risers + a few clicks
+put(0.48, RISER, 0.38)                                   # riser under the hook
+for t in (26.6, 28.8, 30.7): put(t, CLICK, 0.3)         # step cards
+put(37.2 - len(RISER)/SR, RISER, 0.4)                   # build into JARVIS speaking (orb)
+put(50.11 - 0.1, WOOSH, 0.2)                            # Handy
+put(55.17 - 0.1, WOOSH, 0.18)                           # CTA
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:
