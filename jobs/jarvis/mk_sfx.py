@@ -62,7 +62,6 @@ WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ---- minimal: risers + a few clicks
 put(0.48, RISER, 0.38)                                   # riser under the hook
 for t in (26.6, 28.8, 30.7): put(t, CLICK, 0.3)         # step cards
-put(37.2 - len(RISER)/SR, RISER, 0.4)                   # build into JARVIS speaking (orb)
 put(50.11 - 0.1, WOOSH, 0.2)                            # Handy
 put(55.17 - 0.1, WOOSH, 0.18)                           # CTA
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
