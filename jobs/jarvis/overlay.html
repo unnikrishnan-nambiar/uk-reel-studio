@@ -128,9 +128,9 @@ const ORB=()=>`<div class="a" style="left:0;top:-130px;width:1080px;height:1920p
 <div class="a" style="left:0;right:0;top:330px;text-align:center;font:700 38px IN;letter-spacing:.5em;color:#9db4ff">J.A.R.V.I.S.</div>
 <div class="a" style="left:0;right:0;top:1180px;text-align:center;font:600 26px IN;letter-spacing:.3em;color:#666">SAMPLE MORNING BRIEFING</div>`;
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
- const rings=['h1','prob','wish','found','steps','run','skills','best','cta'].includes(k);
+ const rings=['h1','wish','found','steps','run','skills','best','cta'].includes(k);
  if(k==='h1')h='';
- if(k==='prob')h=`<div class="a" data-t="7.8" data-z="1" style="left:300px;top:130px;width:480px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 4px #5ac8ff,0 24px 60px rgba(0,0,0,.6);opacity:0"><img id="gimg" style="display:block;width:100%" src="snip/graph/001.jpg"></div>`;
+ if(k==='prob')h=`<div class="a" style="left:0;top:-130px;width:1080px;height:1920px;background:#000;overflow:hidden"><img id="gbg" style="position:absolute;left:-400px;top:0;width:1880px;height:1920px;object-fit:cover;filter:blur(30px) brightness(.55)" src="snip/graph/001.jpg"><img id="gimg" style="position:absolute;left:0;top:300px;width:1080px" src="snip/graph/001.jpg"></div>`;
  if(k==='wish')h=W('J.A.R.V.I.S.','#5ac8ff',300,84,'jw',13.0)+W('A DREAM SINCE FOREVER','#fff',420,44,'',13.4);
  if(k==='found')h=SV(G(17.2,TX(480,90,'FROM STANFORD UNIVERSITY',44,'#fff'))+G(19.8,`${LO('github',300,250,150)}${TX(560,275,'OpenJarvis',72,'#FFD84D')}`),'top:120px')+`<div class="a" data-t="22.4" style="left:0;right:0;top:500px;text-align:center;font:800 70px IN;color:#FFD84D;-webkit-text-stroke:12px #0d0d0d;paint-order:stroke fill;opacity:0">★ <span id="stars">0</span> STARS</div>`;
  if(k==='steps')h=STEP('01','ONE-CLICK INSTALL · 3 MIN',26.6,150)+STEP('02','CONNECT',28.8,262,`<svg width="150" height="64" viewBox="0 0 150 64">${LO('gmail',32,32,58)}${LO('googlecalendar',108,32,58)}</svg>`)+STEP('03','DONE. JARVIS TAKES OVER',30.7,374,`<div style="font:800 46px IN;color:#4be08a">✓</div>`);
@@ -147,7 +147,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
    if(e.tagName==='g'){e.setAttribute('opacity',o);e.style.transform=`translateY(${(1-q)*18}px)`;e.style.transformBox='fill-box'}
    else{e.style.opacity=o;const z=e.dataset.z?` scale(${1+.04*cl((s-e.dataset.t)/4)})`:'';e.style.transform=`translateY(${(1-q)*24}px)${z}`}});
  const rg=$('rg');if(rg){rg.style.opacity=.9*eo(p(s,a,.6))*out;[['r1',14],['r2',-9],['r3',5]].forEach(([id,v])=>{const r=$(id);if(r)r.setAttribute('transform',`rotate(${s*v})`)})}
- if(k==='prob'){const g=$('gimg');if(g)g.src=`snip/graph/${String(1+Math.floor(lt*20)%60).padStart(3,'0')}.jpg`}
+ if(k==='prob'){const n=String(1+Math.min(93,Math.floor(lt*20))).padStart(3,'0');const g=$('gimg'),gb=$('gbg');if(g){g.src=`snip/graph/${n}.jpg`;gb.src=g.src}}
  if(k==='found'){const e=$('stars');if(e)e.textContent=Math.round(19800*eo(p(s,22.4,1.2))).toLocaleString('en-IN')}
  if(k==='skills'){const e=$('sk');if(e)e.textContent=Math.round(13000*eo(p(s,37.3,1.4))).toLocaleString('en-IN')}
  if(k==='wish'){const e=$('jw');if(e)e.style.letterSpacing=(.04+.25*eo(p(s,13.0,1.4)))+'em'}
