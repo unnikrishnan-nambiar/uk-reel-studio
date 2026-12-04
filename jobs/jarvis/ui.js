@@ -42,6 +42,6 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='orb'){const i=Math.min(ENV.length-1,Math.max(0,Math.floor(lt*60)));const v=ENV[i]||0;const o=$('orb'),g=$('glow');
    if(o){o.style.transform=`scale(${1+.08*v+.015*Math.sin(lt*2.4)})`;g.style.opacity=.45+.55*v;$('cl1').style.transform=`translate(${Math.sin(lt*.8)*40}px,${Math.cos(lt*.6)*18}px) rotate(${-8+Math.sin(lt*.5)*6}deg)`;$('cl2').style.transform=`translate(${Math.cos(lt*.7)*50}px,${Math.sin(lt*.9)*14}px) rotate(${-10+Math.cos(lt*.4)*5}deg)`;
    $('orbw').style.opacity=eo(p(s,a,.5))}}
- {const sb=$('sub');if(sb)sb.style.top=(k==='handy'?'1590px':'1370px')}
+ {const sb=$('sub');if(sb){sb.style.top='1370px';sb.style.visibility=(k==='handy'?'hidden':'visible')}}
  if(k==='handy'){const hi=$('himg');if(hi)hi.src=`snip/handy/${String(1+Math.min(155,Math.floor(lt/(b-a)*156))).padStart(3,'0')}.jpg`}
 }
