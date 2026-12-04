@@ -60,7 +60,8 @@ def smp(name):
     x=np.frombuffer(b,np.float32).copy(); return x/(np.abs(x).max() or 1)*0.9
 WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ---- minimal: risers + a few clicks
-put(0.48, RISER, 0.38)                                   # riser under the hook
+put(0.48, RISER, 0.3)                                    # riser as hook line starts
+put(37.2 - len(RISER)/SR, RISER, 0.4)                   # build into JARVIS speaking (orb)
 for t in (26.6, 28.8, 30.7): put(t, CLICK, 0.3)         # step cards
 put(50.11 - 0.1, WOOSH, 0.2)                            # Handy
 put(55.17 - 0.1, WOOSH, 0.18)                           # CTA
