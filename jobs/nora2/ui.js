@@ -4,6 +4,9 @@ function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt
 const W=(t,col,top,sz=46,id='',t0=0,st='')=>`<div class="a" ${id?`id="${id}"`:''} data-t="${t0}" style="left:0;right:0;top:${top}px;text-align:center;font:800 ${sz}px IN;color:${col};-webkit-text-stroke:${Math.round(sz/6)}px #0d0d0d;paint-order:stroke fill;letter-spacing:.04em;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));opacity:0;${st}">${t}</div>`;
 const G=(t0,inner,id='')=>`<g data-t="${t0}" opacity="0" ${id?`id="${id}"`:''}>${inner}</g>`;
 const VID=(nm,st,r=36,id='')=>`<div class="a" ${id?`id="${id}"`:''} data-n="${nm}" data-t="${'T0'}" style="${st};border-radius:${r}px;overflow:hidden;box-shadow:0 0 0 6px #0d0d0d,0 22px 50px rgba(0,0,0,.55);background:#333;opacity:0"><img style="display:block;width:100%" src="snip/${nm}/001.jpg"></div>`;
+// full-screen Nora clip: blurred fill + sharp frame full width
+const NFS=(nm,top,bg='')=>`<div class="a" style="left:0;top:-130px;width:1080px;height:1920px;overflow:hidden;background:${bg||'linear-gradient(#706d78 0,#6b6874 '+(top+300)+'px,#22252f '+(top+980)+'px,#15171e 100%)'}"><img data-fs="${nm}" style="position:absolute;left:${bg?90:0}px;top:${top}px;width:${bg?900:1080}px;${bg?'':'-webkit-mask-image:linear-gradient(#000 80%,transparent 100%)'}" src="snip/${nm}/001.jpg"></div>`;
+const NF={b2:226,b1:136,app:121};
 // cartoon presenter: board + person + 3 audience heads. mode bad (stiff, eyes down) / good (gesturing, eye contact)
 function PRES(mode){const ink='#0d0d0d',skin='#f2c9a0',shirt=mode==='bad'?'#7a8ca8':'#2f6fe0';
  return `<svg class="a" id="pres" data-t="T0" style="left:150px;top:110px;opacity:0" width="780" height="460" viewBox="0 0 780 460">
@@ -34,10 +37,10 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='prob')h=PRES('bad');
  if(k==='why')h=ORB()+W('VOICE MODEL','#9db4ff',470,46,'',14.6);
  if(k==='sol')h=SV(G(28.1,`${I('sparkles',480,200,190,'#FFD84D','','rgba(13,13,13,.6)')}`),'top:120px');
- if(k==='nora')h=VID('b0','left:330px;top:150px;width:420px').replace("data-t=\"T0\"",'data-t="32.3"')+W('NORA · AI AVATAR','#FFD84D',660,44,'',32.9)+W('TALKS','#fff',190,44,'',37.0,'left:20px;right:auto;width:300px')+W('REACTS','#fff',300,44,'',37.6,'left:20px;right:auto;width:300px')+W('INTERRUPTS','#fff',410,44,'',38.3,'left:20px;right:auto;width:300px');
- if(k==='how')h=VID('app','left:340px;top:140px;width:400px').replace('data-t="T0"','data-t="45.2"')+`<svg class="a" id="tap" data-t="47.8" style="left:600px;top:500px;opacity:0;overflow:visible" width="120" height="120" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d0d0d" stroke-width="4">${TI['hand-click']}</g><g stroke="#fff" stroke-width="2">${TI['hand-click']}</g></g></svg>`;
+ if(k==='nora')h=NFS('b2',300)+W('NORA · AI AVATAR','#FFD84D',60,54,'',32.6)+W('TALKS','#fff',940,56,'',37.0,'left:60px;right:auto;width:300px')+W('REACTS','#fff',940,56,'',37.6,'left:390px;right:auto;width:300px')+W('INTERRUPTS','#fff',940,56,'',38.3,'left:700px;right:auto;width:340px');
+ if(k==='how')h=NFS('app',90,'#f5f5f5')+`<svg class="a" id="tap" data-t="47.8" style="left:560px;top:770px;opacity:0;overflow:visible" width="130" height="130" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d0d0d" stroke-width="4">${TI['hand-click']}</g><g stroke="#fff" stroke-width="2">${TI['hand-click']}</g></g></svg>`;
  if(k==='prompt')h=W('TELL NORA:','#FFD84D',150,40,'',49.8)+`<div class="a" id="pp" data-t="49.8" style="left:80px;right:80px;top:225px;text-align:center;font:italic 600 44px/1.4 IN;color:#fff;background:rgba(13,13,13,.72);border-radius:26px;padding:22px 30px;opacity:0"></div>`;
- if(k==='fb')h=`<div class="a" data-t="62.1" style="left:95px;top:150px;width:230px;height:230px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #0d0d0d,0 0 0 12px #FFD84D;opacity:0"><img id="nimg" style="width:100%;height:100%;object-fit:cover" src="snip/b1/001.jpg"></div>`+[['ADJUST YOUR HANDS',67.0],['MORE ACTIONS',68.1],['KEEP EYE CONTACT',69.7]].map(([t,t0],i)=>`<div class="a" data-t="${t0}" style="left:370px;top:${170+i*80}px;font:800 44px IN;color:#fff;-webkit-text-stroke:7px #0d0d0d;paint-order:stroke fill;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));opacity:0"><span style="color:#4be08a">✓</span> ${t}</div>`).join('');
+ if(k==='fb')h=NFS('b1',300)+W('NORA&#39;S FEEDBACK','#FFD84D',60,54,'',62.2)+[['ADJUST YOUR HANDS',67.0],['MORE ACTIONS',68.1],['KEEP EYE CONTACT',69.7]].map(([t,t0],i)=>`<div class="a" data-t="${t0}" style="left:0;right:0;text-align:center;top:${790+i*80}px;font:800 50px IN;color:#fff;-webkit-text-stroke:8px #0d0d0d;paint-order:stroke fill;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));opacity:0"><span style="color:#4be08a">✓</span> ${t}</div>`).join('');
  if(k==='best')h=PRES('good');
  if(k==='cta')h=W('COMMENT','#fff',190,60,'',90.4)+W('TALK','#FFD84D',270,150,'',90.8)+SV(G(93.2,`${I('brand-whatsapp',360,140,120,'#4be08a','','rgba(13,13,13,.6)')}${TX(560,160,'SEND TO A FRIEND',44,'#fff','middle')}`),'top:470px;height:300px');
  if(el.dataset.k!==k+a){el.dataset.k=k+a;el.innerHTML=h}
@@ -50,7 +53,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='why'){const i=Math.min(ENV.length-1,Math.max(0,Math.floor((s-ENV0)*60)));const v=ENV[i]||0;const o=$('orb');if(o){o.style.transform=`scale(${1+.1*v})`;$('glow').style.opacity=.4+.6*v;$('cl1').style.transform=`translate(${Math.sin(lt*.9)*30}px,0) rotate(${-8+Math.sin(lt*.5)*6}deg)`;$('cl2').style.transform=`translate(${Math.cos(lt*.8)*36}px,0) rotate(${-10+Math.cos(lt*.4)*5}deg)`}}
  if(k==='prompt'){const pp=$('pp');if(pp){let cur=-1;PW.forEach((w,i)=>{if(s>=w[0])cur=i});const pg=PAGES.findIndex(([x,y])=>cur<y);const [x0,y0]=PAGES[Math.max(0,pg)];
    pp.innerHTML=PW.slice(x0,y0).map((w,i)=>`<span style="color:${x0+i===cur?'#FFD84D':(x0+i<cur?'#fff':'rgba(255,255,255,.55)')}">${w[1]}</span>`).join(' ')}}
- for(const [id,nm,n] of [['b0','b0',120],['app','app',121]]){const d=el.querySelector(`[data-n="${nm}"] img`);if(d)d.src=`snip/${nm}/${String(1+Math.floor(lt*24)%n).padStart(3,'0')}.jpg`}
- {const ni=$('nimg');if(ni)ni.src=`snip/b1/${String(1+Math.floor(lt*24)%136).padStart(3,'0')}.jpg`}
+ el.querySelectorAll('[data-fs]').forEach(im=>{const nm=im.dataset.fs;const n=NF[nm];im.src=`snip/${nm}/${String(1+(nm==='b1'?(f=>f<n?f:2*n-2-f)(Math.floor(lt*24)%(2*n-2)):nm==='app'?0:Math.min(n-1,Math.floor(lt*24)))).padStart(3,'0')}.jpg`});
+
  {const sb=$('sub');if(sb)sb.style.visibility=(k==='prompt'?'hidden':'visible')}
 }
