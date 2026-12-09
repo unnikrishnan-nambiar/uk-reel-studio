@@ -43,22 +43,20 @@ const $=id=>document.getElementById(id);const cl=(x,a=0,b=1)=>Math.max(a,Math.mi
 const eo=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const p=(t,a,d=.4)=>cl((t-a)/d);
 // edit order (source in/out). Must match segs.py ALL.
-const SEGS=[[0.68, 3.98], [3.98, 6.55], [6.78, 8.58], [8.96, 12.07], [12.42, 14.2], [14.48, 19.25], [19.6, 21.88], [22.27, 26.39], [26.85, 28.63], [29.08, 31.73], [31.99, 37.93], [38.4, 39.72], [39.9, 40.89], [41.04, 43.2], [43.55, 48.15], [48.31, 53.42], [53.88, 55.69], [55.83, 56.64], [56.8, 61.87], [62.48, 64.86], [65.33, 70.04], [70.63, 72.33], [72.46, 74.85], [75.14, 81.5]];
+const SEGS=[[0.68, 3.98], [5.8, 6.55], [6.78, 8.58], [8.96, 12.07], [12.42, 14.2], [14.48, 19.25], [22.27, 26.39], [26.85, 28.63], [29.08, 31.73], [31.99, 34.25], [41.04, 43.2], [43.55, 45.3], [46.6, 48.15], [48.31, 53.42], [53.88, 55.69], [55.83, 56.64], [56.8, 61.87], [65.33, 67.85], [70.63, 72.33], [72.46, 74.85], [75.14, 81.5]];
 function src(t){let b=0;for(const [a,e] of SEGS){const d=e-a;if(t<b+d)return a+(t-b);b+=d}return SEGS[SEGS.length-1][1]}
 // ---------- cues (SOURCE time): [a, b, top word (behind head), bottom word, ui] ----------
 const CUES=[
  [0.68,6.55,'','','h1'],
  [6.78,12.07,'','','study'],
  [12.42,19.25,'','','groups'],
- [19.6,21.88,'','','scan'],
  [22.27,28.63,'','','result'],
  [29.08,31.73,'','','recall'],
- [31.99,33.95,'','','name'],
- [34.4,40.89,'','','numbers'],
+ [31.99,34.25,'','','name'],
  [41.04,43.2,'','','next'],
  [43.55,48.15,'','','fix'],
  [48.31,53.42,'','','one'],
- [53.88,64.86,'','','two'],
+ [53.88,61.87,'','','two'],
  [65.33,74.85,'','','three'],
  [75.14,81.5,'','','cta']];
 
@@ -67,7 +65,7 @@ const HOOK={h1:'CHATGPT WILL<br>KILL YOUR BRAIN.<br><span style=color:#fff;font-
 // ---------- subtitles (SOURCE time) ----------
 const SUB=[
  [0.7,2.9,'ChatGPT നിങ്ങളുടെ തലച്ചോറിനെ നശിപ്പിക്കും.'],[2.95,3.95,'ഇത് ഞാൻ പറഞ്ഞതല്ല,'],
- [4.05,6.5,'ലോകത്തിലെ ഏറ്റവും വലിയ യൂണിവേഴ്സിറ്റിയായ MIT പറഞ്ഞതാ.'],
+ [5.8,6.5,'MIT പറഞ്ഞതാ.'],
  [6.8,8.55,'MIT 54 പേരെ test ചെയ്തു.'],[9.0,10.45,'നാല് മാസം, മൂന്ന് ഗ്രൂപ്പ്.'],[10.5,12.05,'എല്ലാവരോടും ഒരു article എഴുതാൻ പറഞ്ഞു.'],
  [12.44,14.2,'ആദ്യത്തെ ടീമിന് ChatGPT കൊടുത്തു,'],[14.5,16.4,'രണ്ടാമത്തെ ടീമിന് Google കൊടുത്തു,'],[16.45,19.2,'മൂന്നാമത്തെ ടീമിനോട് സ്വന്തം തലച്ചോറ് ഉപയോഗിക്കാൻ പറഞ്ഞു.'],
  [19.65,21.85,'എല്ലാവർക്കും ഒരു brain scan cap-ഉം കൊടുത്തു.'],
@@ -79,7 +77,7 @@ const SUB=[
  [43.6,45.3,'AI നിർത്തേണ്ട ആവശ്യമില്ല.'],[45.35,46.6,'AI നിർത്തുന്നത് മണ്ടത്തരമാണ്.'],[46.65,48.1,'പക്ഷേ ചെയ്യേണ്ട മൂന്ന് കാര്യങ്ങൾ.'],
  [48.33,51.5,'ഒന്ന്: prompt-ന് മുന്നേ രണ്ട് മിനിറ്റ് ഇരുന്ന് ആലോചിക്കുക,'],[51.55,53.4,'എന്താണ് prompt ചെയ്യാൻ ഉദ്ദേശിക്കുന്നതെന്ന്.'],
  [53.9,56.6,'രണ്ട്: decision നമ്മളുടേതാവണം, AI-യുടേതല്ല.'],[56.85,59.6,'AI 25 line-ഉള്ള ഒരു mail തന്നാൽ,'],[59.65,61.85,'ആവശ്യമുള്ള 4 line identify ചെയ്ത് ബാക്കി remove ചെയ്യണം.'],[62.5,64.85,'അത് മനസ്സിലാക്കലാണ് human intelligence.'],
- [65.35,67.3,'മൂന്ന്: type ചെയ്യണ്ട,'],[67.32,70.0,'AI-യോട് സംസാരിക്കുക. Full idea AI-ക്ക് കൊടുക്കാം.'],[70.65,72.3,'AI-യോട് നമ്മളോട് വാദിക്കാൻ പറയാം.'],[72.48,74.8,'നമ്മൾ വാദിക്കും തോറും നമ്മുടെ brain use ചെയ്യുന്നുണ്ട്.'],
+ [65.35,67.3,'മൂന്ന്: type ചെയ്യണ്ട,'],[67.32,67.85,'AI-യോട് സംസാരിക്കുക.'],[70.65,72.3,'AI-യോട് നമ്മളോട് വാദിക്കാൻ പറയാം.'],[72.48,74.8,'നമ്മൾ വാദിക്കും തോറും നമ്മുടെ brain use ചെയ്യുന്നുണ്ട്.'],
  [75.15,77.95,'ഇതിന്റെ full guide വേണമെങ്കിൽ BRAIN എന്ന് comment ചെയ്യൂ.'],[78.05,81.45,'AI ചിന്തിക്കണോ അതോ നിങ്ങൾ നിങ്ങൾക്ക് വേണ്ടി ചിന്തിക്കണോ, ആലോചിച്ചോളൂ.']];
 
 function subAt(s){return SUB.find(c=>s>=c[0]&&s<c[1])}
@@ -115,7 +113,7 @@ const FS=inner=>`<div class="a fsc" style="inset:0;${FSBG}">${inner}</div>`;
 const CH=(t,bg='#FFD84D',fg='#0d0d0d',id='',st='')=>`<span ${id?`id="${id}"`:''} style="display:inline-block;font:800 40px IN;letter-spacing:.06em;color:${fg};background:${bg};border-radius:999px;padding:14px 30px;box-shadow:0 0 0 5px #0d0d0d,0 10px 24px rgba(0,0,0,.5);${st}">${t}</span>`;
 const PH=(inner,st)=>`<div class="a" style="${st};border-radius:64px;background:#0d0d0d;padding:20px;box-sizing:border-box;box-shadow:0 0 0 4px #2a2a2a,0 18px 44px rgba(0,0,0,.6)"><div style="width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;position:relative">${inner}</div></div>`;
 // AI Atrophy - cinematic: soft fades, no bounce, white labels, real screenshots as proof cards above the head.
-const BIG=[[5.8,6.5,'MIT'],[6.8,8.55,'54 PEOPLE'],[9.0,10.0,'4 MONTHS'],[19.7,21.8,'BRAIN SCAN'],[23.0,26.3,'OWN BRAIN WON'],[26.9,28.6,'LEAST'],[29.1,31.7,'NOT ONE LINE'],[33.3,33.95,'AI ATROPHY'],[35.5,37.9,'20 NUMBERS'],[38.4,40.85,'NOW? 1 OR 2'],[42.0,43.15,'YOUR THINKING'],[43.6,45.3,"DON'T QUIT AI"],[49.8,51.5,'2 MIN'],[54.5,56.6,'YOU DECIDE'],[57.2,58.9,'25 LINES'],[59.7,61.0,'4 LINES'],[63.7,64.85,'HUMAN'],[67.3,70.0,'TALK'],[71.2,72.3,'ARGUE'],[76.9,77.95,'BRAIN'],[78.1,81.45,'YOU THINK']];
+const BIG=[[5.8,6.5,'MIT'],[6.8,8.55,'54 PEOPLE'],[9.0,10.0,'4 MONTHS'],[19.7,21.8,'BRAIN SCAN'],[23.0,26.3,'OWN BRAIN WON'],[26.9,28.6,'LEAST'],[29.1,31.7,'NOT ONE LINE'],[32.9,34.25,'AI ATROPHY'],[35.5,37.9,'20 NUMBERS'],[38.4,40.85,'NOW? 1 OR 2'],[42.0,43.15,'YOUR THINKING'],[43.6,45.3,"DON'T QUIT AI"],[49.8,51.5,'2 MIN'],[54.5,56.6,'YOU DECIDE'],[57.2,58.9,'25 LINES'],[59.7,61.0,'4 LINES'],[63.7,64.85,'HUMAN'],[67.3,70.0,'TALK'],[71.2,72.3,'ARGUE'],[76.9,77.95,'BRAIN'],[78.1,81.45,'YOU THINK']];
 function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt.innerHTML='';bt.dataset.k='';return}setWord(bt,g[2],g[2].length>9?110:150,900);bt.style.top='1150px';animWord(bt,s,g[0],g[1])}
 const W=(t,col,top,sz=46,id='',t0=0)=>`<div class="a" ${id?`id="${id}"`:''} data-t="${t0}" style="left:0;right:0;top:${top}px;text-align:center;font:800 ${sz}px IN;color:${col};-webkit-text-stroke:${Math.round(sz/6)}px #0d0d0d;paint-order:stroke fill;letter-spacing:.04em;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));opacity:0">${t}</div>`;
 const G=(t0,inner)=>`<g data-t="${t0}" opacity="0">${inner}</g>`;
@@ -133,7 +131,7 @@ const GG=`<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35
 const RL=(n,x,y,sz)=>`<g transform="translate(${x},${y})"><rect x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" rx="${sz*.24}" fill="${n==='chatgpt'?'#000':'#fff'}" stroke="#0d0d0d" stroke-width="6"/>${n==='chatgpt'?`<g transform="translate(${-sz*.31},${-sz*.31}) scale(${sz*.62/24})"><path d="${LG.openai.d}" fill="#fff"/></g>`:`<g transform="translate(${-sz*.31},${-sz*.31}) scale(${sz*.62/48})">${GG}</g>`}</g>`;
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='h1')h=NEWS(5.8,300,'MIT Media Lab','June 2025','Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task','Your Brain on ChatGPT');
- if(k==='study')h=NEWS(6.9,330,'TIME','June 2025','ChatGPT May Be Eroding Critical Thinking Skills, According to a New MIT Study','Eroding Critical Thinking','','ns',1.2)+W('54 PEOPLE · 4 MONTHS · 3 GROUPS','#fff',250,46,'',9.0);
+ if(k==='study')h=NEWS(5.8,300,'MIT Media Lab','June 2025','Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task','Your Brain on ChatGPT')+NEWS(9.0,360,'TIME','June 2025','ChatGPT May Be Eroding Critical Thinking Skills, According to a New MIT Study','Eroding Critical Thinking','','ns',1.8);
  if(k==='groups')h=SV(G(12.9,`${RL('chatgpt',180,150,150)}${TX(180,300,'CHATGPT',40,'#fff')}`)+G(15.0,`${RL('google',480,150,150)}${TX(480,300,'GOOGLE',40,'#fff')}`)+G(16.5,`${I('brain',780,150,150,'#FFD84D','','rgba(13,13,13,.6)')}${TX(780,300,'OWN BRAIN',40,'#FFD84D')}`));
  if(k==='scan')h=SV(G(19.7,`${I('brain',480,170,190,'#FFD84D','br','rgba(13,13,13,.6)')}${I('wave-sine',250,170,120,'#5ac8ff')}${I('wave-sine',710,170,120,'#5ac8ff')}${TX(480,360,'EEG BRAIN SCAN',46,'#fff')}`));
  if(k==='result')h=NEWS(22.3,300,'Boston.com','June 2025','New MIT study brings potential downsides of ChatGPT use to light','downsides of ChatGPT','','hl')+SV(BAR(180,90,'#ff4b4b','CHATGPT','b1',24.0)+BAR(480,170,'#bbbbbb','GOOGLE','b2',24.0)+BAR(780,260,'#FFD84D','OWN BRAIN','b3',24.0),'top:120px')+W('LEAST BRAIN ACTIVITY','#ff4b4b',560,50,'',27.0);

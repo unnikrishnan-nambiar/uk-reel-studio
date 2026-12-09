@@ -65,7 +65,7 @@ put(5.8, CLICK, 0.38)                                   # MIT proof lands
 for t in (6.9, 22.3): put(t, CLICK, 0.3)                # paper + headline
 put(29.2, CLICK, 0.3)                                   # 83%
 put(33.3 - len(RISER)/SR, RISER, 0.35)                  # build into "AI Atrophy"
-for t in (48.3, 53.9, 65.33): put(t - 0.1, WOOSH, 0.2)  # 3 solutions
+for t in (48.31, 53.88, 65.33): put(t, WOOSH, 0.2)  # 3 solutions
 put(75.14, WOOSH, 0.18)                                 # CTA
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
