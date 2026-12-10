@@ -1,5 +1,5 @@
 // AI Atrophy - cinematic: soft fades, no bounce, white labels, real screenshots as proof cards above the head.
-const BIG=[[4.8,5.6,'MIT'],[6.4,10.4,'54 PEOPLE'],[18.2,20.2,'LEAST'],[22.1,23.16,'AI ATROPHY'],[24.4,25.85,'SHRINKS'],[27.9,28.6,'WEAK'],[30.0,31.2,'10 NUMBERS'],[31.7,33.45,'NOW?'],[37.6,38.05,'NO.'],[39.4,41.45,'YOUR THINKING'],[43.6,44.7,"DON'T QUIT AI"],[46.5,47.77,'PAWN'],[53.3,58.13,'2 MIN'],[61.9,63.5,'YOU DECIDE'],[66.3,68.24,'25 LINES'],[69.9,70.73,'4 LINES'],[73.0,74.13,'HUMAN'],[78.6,82.31,'TALK'],[83.5,84.3,'ARGUE'],[89.9,91.96,'BROADCAST'],[93.4,94.3,'JOIN'],[95.5,96.78,'COMMENT']];
+const BIG=[[4.8,5.6,'MIT'],[6.4,10.4,'54 PEOPLE'],[18.2,20.2,'LEAST'],[22.1,23.16,'AI ATROPHY'],[24.4,25.85,'SHRINKS'],[27.9,28.6,'WEAK'],[30.0,31.2,'10 NUMBERS'],[31.7,33.45,'NOW?'],[37.6,38.05,'NO.'],[39.4,41.45,'YOUR THINKING'],[43.6,44.7,"DON'T QUIT AI"],[46.5,47.77,'PAWN'],[53.3,58.13,'2 MIN'],[61.9,63.5,'YOU DECIDE'],[66.3,68.24,'25 LINES'],[69.9,70.73,'4 LINES'],[73.0,74.13,'HUMAN'],[78.6,82.31,'TALK'],[83.5,84.3,'ARGUE'],[98.73,99.78,'BRAIN'],[99.93,103.28,'YOU THINK']];
 function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt.innerHTML='';bt.dataset.k='';return}setWord(bt,g[2],g[2].length>9?110:150,900);bt.style.top='1150px';animWord(bt,s,g[0],g[1])}
 const W=(t,col,top,sz=46,id='',t0=0)=>`<div class="a" ${id?`id="${id}"`:''} data-t="${t0}" style="left:0;right:0;top:${top}px;text-align:center;font:800 ${sz}px IN;color:${col};-webkit-text-stroke:${Math.round(sz/6)}px #0d0d0d;paint-order:stroke fill;letter-spacing:.04em;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));opacity:0">${t}</div>`;
 const G=(t0,inner)=>`<g data-t="${t0}" opacity="0">${inner}</g>`;
@@ -21,15 +21,16 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='groups')h=SV(G(10.7,`${RL('chatgpt',180,150,150)}${TX(180,300,'CHATGPT',40,'#fff')}`)+G(12.4,`${RL('google',480,150,150)}${TX(480,300,'GOOGLE',40,'#fff')}`)+G(13.9,`${I('brain',780,150,150,'#FFD84D','','rgba(13,13,13,.6)')}${TX(780,300,'BRAIN ONLY',40,'#FFD84D')}`));
  if(k==='result')h=NEWS(16.2,300,'Boston.com','June 2025','New MIT study brings potential downsides of ChatGPT use to light','downsides of ChatGPT','','hl')+SV(BAR(180,90,'#ff4b4b','CHATGPT','b1',17.6)+BAR(480,170,'#bbbbbb','GOOGLE','b2',17.6)+BAR(780,260,'#FFD84D','BRAIN','b3',17.6),'top:120px')+W('LEAST BRAIN ACTIVITY','#ff4b4b',560,50,'',18.3);
  
+ if(k==='name')h=W('AI ATROPHY','#FFD84D',300,110,'atw',21.6);
  if(k==='muscle')h=SV(G(23.9,`${I('barbell',250,170,170,'#fff','','rgba(13,13,13,.6)')}${TX(250,345,'MUSCLE',40,'#fff')}`)+G(25.9,`${I('brain',710,170,170,'#FFD84D','','rgba(13,13,13,.6)')}${TX(710,345,'BRAIN',40,'#FFD84D')}`)+G(27.4,TX(480,190,'→',90,'#fff')))+W('UNUSED = WEAK','#ff4b4b',590,50,'',28.0);
  if(k==='numbers')h=SV(G(29.6,`${I('phone',300,170,170,'#fff','','rgba(13,13,13,.6)')}${TX(300,345,'THEN: 10+ NUMBERS',36,'#fff')}`)+G(31.3,`${I('phone-off',660,170,170,'#ff4b4b','','rgba(13,13,13,.6)')}${TX(660,345,'NOW?',40,'#ff4b4b')}`));
  if(k==='map')h=SV(G(33.7,`${I('map-pin',300,170,170,'#fff','','rgba(13,13,13,.6)')}${TX(300,345,'NO MAP',40,'#fff')}`)+G(36.2,`${I('map-off',660,170,170,'#ff4b4b','','rgba(13,13,13,.6)')}${TX(660,345,'NOW?',40,'#ff4b4b')}`));
  if(k==='next')h=SV(G(38.9,`${I('brain',480,160,190,'#FFD84D','br','rgba(13,13,13,.6)')}`))+W('NEXT: YOUR THINKING','#fff',560,58,'',39.4);
- if(k==='fix')h=W('DON&#39;T PAWN YOUR','#fff',300,64,'',44.8)+W('THINKING','#FFD84D',390,96,'',45.2);
+ if(k==='fix')h=W('DON&#39;T QUIT AI','#FFD84D',330,96,'',42.0);
  if(k==='one')h=W('3 THINGS','#fff',260,60,'',48.5)+SV(G(53.3,`${I('clock',480,170,170,'#FFD84D','ck','rgba(13,13,13,.6)')}`),'top:300px')+W('1 · THINK 2 MIN FIRST','#FFD84D',260,54,'w1',53.3);
  if(k==='two')h=W('2 · YOU DECIDE','#FFD84D',220,56,'',61.5)+SV(G(64.0,MAIL()),'top:280px')+W('HUMAN INTELLIGENCE','#fff',660,52,'',72.9);
  if(k==='three')h=W('3 · TALK, DON&#39;T TYPE','#FFD84D',220,56,'',74.7)+SV(G(76.9,`${I('keyboard',280,190,160,'#888','kb','rgba(13,13,13,.6)')}`)+G(78.6,`${I('microphone',680,190,170,'#FFD84D','','rgba(13,13,13,.6)')}`)+G(82.9,`${I('message-chatbot',480,190,170,'#fff','','rgba(13,13,13,.6)')}${TX(480,365,'ARGUE WITH ME',46,'#fff')}`),'top:270px');
- if(k==='cta')h=SV(G(88.4,`${I('broadcast',480,170,180,'#FFD84D','','rgba(13,13,13,.6)')}${TX(480,350,'BLACKBOX',56,'#fff')}`))+W('BROADCAST CHANNEL · LINK IN PROFILE','#FFD84D',590,40,'',90.0)+W('AGREE? DISAGREE?','#fff',300,70,'cb1',94.4)+W('COMMENT.','#FFD84D',400,96,'',94.9);
+ if(k==='cta')h=W('COMMENT','#fff',260,64,'',97.13)+W('BRAIN','#FFD84D',350,150,'cb',98.73)+W('FOR THE FULL GUIDE','#fff',530,44,'',99.13);
  if(el.dataset.k!==k+a){el.dataset.k=k+a;el.innerHTML=h}
  const out=cl((b-s)/.25);
  el.querySelectorAll('[data-t]').forEach(e=>{const q=eo(p(s,+e.dataset.t,.5));const o=q*out;
@@ -44,6 +45,6 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='next'){const e=$('br');if(e)e.style.opacity=.55+.45*Math.abs(Math.sin(lt*2.2))}
  if(k==='one'){const w=$('w1');const t3=document.querySelector('#ui [data-t="48.5"]');if(t3)t3.style.opacity=Math.min(+t3.style.opacity,1-eo(p(s,53.0,.3)));const e=$('ck');if(e)e.style.transform=`rotate(${lt*40}deg)`}
  if(k==='two'){const q=eo(p(s,69.2,.8));document.querySelectorAll('#ui .ml').forEach(r=>{if(!r.classList.contains('keep'))r.setAttribute('opacity',1-.85*q)});const m=$('mlab');if(m)m.textContent=s>69.6?'4 LINES':'25 LINES'}
- if(k==='cta'){const f=1-eo(p(s,94.1,.3));document.querySelectorAll('#ui svg, #ui [data-t="90"]').forEach(e=>{e.style.opacity=Math.min(+(e.style.opacity||1),f)})}
+ if(k==='cta'){const e=$('cb');if(e)e.style.letterSpacing=(.04+.1*eo(p(s,98.73,1)))+'em'}
  if(k==='three'){const e=$('kb');if(e)e.style.opacity=1-.6*eo(p(s,78.6,.5));const f=1-eo(p(s,82.5,.4));document.querySelectorAll('#ui g[data-t="76.9"],#ui g[data-t="78.6"]').forEach(g=>g.setAttribute('opacity',Math.min(+g.getAttribute('opacity'),f)))}
 }

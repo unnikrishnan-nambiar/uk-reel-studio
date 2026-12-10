@@ -65,7 +65,7 @@ for t in (4.8, 6.3, 16.2): put(t, CLICK, 0.3)           # news clippings land
 put(31.3, CLICK, 0.26)                                  # NOW?
 put(22.61 - len(RISER)/SR, RISER, 0.32)                 # build into "AI Atrophy"
 for t in (53.29, 61.38, 74.5): put(t, WOOSH, 0.18)      # 3 solutions
-put(88.36, WOOSH, 0.16)                                 # CTA
+put(96.95, WOOSH, 0.16)                                 # CTA
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:
