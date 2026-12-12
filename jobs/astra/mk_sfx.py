@@ -61,10 +61,14 @@ def smp(name):
 WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ---- light
 put(2.6 - len(RISER)/SR, RISER, 0.34)                   # riser into the hook payoff
-for t in (8.0, 12.0, 17.2): put(t, CLICK, 0.26)         # proof strip, name, plan chips land
-for t in (22.66, 34.18, 47.14): put(t, WOOSH, 0.18)     # use case 1 / 2 / 3
-for t in (51.9, 55.4): put(t, CLICK, 0.24)              # 3x counter, 25% faster
-put(60.22, WOOSH, 0.16)                                 # CTA
+for t in (7.7, 12.1): put(t, CLICK, 0.24)               # frames strip, movement X
+put(16.95, WOOSH, 0.2)                                  # Introducing card
+put(18.7, CLICK, 0.24)                                  # 1 2 3 circles
+for t in (22.66, 34.18, 47.14): put(t, WOOSH, 0.18)     # #01 #02 #03
+for t in (49.9, 58.2): put(t, CLICK, 0.24)              # limit toast, 3x counter
+put(60.22, WOOSH, 0.16)                                 # benchmark table
+for t in (65.0, 73.2, 77.8): put(t, CLICK, 0.22)        # 67%, $14/$49, $4 highlight
+put(88.9, WOOSH, 0.16)                                  # CTA
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:
