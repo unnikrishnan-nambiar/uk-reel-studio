@@ -59,19 +59,10 @@ def smp(name):
     b=subprocess.run(['ffmpeg','-v','error','-i',f'/home/claude/uk-reel-studio/assets/sfx/{name}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     x=np.frombuffer(b,np.float32).copy(); return x/(np.abs(x).max() or 1)*0.9
 WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
-# ---- cues (source times) ---- light: risers peak on each reveal, clicks on each landing. No wooshes.
-R=lambda t,v=0.3: put(t - len(RISER)/SR, RISER, v)
-R(2.6, 0.34)                                            # hook payoff
-R(16.95, 0.3)                                           # Astra hero card
-for t in (22.66, 34.18, 47.14): R(t, 0.26)              # #01 #02 #03
-R(64.11, 0.26)                                          # benchmark table
-R(89.5, 0.26)                                           # ASTRA comment box
-for t in (7.04, 8.1, 11.6, 14.9): put(t, CLICK, 0.24)   # panel opens, frames land, red X's, audio -> text
-for t in (19.6, 19.95, 20.3): put(t, CLICK, 0.2)        # circles 1 2 3 light up
-for t in (25.95, 30.4): put(t, CLICK, 0.22)             # phone, Wait for #03
-for t in (38.4, 41.4): put(t, CLICK, 0.22)              # files + chart, money leak
-put(49.5, CLICK, 0.24)                                  # limit toast
-for t in (65.6, 73.2, 74.0, 77.6): put(t, CLICK, 0.22)  # 67.3%, $14.30, $49.98, $4.40
+# ---- cues (source times) ---- minimal: 2 risers, 5 clicks, low volume.
+put(2.6 - len(RISER)/SR, RISER, 0.26)                    # hook payoff
+put(16.95 - len(RISER)/SR, RISER, 0.24)                  # Astra hero card
+for t in (22.66, 34.18, 47.14, 77.6, 89.5): put(t, CLICK, 0.18)   # #01 #02 #03, $4.40, ASTRA box
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:
