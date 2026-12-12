@@ -61,13 +61,14 @@ def smp(name):
 WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ---- light
 put(2.6 - len(RISER)/SR, RISER, 0.34)                   # riser into the hook payoff
-for t in (7.7, 12.1): put(t, CLICK, 0.24)               # frames strip, movement X
-put(16.95, WOOSH, 0.2)                                  # Introducing card
-put(18.7, CLICK, 0.24)                                  # 1 2 3 circles
+put(7.04, WOOSH, 0.16)                                  # Astra panel opens (old ChatGPT)
+for t in (8.1, 11.6): put(t, CLICK, 0.24)               # frames land, red X's
+put(16.95, WOOSH, 0.2)                                  # Astra hero card
+put(19.6, CLICK, 0.22)                                  # 1 2 3 circles light
 for t in (22.66, 34.18, 47.14): put(t, WOOSH, 0.18)     # #01 #02 #03
-for t in (49.9, 58.2): put(t, CLICK, 0.24)              # limit toast, 3x counter
-put(60.22, WOOSH, 0.16)                                 # benchmark table
-for t in (65.0, 73.2, 77.8): put(t, CLICK, 0.22)        # 67%, $14/$49, $4 highlight
+for t in (25.95, 38.4, 49.5): put(t, CLICK, 0.22)       # phone, files+chart, limit toast
+put(64.11, WOOSH, 0.16)                                 # benchmark table
+for t in (65.6, 73.2, 77.6): put(t, CLICK, 0.22)        # 67.3%, $14.30/$49.98, $4.40
 put(88.9, WOOSH, 0.16)                                  # CTA
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
