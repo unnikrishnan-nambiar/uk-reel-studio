@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IN;src:url(../../templates/fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:IN;src:url(../../templates/fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:IN;src:url(../../templates/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:ML;src:url(../../templates/fonts/noto-sans-malayalam-malayalam-700-normal.woff2);font-weight:700}
+@font-face{font-family:ML;src:url(../../templates/fonts/noto-sans-malayalam-malayalam-800-normal.woff2);font-weight:800}
+html,body{margin:0;background:transparent}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:IN;color:#fff;-webkit-font-smoothing:antialiased}
+.a{position:absolute}.hide{display:none!important}
+.word{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.92}
+.word span{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent}
+.win{background:none;box-sizing:border-box;filter:drop-shadow(2px 0 0 #0d0d0d) drop-shadow(-2px 0 0 #0d0d0d) drop-shadow(0 2px 0 #0d0d0d) drop-shadow(0 -2px 0 #0d0d0d) drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.win .lab{color:#fff;font-size:28px!important}
+.bar{display:none}
+.dot{width:14px;height:14px;border-radius:50%}
+.wt{margin:0 auto;font:700 18px IN;letter-spacing:.22em;color:#9aa3d6;padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.06)}
+.lab{font:700 20px IN;letter-spacing:.18em;color:#9aa3d6}
+.pill{display:inline-flex;align-items:center;gap:10px;font:800 24px IN;letter-spacing:.12em;color:#0d0d0d;background:#FFD84D;border-radius:999px;padding:12px 22px}
+.btn{display:inline-flex;align-items:center;gap:14px;border-radius:999px;font:800 44px IN;padding:24px 46px;color:#fff}
+.shot{display:block;width:936px;border-radius:14px}
+.bub{max-width:640px;font:700 38px/1.3 IN,ML;padding:20px 26px;border-radius:26px}
+/* hook: ONE box, yellow text on black, static */
+#hook{left:50%;top:190px;transform:translateX(-50%);width:max-content;max-width:1010px;text-align:center;background:#0d0d0d;color:#FFF06A;font:800 54px/1.16 IN;letter-spacing:-.02em;padding:24px 36px 30px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+/* subtitles: no box, line shown in full, then covered word by word */
+#sub{left:80px;right:140px;top:1370px;text-align:center;font:700 44px/1.38 ML,IN}
+#sub b{font-weight:700;position:relative;display:inline-block;margin:0 .12em;color:#fff;
+  text-shadow:0 0 3px #000,0 0 3px #000,0 2px 0 #000,0 3px 10px rgba(0,0,0,.8)}
+#sub b i{position:absolute;left:0;top:0;font-style:normal;color:#FFD84D;white-space:nowrap}
+</style></head><body><div id="st">
+<div id="B" class="a" style="inset:0"><div id="top" class="word"></div></div>
+<div id="T" class="a" style="inset:0">
+  <div id="fade" class="a" style="left:0;right:0;top:1200px;height:720px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45) 55%,rgba(0,0,0,.6))"></div>
+  <div id="ui" class="a" style="inset:0"></div>
+  <div id="bot" class="word"></div>
+  <div id="hook" class="a hide"></div>
+  <div id="sub" class="a"></div>
+</div>
+</div>
+<script>
+const Q=new URLSearchParams(location.search),PASS=Q.get('pass')||'T';
+const $=id=>document.getElementById(id);const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d=.4)=>cl((t-a)/d);
+// edit order (source in/out). Must match segs.py ALL.
+const SEGS=[[0.62, 6.77], [7.04, 11.19], [11.49, 16.58], [16.95, 22.38], [22.66, 25.88], [26.02, 32.44], [34.18, 36.63], [38.36, 43.21], [47.14, 51.45], [51.73, 55.05], [55.23, 57.76], [60.22, 63.85], [64.11, 74.4]];
+function src(t){let b=0;for(const [a,e] of SEGS){const d=e-a;if(t<b+d)return a+(t-b);b+=d}return SEGS[SEGS.length-1][1]}
+// ---------- cues (SOURCE time): [a, b, top word (behind head), bottom word, ui] ----------
+const CUES=[[0.62, 6.77, "", "", "h1"], [7.04, 11.19, "", "PROBLEM", "prob"], [11.49, 16.58, "", "NEW MODEL", "solve"], [16.95, 22.38, "", "WHO GETS IT", "plans"], [22.66, 32.44, "", "USE CASE 1", "uc1"], [34.18, 43.21, "", "USE CASE 2", "uc2"], [47.14, 55.05, "", "USE CASE 3", "uc3"], [55.23, 57.76, "", "FASTER", "fast"], [60.22, 74.4, "", "COMMENT ASTRA", "cta"]];
+function cue(s){return CUES.find(c=>s>=c[0]&&s<c[1])}
+const HOOK={h1:'1 Claude prompt doubled my wifi.<br>Don\'t pay, your fix: free.'};
+// ---------- subtitles (SOURCE time) ----------
+const SUB=[
+ [0.10,2.85,'Claude doubled my WiFi speed'],
+ [3.80,6.00,"Don't upgrade your WiFi plan"],[6.03,9.42,'One Claude prompt doubled my WiFi speed'],
+ [10.83,12.70,"Wait, don't scold the WiFi guy"],[12.70,15.75,'This Claude prompt doubled my WiFi speed'],
+ [17.52,20.62,"My WiFi is slow whenever I'm in a meeting"],
+ [20.85,22.62,'Even when I start a download with no meeting'],[22.62,24.17,'Still slow'],
+ [24.35,27.40,'I reset the router. Nothing changed.'],
+ [27.40,29.58,'Fed up, I told my WiFi guy'],
+ [29.87,31.57,'"Bro, my WiFi speed is not enough."'],
+ [31.93,35.41,'He said, "Son, for more speed you need a plan upgrade."'],
+ [35.80,37.15,'"There is no other way."'],
+ [37.50,39.60,'Fine. I decided to upgrade my plan.'],
+ [39.98,42.08,'Still, no change in my WiFi'],
+ [42.23,44.45,'So I asked Claude if there is any way to fix this'],[44.45,45.75,'I gave it this prompt'],
+ [45.93,49.58,'First, it checked if I get the speed I pay for'],
+ [49.87,51.77,'I was getting only 40%'],
+ [52.22,56.52,'Then it ran a few checks: DNS, signal, everything'],
+ [56.88,58.70,"You don't even need to know what they are"],
+ [58.70,60.75,'After all that, Claude told me'],[60.75,63.87,'Many unwanted apps were using my net in the background'],
+ [64.27,65.70,'I said I would remove them'],
+ [65.70,69.60,"Best part: it even checked if my neighbour's WiFi"],[69.60,72.00,'and mine are on the same channel'],
+ [72.00,74.95,'If both share a channel, my speed drops'],
+ [74.95,78.40,'To fix that, Claude moves me to a different channel'],
+ [78.40,80.90,'Before that, Claude asks: "Shall I change it?"'],[80.90,83.45,'Only if I say yes does Claude go ahead'],
+ [86.57,89.08,'My WiFi speed went from about 40% to 80%'],
+ [83.47,86.55,'For the detailed guide, comment WIFI'],
+ [89.24,92.78,'Follow, then send this to the friend who scolds his WiFi guy']];
+function subAt(s){return SUB.find(c=>s>=c[0]&&s<c[1])}
+function setSub(s){const el=$('sub');const c=subAt(s);if(!c){el.innerHTML='';el.dataset.k='';return}
+  if(el.dataset.k!==c[2]){el.dataset.k=c[2];el.innerHTML=c[2].split(' ').map(w=>`<b>${w}<i>${w}</i></b>`).join(' ')}
+  const ws=[...el.children],L=ws.map(w=>w.textContent.length/2),T=L.reduce((x,y)=>x+y,0);
+  const d=c[1]-c[0],a=c[0]+Math.min(.25,d*.1),e=c[1]-Math.min(.35,d*.15);const pr=cl((s-a)/(e-a))*T;let acc=0;
+  ws.forEach((w,i)=>{const f=cl((pr-acc)/L[i]);acc+=L[i];const ii=w.firstElementChild;ii.style.clipPath=`inset(-20% ${100-f*100}% -20% 0)`});
+  el.style.opacity=cl((s-c[0])/.08)}
+// ---------- big 3D words (yellow + black) ----------
+function style(el,size){el.style.fontSize=size+'px';const o=Math.max(3,Math.round(size*.022));
+  el.style.filter=`drop-shadow(${o}px 0 0 #0d0d0d) drop-shadow(-${o}px 0 0 #0d0d0d) drop-shadow(0 ${o}px 0 #0d0d0d) drop-shadow(0 -${o}px 0 #0d0d0d) drop-shadow(0 5px 0 #0d0d0d) drop-shadow(0 10px 0 #0d0d0d) drop-shadow(0 16px 24px rgba(0,0,0,.55))`;
+  [...el.children].forEach(sp=>{sp.style.backgroundImage='linear-gradient(#FFD84D,#FFD84D)'})}
+function setWord(el,txt,maxSize,maxW){if(el.dataset.k!==txt){el.dataset.k=txt;el.innerHTML=txt.split('').map(ch=>`<span>${ch===' '?'&nbsp;':ch}</span>`).join('');
+  style(el,maxSize);const W=[...el.children].reduce((s,x)=>s+x.getBoundingClientRect().width,0);if(W>maxW)style(el,maxSize*maxW/W)}}
+function animWord(el,t,a,b){const n=el.children.length;const ord=[...Array(n).keys()].sort((x,y)=>((x*7+3)%n)-((y*7+3)%n));
+  [...el.children].forEach((sp,i)=>{const k=p(t,a+ord.indexOf(i)*.03,.22);sp.style.opacity=eo(k);sp.style.transform=`translateY(${(1-eo(k))*-40}px) scale(${1.5-.5*back(k)})`});
+  el.style.opacity=cl((b-t)/.1)}
+// ---------- UI ----------
+function win(title,inner,st){return `<div class="win a" style="${st}"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="wt">${title}</span><span style="width:62px"></span></div>${inner}</div>`}
+const WS='left:60px;top:200px;width:960px';
+function gaugeSvg(){let t='';for(let i=0;i<=10;i++){const a=Math.PI*(1-i/10);t+=`<line x1="${300+Math.cos(a)*200}" y1="${290-Math.sin(a)*200}" x2="${300+Math.cos(a)*226}" y2="${290-Math.sin(a)*226}" stroke="#9aa3d6" stroke-width="${i%5?3:6}"/>`}
+  return `<svg width="600" height="320"><path d="M60 290 A240 240 0 0 1 540 290" fill="none" stroke="#2a2a52" stroke-width="34" stroke-linecap="round"/><path id="garc" d="M60 290 A240 240 0 0 1 540 290" fill="none" stroke="#FFD84D" stroke-width="34" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="filter:drop-shadow(0 0 12px #ffb800)"/>${t}<line id="gnd" x1="300" y1="290" x2="300" y2="110" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="300" cy="290" r="20" fill="#fff"/></svg>`}
+function setGauge(v){$('garc').setAttribute('stroke-dasharray',`${v} 100`);$('gnd').setAttribute('transform',`rotate(${-90+v*1.8} 300 290)`)}
+// Astra (WiFi template): explainer cards on the video. Keys: prob, solve, plans, uc1, uc2, uc3, fast, cta.
+function ui(s,c){const k=c[4],el=$('ui');let h='';
+ const box=(x,y,w,hh,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="28" fill="${fill}" stroke="#0d0d0d" stroke-width="8"/>`;
+ if(k==='prob'){h=SV(`${box(120,60,720,220,'#fff')}${TX(480,150,'Everyone says',60,'#0d0d0d')}${TX(480,235,'GPT 7',120,'#0d0d0d')}`)}
+ if(k==='solve'){h=SV(`${box(90,40,780,300,'#0d0d0d')}${TX(480,160,'GPT-6.3 Astra',110,'#FFD84D')}${TX(480,260,'Rolling out 11 Dec',56,'#fff')}`)}
+ if(k==='plans'){const L=['Plus','Pro','Business','Edu','Enterprise'];h=SV(`${L.map((t,i)=>box(120+(i%2)*400,40+Math.floor(i/2)*100,360,80,i%2?'#fff':'#FFD84D')+TX(300+(i%2)*400,100+Math.floor(i/2)*100,t,46,'#0d0d0d')).join('')}${TX(480,400,'ChatGPT + Codex',50,'#fff')}`)}
+ if(k==='uc1'){h=SV(`${box(120,40,720,90,'#0d0d0d')}${TX(480,102,'1 · Speaking practice',52,'#fff')}${box(260,170,440,90,'#fff')}${TX(480,228,'Say it in English',44,'#0d0d0d')}${box(260,290,440,90,'#FFD84D')}${TX(480,348,'Native audio + video',44,'#0d0d0d')}`)}
+ if(k==='uc2'){const v=[70,45,88,60];h=SV(`${box(120,40,720,90,'#0d0d0d')}${TX(480,102,'2 · Business analysis',52,'#fff')}${v.map((y,i)=>`<rect x="${200+i*150}" y="${400-y*2.2}" width="100" height="${y*2.2}" fill="#FFD84D" stroke="#0d0d0d" stroke-width="6"/>`).join('')}`)}
+ if(k==='uc3'){h=SV(`${box(120,40,720,90,'#0d0d0d')}${TX(480,102,'3 · More usage',52,'#fff')}${TX(480,290,'3×',200,'#FFD84D')}${TX(480,380,'Astra usage vs GPT-6.2',44,'#fff')}`)}
+ if(k==='fast'){h=SV(`${box(160,120,640,200,'#fff')}${TX(480,250,'25% faster',96,'#0d0d0d')}`)}
+ if(k==='cta'){h=SV(`${box(120,80,720,260,'#0d0d0d')}${TX(480,190,'Comment ASTRA',96,'#FFD84D')}${TX(480,280,'for the free guide',48,'#fff')}`)}
+ el.innerHTML=h;el.dataset.k=k+a;
+}
+window.setCaps=()=>{};
+window.frame=t=>{const s=src(t),c=cue(s);
+  if(PASS==='B'){$('T').classList.add('hide');const tp=$('top');
+    if(!c||!c[2]){tp.innerHTML='';tp.dataset.k='';return}
+    setWord(tp,c[2],230,980);tp.style.top='200px';animWord(tp,s,c[0],c[1]);return}
+  $('B').classList.add('hide');const bt=$('bot');
+  const hk=c&&HOOK[c[4]];$('hook').classList.toggle('hide',!hk);if(hk&&$('hook').dataset.k!==c[4]){$('hook').dataset.k=c[4];$('hook').innerHTML=hk}
+  setSub(s);
+  if(!c){bt.innerHTML='';bt.dataset.k='';$('ui').innerHTML='';$('ui').dataset.k='';return}
+  if(c[3]){setWord(bt,c[3],c[3].length>9?120:160,960);bt.style.top='1180px';animWord(bt,s,c[0]+(hk?.6:.15),c[1])}else{bt.innerHTML='';bt.dataset.k=''}
+  if(c[4]&&!hk)return ui(s,c);else{$('ui').innerHTML='';$('ui').dataset.k=''}
+};
+</script></body></html>
