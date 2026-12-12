@@ -20,7 +20,7 @@ html,body{margin:0;background:transparent}
 .shot{display:block;width:936px;border-radius:14px}
 .bub{max-width:640px;font:700 38px/1.3 IN,ML;padding:20px 26px;border-radius:26px}
 /* hook: ONE box, yellow text on black, static */
-#hook{left:0;right:0;top:290px;text-align:center;color:#FFD84D;font:800 92px/1.0 IN;letter-spacing:-.02em;-webkit-text-stroke:18px #0d0d0d;paint-order:stroke fill;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+#hook{left:0;right:0;top:290px;text-align:center;color:#FFD84D;font:800 80px/1.02 IN;letter-spacing:-.02em;-webkit-text-stroke:18px #0d0d0d;paint-order:stroke fill;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
 /* subtitles: no box, line shown in full, then covered word by word */
 #sub{left:100px;right:100px;top:1370px;text-align:center;font:700 44px/1.38 ML,IN}
 #sub b{font-weight:700;position:relative;display:inline-block;margin:0 .12em;color:#fff;
@@ -57,7 +57,7 @@ const CUES=[
  [88.90,96.50,'','','cta']];
 
 function cue(s){return CUES.find(c=>s>=c[0]&&s<c[1])}
-const HOOK={h1:'IS THIS GPT 7?<br><span style=color:#fff>NO, IT IS 6.3 ASTRA.</span>'};
+const HOOK={h1:'DON’T WAIT FOR GPT 7.<br><span style=color:#fff>6.3 ALREADY GIVES<br>YOU ITS POWER.</span>'};
 // ---------- subtitles (SOURCE time) ----------
 const SUB=[
  [0.7,3.8,'ChatGPT ഏറ്റവും പുതിയ മോഡലായി GPT 6.3 launch ചെയ്തു.'],[4.0,6.7,'Use ചെയ്തവരൊക്കെ പറയുന്നു ഇത് 6 അല്ല, 7 ആണെന്ന്.'],
