@@ -43,7 +43,7 @@ const $=id=>document.getElementById(id);const cl=(x,a=0,b=1)=>Math.max(a,Math.mi
 const eo=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const p=(t,a,d=.4)=>cl((t-a)/d);
 // edit order (source in/out). Must match segs.py ALL.
-const SEGS=[[0.62, 4.05], [4.05, 6.77], [7.04, 11.19], [11.49, 12.95], [14.15, 16.58], [16.95, 22.38], [22.66, 25.88], [26.02, 32.44], [34.18, 38.05], [38.36, 43.21], [43.39, 46.75], [47.14, 51.45], [58.1, 59.9], [60.22, 63.85], [64.11, 67.62], [70.85, 74.34], [74.6, 76.26], [76.53, 76.9], [77.2, 79.9], [88.9, 92.0], [94.05, 96.5]];
+const SEGS=[[0.62, 4.05], [4.05, 6.77], [7.04, 11.19], [11.49, 12.95], [14.15, 16.58], [16.95, 22.38], [22.66, 25.88], [26.02, 32.44], [34.18, 38.05], [38.36, 43.21], [43.39, 46.75], [47.14, 51.45], [51.73, 55.05], [58.1, 59.9], [60.22, 63.85], [64.11, 67.62], [70.85, 74.34], [74.6, 76.26], [76.53, 76.9], [77.2, 79.9], [88.9, 92.0], [94.05, 96.5]];
 function src(t){let b=0;for(const [a,e] of SEGS){const d=e-a;if(t<b+d)return a+(t-b);b+=d}return SEGS[SEGS.length-1][1]}
 // ---------- cues (SOURCE time): [a, b, top word (behind head), bottom word, ui] ----------
 const CUES=[
@@ -70,6 +70,7 @@ const SUB=[
  [38.4,43.2,'മൂന്ന് മാസത്തെ sales-ഉം supplier bills-ഉം കൊടുത്താൽ, നമ്മൾ എവിടെ പൈസ കളയുന്നു എന്ന് GPT പറഞ്ഞുതരും.'],
  [43.45,46.7,'പഴയ models-നെക്കാളും നന്നായിട്ട് ഇത് financial analysis-ഉം ചെയ്യും.'],
  [47.2,51.4,'മൂന്നാമത്തെ കാര്യം: GPT use ചെയ്യുമ്പോ "limit reached" message കാണാറില്ലേ?'],
+ [51.8,55.0,'ഇനി "limit reached" കാണാൻ കുറച്ചധികം സമയം എടുക്കും.'],
  [58.1,59.9,'ഒരേ പൈസയ്ക്ക് മൂന്നിരട്ടി work.'],
  [60.3,63.8,'Coding-ലും ഇത് അടിപൊളിയാണ്. കാരണം ഒരു test-ൽ'],
  [64.15,67.6,'Claude-ന് 65% mark കിട്ടിയപ്പോ ഇതിന് കിട്ടിയത് 67%.'],
@@ -113,7 +114,7 @@ const PH=(inner,st)=>`<div class="a" style="${st};border-radius:64px;background:
 // GPT 6.3 Astra v3 - split layout: top half = Astra-design animation panel (dark space, blue glow, glass cards), bottom half = face.
 // Animations only where they explain something; full face elsewhere with chest words.
 const BIG=[[2.6,3.6,'GPT 6.3'],[5.4,6.7,'6 OR 7?'],[20.2,22.3,'SEES + HEARS'],[58.2,59.9,'3X WORK'],[61.6,63.85,'CODING'],[89.6,92.0,'ASTRA'],[94.4,96.5,'SHARE']];
-const SPLR=[[4.05,6.77],[7.04,16.58],[16.95,22.38],[22.66,32.44],[34.18,46.75],[47.14,51.45],[64.11,79.90]];
+const SPLR=[[4.05,6.77],[7.04,16.58],[16.95,22.38],[22.66,32.44],[34.18,46.75],[47.14,55.05],[64.11,79.90]];
 const isSplit=s=>SPLR.some(([a,b])=>s>=a-1e-3&&s<=b+1e-3);
 function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g||isSplit(s)){bt.innerHTML='';bt.dataset.k='';return}setWord(bt,g[2],g[2].length>9?110:150,900);bt.style.top='1150px';animWord(bt,s,g[0],g[1])}
 const W=(t,col,top,sz=46,id='',t0=0)=>`<div class="a" ${id?`id="${id}"`:''} data-t="${t0}" style="left:0;right:0;top:${top}px;text-align:center;font:800 ${sz}px IN;color:${col};-webkit-text-stroke:${Math.round(sz/6)}px #0d0d0d;paint-order:stroke fill;letter-spacing:.04em;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));opacity:0">${t}</div>`;
@@ -174,8 +175,8 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
    V(43.39,46.8,'left:0;right:0;top:120px',T('FINANCIAL<br><span style="color:#FFD84D">ANALYSIS</span>',120))+
    V(43.9,46.8,'left:0;right:0;top:470px;display:flex;justify-content:center;gap:28px',`<div style="${GL}padding:26px 34px;text-align:center;opacity:.6"><div style="font:700 28px IN;letter-spacing:.12em;color:#8fa3d6">OLD MODELS</div></div><div style="font:800 70px IN;color:#7fb2ff;align-self:center">→</div><div style="${GL}background:rgba(255,216,77,.14);border:4px solid #FFD84D;padding:26px 34px;text-align:center"><div style="font:700 28px IN;letter-spacing:.12em;color:#ffe9a0">GPT-6.3 ASTRA</div><div style="font:800 54px IN;color:#FFD84D;margin-top:8px">Better</div></div>`));
  if(k==='uc3')h=PAN(NUMS('03','3X USAGE',47.14,49.4)+
-   V(49.5,51.5,'left:110px;right:110px;top:200px;background:#2b2b2b;border-radius:26px;padding:34px 36px;display:flex;align-items:center;gap:26px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:2px solid #444',`<svg width="80" height="80" viewBox="-40 -40 80 80">${I('alert-triangle',0,0,66,'#FFD84D')}</svg><div style="font:700 46px/1.2 IN;color:#fff">You've reached your limit</div>`,'toast')+
-   V(50.0,51.5,'left:110px;right:110px;top:470px',[['GPT-6.2 Astra',1,'#7fb2ff'],['GPT-6.3 Astra',3,'#FFD84D']].map(([n,m,col],i)=>`<div style="display:flex;align-items:center;gap:22px;margin-bottom:34px"><div style="width:270px;font:800 38px IN;color:#fff;text-align:right">${n}</div><div style="flex:1;height:84px;position:relative"><div class="ub" data-m="${m}" style="position:absolute;left:0;top:0;height:84px;width:0;border-radius:16px;background:${col}"></div></div><div style="width:90px;font:800 60px IN;color:${col}">${m}×</div></div>`).join('')+T('USAGE · Plus · Pro · Business (OpenAI)',30,'#8fa3d6','font-weight:700')));
+   V(49.5,52.5,'left:110px;right:110px;top:200px;background:#2b2b2b;border-radius:26px;padding:34px 36px;display:flex;align-items:center;gap:26px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:2px solid #444',`<svg width="80" height="80" viewBox="-40 -40 80 80">${I('alert-triangle',0,0,66,'#FFD84D')}</svg><div style="font:700 46px/1.2 IN;color:#fff">You've reached your limit</div>`,'toast')+
+   V(52.6,55.15,'left:110px;right:110px;top:300px',[['GPT-6.2 Astra',1,'#7fb2ff'],['GPT-6.3 Astra',3,'#FFD84D']].map(([n,m,col],i)=>`<div style="display:flex;align-items:center;gap:22px;margin-bottom:34px"><div style="width:270px;font:800 38px IN;color:#fff;text-align:right">${n}</div><div style="flex:1;height:84px;position:relative"><div class="ub" data-m="${m}" style="position:absolute;left:0;top:0;height:84px;width:0;border-radius:16px;background:${col}"></div></div><div style="width:90px;font:800 60px IN;color:${col}">${m}×</div></div>`).join('')+T('USAGE · Plus · Pro · Business (OpenAI)',30,'#8fa3d6','font-weight:700')));
  if(k==='code'){const C=[['GPT-6.3<br>Astra','67.3%','$4.40',1],['Claude<br>Opus 5.5','65.8%','$14.30',0],['Claude<br>Fable 5.2','65.8%','$49.98',0]];
    h=PAN(V(64.11,80,'left:0;right:0;top:44px;text-align:center',CHIP('CODING TEST · TERMINAL-BENCH'))+
    V(64.2,80,'left:60px;right:60px;top:140px;height:740px;display:flex;gap:20px',C.map(([n,sc,co,hi],i)=>`<div class="col" data-i="${i}" style="flex:1;${GL}${hi?'background:rgba(255,216,77,.12);border:4px solid #FFD84D;':''}border-radius:26px;text-align:center;padding:30px 8px;box-sizing:border-box">
@@ -204,7 +205,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
    el.querySelectorAll('.sw').forEach(r=>{const i=+r.dataset.i;const hh=20+120*Math.abs(Math.sin(s*7+i*.8))*Math.abs(Math.sin(s*3+i*.4));r.setAttribute('height',hh);r.setAttribute('y',110-hh/2)})}
  if(k==='uc1'){const o=$('orb');if(o)o.style.transform=`scale(${1+.08*Math.sin(s*6)+.05*Math.sin(s*11)})`;const pt=$('ptx');if(pt)pt.textContent=s<28.4?'Listening to your tone…':'Sounds nervous here. Slow down and try again.'}
  if(k==='uc2'){el.querySelectorAll('.mbar').forEach(r=>{const i=+r.dataset.i;const hh=250*(+r.dataset.v)*eo(p(s,39.0+i*.25,.6));r.setAttribute('height',hh);r.setAttribute('y',320-hh)});}
- if(k==='uc3'){el.querySelectorAll('.ub').forEach(e=>{e.style.width=(33.3*(+e.dataset.m)*eo(p(s,50.2,.7)))+'%'})}
+ if(k==='uc3'){el.querySelectorAll('.ub').forEach(e=>{e.style.width=(33.3*(+e.dataset.m)*eo(p(s,52.9,.8)))+'%'})}
  if(k==='code'){el.querySelectorAll('.sc').forEach((e,i)=>{e.style.opacity=cl((s-(i===0?65.6:i===1?64.6:66.2))/.3)});
    el.querySelectorAll('.co').forEach((e,i)=>{e.style.opacity=cl((s-(i===0?77.6:72.4+i*.8))/.3)});
    el.querySelectorAll('.col').forEach((e,i)=>{if(i>0)e.style.opacity=s>77.6?.5:1})}
