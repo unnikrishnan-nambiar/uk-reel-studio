@@ -19,16 +19,17 @@ const CARD=(src,t0,t1,top,w)=>`<div class="a card" data-a="${t0}" data-b="${t1}"
 const NEWS=(t0,top,outlet,date,head,mark,extra='',id='',rot=-1.5)=>`<div class="a" ${id?`id="${id}"`:''} data-t="${t0}" style="box-sizing:border-box;left:70px;width:940px;top:${top}px;background:#fbfaf6;border-radius:6px;padding:26px 34px 30px;box-shadow:0 0 0 2px #0d0d0d,0 22px 50px rgba(0,0,0,.55);transform-origin:center;rotate:${rot}deg;opacity:0">
 <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:16px"><span style="font:900 34px Georgia,'DejaVu Serif',serif;letter-spacing:.06em;color:#111;text-transform:uppercase">${outlet}</span><span style="font:600 24px IN;color:#666">${date}</span></div>
 <div style="font:800 46px/1.18 Georgia,'DejaVu Serif',serif;color:#111">${head.replace(mark,`<span style="background:linear-gradient(transparent 52%,#FFD84D 52%)">${mark}</span>`)}</div>${extra}</div>`;
+const ILOGO=(x,y,sz,t0,label,id='')=>`<g class="pop" data-t0="${t0}" opacity="0"><g ${id?`id="${id}"`:''} style="transform-box:fill-box;transform-origin:center"><image href="instinct_logo.png" x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}"/></g>${label?TX(x,y+sz*0.8,label,40,'#FFD84D','middle'):''}</g>`;
 const SVI=(inner,sty,id)=>SV(inner,sty).replace('<svg ',`<svg id="${id}" `);
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const sb=$('sub');if(sb)sb.style.top='1510px';}
  if(k==='uses')h=SV(IL('plane',230,210,192,4.9,'FLIGHTS')+IL('bell-ringing',480,210,192,5.9,'REMINDERS')+IL('checklist',730,210,192,6.7,'TASKS'),'top:90px');
- if(k==='free')h=SV(IL('brand-whatsapp',330,210,240,8.3,'WHATSAPP','#fff')+`<g class="pop" data-t0="9.0" opacity="0">${TX(480,240,'+',110,'#fff')}</g>`+IL('robot',630,210,240,9.4,'INSTINCT','#FFD84D'),'top:90px')+W('PERSONAL ASSISTANT','#fff',520,44,'',11.0);
+ if(k==='free')h=SV(IL('brand-whatsapp',330,210,240,8.3,'WHATSAPP','#fff')+`<g class="pop" data-t0="9.0" opacity="0">${TX(480,240,'+',110,'#fff')}</g>`+ILOGO(630,210,220,9.4,'INSTINCT'),'top:90px')+W('PERSONAL ASSISTANT','#fff',520,44,'',11.0);
  if(k==='stuck')h=SV(`<g class="pop" data-t0="16.4" opacity="0">${I('message-circle',480,210,270,'#fff','','rgba(13,13,13,.55)')}${TX(480,240,'…',130,'#fff','middle','dots')}</g><g class="pop" data-t0="17.3" opacity="0">${I('x',640,90,130,'#ff4b4b','','rgba(13,13,13,.6)')}</g>`,'top:90px')+W('NO REPLY','#ff4b4b',520,48,'',17.4);
- if(k==='posts')h=NEWS(19.8,40,'Beebom','Dec 2026','Meta Will Block Instinct AI Assistant on WhatsApp in India from December 14','Block Instinct','','',-1.5)+NEWS(20.6,250,'TechCrunch','10 Dec 2026','AI agent Instinct rolls out its own app ahead of WhatsApp removal','WhatsApp removal','','',1.5);
- if(k==='rule')h=SV(IL('brand-whatsapp',330,210,224,22.4,'','#fff')+IL('robot',630,210,224,22.9,'','#fff')+`<g class="pop" data-t0="24.0" opacity="0">${I('ban',630,210,320,'#ff4b4b','ban1')}</g>`,'top:90px')+W('NO FULL AI ASSISTANTS','#fff',500,44,'',24.2);
+ if(k==='posts')h=NEWS(19.8,40,'Beebom','Dec 2026','Meta Will Block Instinct AI Assistant on WhatsApp in India from December 14','Block Instinct','','',-1.5)+NEWS(20.6,340,'TechCrunch','10 Dec 2026','AI agent Instinct rolls out its own app ahead of WhatsApp removal','WhatsApp removal','','',1.5);
+ if(k==='rule')h=SV(IL('brand-whatsapp',330,210,224,22.4,'','#fff')+ILOGO(630,210,206,22.9,'')+`<g class="pop" data-t0="24.0" opacity="0">${I('ban',630,210,320,'#ff4b4b','ban1')}</g>`,'top:90px')+W('NO FULL AI ASSISTANTS','#fff',500,44,'',24.2);
  if(k==='why')h=W('THEIR OWN PRODUCT?','#fff',260,54,'',27.6)+W('OR SCARED OF INSTINCT?','#FFD84D',380,54,'',30.1);
- if(k==='trick')h=SV(IL('robot',480,210,272,32.9,'','#FFD84D','rb')+`<g class="pop" data-t0="34.0" opacity="0">${I('check',650,90,120,'#7ee08a','','rgba(13,13,13,.6)')}</g>`,'top:90px')+W('THE TRICK IS INSIDE','#fff',520,46,'',34.0);
+ if(k==='trick')h=SV(ILOGO(480,210,250,32.9,'','rb')+`<g class="pop" data-t0="34.0" opacity="0">${I('check',650,90,120,'#7ee08a','','rgba(13,13,13,.6)')}</g>`,'top:90px')+W('THE TRICK IS INSIDE','#fff',520,46,'',34.0);
  if(k==='move')h=`<div class="a card" data-a="36.15" data-b="37.7" style="left:240px;top:250px;width:600px;opacity:0;background:#fff;border:5px solid #0d0d0d;border-radius:30px;padding:26px 30px;font:800 54px IN;color:#0d0d0d;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4)">1 message <span style="display:inline-block;background:#0d0d0d;color:#0d0d0d;border-radius:10px;padding:0 14px;filter:blur(1px)">██████</span></div>`+
    SVI(IL('brand-apple',300,210,208,37.8,'IPHONE')+`<g class="pop" data-t0="38.4" opacity="0">${I('arrow-right',480,210,110,'#fff')}</g>`+IL('message-circle',660,210,208,38.8,'MESSAGES','#FFD84D'),'top:90px','m1')+
    SVI(IL('brand-android',225,210,192,40.2,'ANDROID')+`<g class="pop" data-t0="40.8" opacity="0">${I('arrow-right',395,210,90,'#fff')}</g>`+IL('brand-telegram',575,210,192,41.2,'TELEGRAM','#FFD84D')+IL('lock',790,210,192,41.8,'SIGNAL','#FFD84D'),'top:90px','m2')+
@@ -43,7 +44,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  el.querySelectorAll('.pop').forEach(g=>{const t0=+g.dataset.t0;const q=eo(p(s,t0,.35));g.setAttribute('opacity',q*out);g.setAttribute('transform',`translate(0,${(1-q)*20})`)});
  {const hk=$('hook');if(hk)hk.style.opacity=k==='h1'?1-eo(p(s,3.85,.3)):'';}
  if(k==='stuck'){const d=$('dots');if(d)d.setAttribute('opacity',.4+.6*Math.abs(Math.sin(s*4)))}
- if(k==='trick'){const r=$('rb');if(r)r.style.transform=`rotate(${Math.sin(s*5)*4}deg)`}
+ if(k==='trick'){const r=$('rb');if(r)r.style.transform=`translateX(${Math.sin(s*3)*8}px)`}
  if(k==='move'){const set=(id,a0,a1)=>{const e=$(id);if(e)e.style.opacity=eo(p(s,a0,.3))*(1-eo(p(s,a1,.3)))};set('m1',37.7,39.9);set('m2',40.1,43.2);set('m3',43.4,46.3);
    const cs=$('cs');if(cs)cs.style.opacity=Math.min(+cs.style.opacity,eo(p(s,44.6,.3)))}
  if(k==='end'){const f=$('fs');if(f)f.style.opacity=eo(p(s,60.8,.3))}
