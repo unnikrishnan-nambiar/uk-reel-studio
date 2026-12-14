@@ -60,9 +60,9 @@ def smp(name):
     x=np.frombuffer(b,np.float32).copy(); return x/(np.abs(x).max() or 1)*0.9
 WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 # ---- cues (source times) ---- minimal: 2 risers, 5 clicks, low volume.
-put(2.6 - len(RISER)/SR, RISER, 0.26)                    # hook payoff
-put(16.95 - len(RISER)/SR, RISER, 0.24)                  # Astra hero card
-for t in (22.66, 34.18, 47.14, 77.6, 89.5): put(t, CLICK, 0.18)   # #01 #02 #03, $4.40, ASTRA box
+put(2.6 - len(RISER)/SR, RISER, 0.26)                    # hook: "1 trick"
+put(32.69 - len(RISER)/SR, RISER, 0.24)                  # "the trick is inside Instinct"
+for t in (17.3, 24.0, 36.15, 48.4, 52.4): put(t, CLICK, 0.18)   # X, ban, 1 message, brain safe, WHATSAPP box
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:

@@ -1,0 +1,16 @@
+const SUB=[
+ [0.6,2.25,'WhatsApp banned Instinct.'],[2.3,4.1,'But there\'s a trick to keep using it.'],
+ [4.3,8.1,'Lots of people used Instinct for flight bookings, reminders and pending tasks.'],
+ [8.2,12.7,'For people like me, it was a free personal assistant,'],
+ [13.2,15.35,'right inside WhatsApp. So easy to use.'],
+ [16.3,19.5,'But since this morning, it\'s stuck.'],
+ [19.8,21.9,'"WhatsApp banned Instinct" posts are everywhere.'],
+ [22.3,26.7,'The reason: Meta\'s new rule. No full AI assistants on WhatsApp.'],
+ [27.3,30.0,'Maybe they\'re bringing their own product.'],[30.0,32.15,'Or maybe they\'re scared of Instinct.'],
+ [32.7,35.55,'But don\'t worry. The trick is inside Instinct itself.'],
+ [36.1,37.65,'Send just one message.'],[37.7,40.05,'Then use it in your iPhone\'s Messages app,'],
+ [40.1,43.3,'or on Telegram or Signal on Android.'],[43.4,46.2,'Android\'s Messages app is coming soon too.'],
+ [46.5,48.25,'All your tasks will still be there.'],[48.3,51.0,'Instinct\'s brain stays safe.'],
+ [51.7,55.15,'Want that message and the full switching guide?'],[55.2,57.4,'Comment WHATSAPP. I\'ll DM it to you.'],
+ [57.8,60.75,'It has use cases and how to get an invite.'],[60.8,62.55,'Follow for updates like this.'],
+ [62.6,65.1,'Send this to a friend who\'d find Instinct useful.']];
