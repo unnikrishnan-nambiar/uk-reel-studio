@@ -16,13 +16,16 @@ const STEP=(n,txt,t0,top,on=true)=>`<div class="a" data-t="${t0}" style="box-siz
 // icon with a small label under it, popping in at t0 (WiFi style: outline icon, yellow accent disc)
 const IL=(name,x,y,sz,t0,label,col='#fff',id='')=>`<g class="pop" data-t0="${t0}" opacity="0">${I(name,x,y,sz,col,id,'rgba(13,13,13,.55)')}${label?TX(x,y+sz*0.8,label,40,'#FFD84D','middle'):''}</g>`;
 const CARD=(src,t0,t1,top,w)=>`<div class="a card" data-a="${t0}" data-b="${t1}" style="left:${(1080-w)/2}px;top:${top}px;width:${w}px;opacity:0;border-radius:22px;overflow:hidden;border:5px solid #0d0d0d;box-shadow:0 14px 40px rgba(0,0,0,.45)"><img src="${src}" style="display:block;width:100%"></div>`;
+const NEWS=(t0,top,outlet,date,head,mark,extra='',id='',rot=-1.5)=>`<div class="a" ${id?`id="${id}"`:''} data-t="${t0}" style="box-sizing:border-box;left:70px;width:940px;top:${top}px;background:#fbfaf6;border-radius:6px;padding:26px 34px 30px;box-shadow:0 0 0 2px #0d0d0d,0 22px 50px rgba(0,0,0,.55);transform-origin:center;rotate:${rot}deg;opacity:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:16px"><span style="font:900 34px Georgia,'DejaVu Serif',serif;letter-spacing:.06em;color:#111;text-transform:uppercase">${outlet}</span><span style="font:600 24px IN;color:#666">${date}</span></div>
+<div style="font:800 46px/1.18 Georgia,'DejaVu Serif',serif;color:#111">${head.replace(mark,`<span style="background:linear-gradient(transparent 52%,#FFD84D 52%)">${mark}</span>`)}</div>${extra}</div>`;
 const SVI=(inner,sty,id)=>SV(inner,sty).replace('<svg ',`<svg id="${id}" `);
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const sb=$('sub');if(sb)sb.style.top='1510px';}
  if(k==='uses')h=SV(IL('plane',230,210,192,4.9,'FLIGHTS')+IL('bell-ringing',480,210,192,5.9,'REMINDERS')+IL('checklist',730,210,192,6.7,'TASKS'),'top:90px');
  if(k==='free')h=SV(IL('brand-whatsapp',330,210,240,8.3,'WHATSAPP','#fff')+`<g class="pop" data-t0="9.0" opacity="0">${TX(480,240,'+',110,'#fff')}</g>`+IL('robot',630,210,240,9.4,'INSTINCT','#FFD84D'),'top:90px')+W('PERSONAL ASSISTANT','#fff',520,44,'',11.0);
  if(k==='stuck')h=SV(`<g class="pop" data-t0="16.4" opacity="0">${I('message-circle',480,210,270,'#fff','','rgba(13,13,13,.55)')}${TX(480,240,'…',130,'#fff','middle','dots')}</g><g class="pop" data-t0="17.3" opacity="0">${I('x',640,90,130,'#ff4b4b','','rgba(13,13,13,.6)')}</g>`,'top:90px')+W('NO REPLY','#ff4b4b',520,48,'',17.4);
- if(k==='posts')h=CARD('post.jpg',19.8,22.0,60,500);
+ if(k==='posts')h=NEWS(19.8,40,'Beebom','Dec 2026','Meta Will Block Instinct AI Assistant on WhatsApp in India from December 14','Block Instinct','','',-1.5)+NEWS(20.6,250,'TechCrunch','10 Dec 2026','AI agent Instinct rolls out its own app ahead of WhatsApp removal','WhatsApp removal','','',1.5);
  if(k==='rule')h=SV(IL('brand-whatsapp',330,210,224,22.4,'','#fff')+IL('robot',630,210,224,22.9,'','#fff')+`<g class="pop" data-t0="24.0" opacity="0">${I('ban',630,210,320,'#ff4b4b','ban1')}</g>`,'top:90px')+W('NO FULL AI ASSISTANTS','#fff',500,44,'',24.2);
  if(k==='why')h=W('THEIR OWN PRODUCT?','#fff',260,54,'',27.6)+W('OR SCARED OF INSTINCT?','#FFD84D',380,54,'',30.1);
  if(k==='trick')h=SV(IL('robot',480,210,272,32.9,'','#FFD84D','rb')+`<g class="pop" data-t0="34.0" opacity="0">${I('check',650,90,120,'#7ee08a','','rgba(13,13,13,.6)')}</g>`,'top:90px')+W('THE TRICK IS INSIDE','#fff',520,46,'',34.0);
