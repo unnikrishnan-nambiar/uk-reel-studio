@@ -63,8 +63,8 @@ WOOSH=smp('woosh'); CLICK=smp('camera_click'); RISER=smp('riser')
 put(3.75 - len(RISER)/SR, RISER, 0.28)                   # hook: peaks on "ChatGPT 6.3 ..."
 put(47.06 - len(RISER)/SR, RISER, 0.2)                   # "bigger risk"
 put(68.28 - len(RISER)/SR, RISER, 0.2)                   # "game over"
-for t in (23.85, 32.95): put(t, WOOSH, 0.14)             # proof clip cards slide in
-for t in (9.95, 12.55, 19.9, 21.5, 22.05, 30.85, 38.3, 39.7, 41.2, 50.3, 57.6, 63.85, 71.3, 74.6, 80.0, 84.4, 91.3, 92.6): put(t, CLICK, 0.15)
+for t in (14.92, 52.7): put(t, WOOSH, 0.12)              # split screen opens             # proof clip cards slide in
+for t in (9.95, 12.55, 38.3, 39.7, 41.2, 50.3, 63.85, 71.3, 74.6, 80.0, 84.4, 91.3, 92.6): put(t, CLICK, 0.15)
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:
