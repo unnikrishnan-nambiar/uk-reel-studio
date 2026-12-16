@@ -50,13 +50,13 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  splitClip(s);
  {const sb=$('sub');if(sb&&inSplit(s))sb.style.top='990px'}
  if(k==='joke'){const KX=610,KY=20,KS=84,KG=14,keys=['1','2','3','4','5','6','7','8','9','*','0','#'];let g='';
-  g+=`<polygon id="beam" points="215,125 ${KX-10},${KY} ${KX-10},${KY+4*(KS+KG)}" fill="rgba(255,216,77,.14)" stroke="rgba(255,216,77,.5)" stroke-width="3"/>`;
+  g+=`<polygon id="beam" points="200,110 ${KX-10},${KY} ${KX-10},${KY+4*(KS+KG)}" fill="rgba(255,216,77,.14)" stroke="rgba(255,216,77,.5)" stroke-width="3"/>`;
   keys.forEach((t,i)=>{const x=KX+(i%3)*(KS+KG),y=KY+Math.floor(i/3)*(KS+KG);g+=`<g><rect id="k${t==='*'?'s':t==='#'?'h':t}" x="${x}" y="${y}" width="${KS}" height="${KS}" rx="20" fill="rgba(13,13,13,.62)" stroke="#0d0d0d" stroke-width="5"/><rect x="${x+3}" y="${y+3}" width="${KS-6}" height="${KS-6}" rx="17" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>${TX(x+KS/2,y+KS/2+15,t,44,'#fff')}</g>`});
   g+=`<rect id="scan" x="${KX-14}" y="${KY}" width="${3*KS+2*KG+28}" height="10" rx="5" fill="#ff4b4b" opacity="0"/>`;
-  for(let i=0;i<4;i++)g+=`<g><rect x="${60+i*80}" y="270" width="68" height="84" rx="16" fill="rgba(13,13,13,.7)" stroke="#0d0d0d" stroke-width="5"/><rect x="${63+i*80}" y="273" width="62" height="78" rx="13" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${TX(94+i*80,328,'',50,'#fff','middle','sl'+i)}</g>`;
-  g+=TX(210,250,'PIN',34,'#FFD84D','middle','plab');
-  g+=I('device-cctv',150,110,160,'#fff','cam','rgba(13,13,13,.55)')+`<circle id="rec" cx="240" cy="40" r="13" fill="#ff4b4b" stroke="#0d0d0d" stroke-width="4"/>`;
-  g+=TX(210,415,'',36,'#ff5a4e','middle','dec');
+  for(let i=0;i<4;i++)g+=`<g><rect x="${285+i*80}" y="280" width="68" height="84" rx="16" fill="rgba(13,13,13,.7)" stroke="#0d0d0d" stroke-width="5"/><rect x="${288+i*80}" y="283" width="62" height="78" rx="13" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${TX(319+i*80,338,'',50,'#fff','middle','sl'+i)}</g>`;
+  g+=TX(437,262,'PIN',34,'#FFD84D','middle','plab');
+  g+=`<line x1="140" y1="170" x2="140" y2="300" stroke="#0d0d0d" stroke-width="14" stroke-linecap="round"/><line id="wire" x1="140" y1="170" x2="140" y2="300" stroke="#FFD84D" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/>`+`<g id="gpt" style="transform-box:fill-box;transform-origin:center">${RL(140,320,104)}</g>`+I('device-cctv',140,95,150,'#fff','cam','rgba(13,13,13,.55)')+`<circle id="rec" cx="225" cy="28" r="13" fill="#ff4b4b" stroke="#0d0d0d" stroke-width="4"/>`;
+  g+=TX(437,420,'',36,'#ff5a4e','middle','dec');
   h=SVI(POP(6.65,g),'top:90px','tz');}
  if(k==='model')h=NUM(12.55,0.9,150,190,6.3,'d1','#FFD84D','n63')+W('NEW MODEL · LAST WEEK','#fff',370,44,'',12.9);
  if(k==='wrote')h=SV(IL('writing',300,210,210,15.1,'WRITES ON PAPER')+POP(17.0,I('arrow-right',480,210,100,'#fff'))+IL('video',660,210,210,17.7,'SENDS A VIDEO'),'top:90px');
@@ -90,7 +90,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
   const sc=$('scan');if(sc){const a0=8.3,a1=9.9;const on=s>=a0&&s<a1;sc.setAttribute('opacity',on?.85:0);if(on){const ph=((s-a0)*1.6)%1;sc.setAttribute('y',20+ph*380)}}
   const bm=$('beam');if(bm)bm.setAttribute('fill',s>=8.3?'rgba(255,75,75,.16)':'rgba(255,216,77,.14)');
   const cm=$('cam');if(cm)cm.style.transform=`rotate(${s<8.3?Math.sin(s*1.4)*7:-4}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1);
-  const dc=$('dec');if(dc)dc.textContent=s>=9.95?'PIN DECODED':s>=8.3?'DECODING'+'.'.repeat(1+Math.floor(s*3)%3):'';}
+  {const w=$('wire');if(w){w.setAttribute('stroke-dashoffset',String(-s*60));w.setAttribute('stroke',s>=8.3?'#ff5a4e':'#FFD84D')}const gp=$('gpt');if(gp)gp.style.transform=`scale(${s>=8.3?1+.06*Math.abs(Math.sin(s*6)):1})`}const dc=$('dec');if(dc)dc.textContent=s>=9.95?'PIN DECODED':s>=8.3?'DECODING'+'.'.repeat(1+Math.floor(s*3)%3):'';}
  if(k==='risk'){const e=$('br');if(e)e.style.opacity=Math.min(+e.style.opacity,1-eo(p(s,50.0,.3)))}
  if(k==='cam'){const cm=$('cam');if(cm)cm.style.transform=`rotate(${Math.sin(s*1.3)*9}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1)}
  if(k==='lips'){const o=Math.abs(Math.sin(s*6.5))*Math.abs(Math.sin(s*2.1+1));const lo=`M-95 0 C-50 ${40+70*o} 50 ${40+70*o} 95 0`,up=`M-95 0 C-60 ${-38-18*o} -25 ${-48-18*o} 0 ${-30-18*o} C25 ${-48-18*o} 60 ${-38-18*o} 95 0`;
