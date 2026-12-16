@@ -1,7 +1,7 @@
 // CCTV privacy reel - WiFi template: full face, outline icons above the head, yellow chest words, English subs, proof-clip cards.
 const BIG=[[6.8,8.2,'JOKE?'],[10.0,12.22,'YOUR PIN'],[12.6,14.51,'NEW MODEL'],[22.1,23.53,'ONLY THE HAND'],[26.4,27.72,'EXACTLY'],[36.0,37.8,'EVEN PASSWORDS'],
  [39.2,41.1,'UPI PIN'],[41.6,43.0,'CCTV'],[51.0,52.7,'NO SOUND'],[54.1,55.6,'ONLY LIPS'],[60.4,61.19,'SHOCKED'],
- [63.8,65.88,'WRONG HANDS'],[68.28,69.05,'GAME OVER'],[73.3,74.5,'COVER LIPS'],[75.3,76.31,'HIDE IT'],[76.7,78.4,'GOOD NEWS'],[80.5,83.2,'FASTER'],
+ [63.8,65.88,'WRONG HANDS'],[68.28,69.05,'GAME OVER'],[73.3,74.5,'COVER LIPS'],[75.3,76.31,'HIDE IT'],[80.5,83.2,'FASTER'],
  [85.4,86.96,'STAY SAFE'],[91.6,92.55,'COMMENT'],[93.0,95.18,'SEND IT']];
 const REDW=['GAME OVER','WRONG HANDS','BIGGER RISK'];
 function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt.innerHTML='';bt.dataset.k='';return}setWord(bt,g[2],g[2].length>9?92:118,900);bt.style.top='1180px';
@@ -43,13 +43,13 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='shop')h=SV(IL('credit-card',330,210,220,38.3,'CARD PIN')+IL('dialpad',630,210,220,39.7,'UPI PIN','#FFD84D'),'top:90px');
  if(k==='cam')h=SV(`<g class="pop" data-t0="41.2" opacity="0"><path id="beam" d="M480 230 L300 470 L660 470 Z" fill="rgba(255,216,77,.18)" stroke="rgba(255,216,77,.55)" stroke-width="3"/>${I('device-cctv',480,170,240,'#fff','cam','rgba(13,13,13,.55)')}</g>`+
    `<g class="pop" data-t0="41.4" opacity="0"><circle id="rec" cx="640" cy="80" r="16" fill="#ff4b4b" stroke="#0d0d0d" stroke-width="5"/>${TX(668,94,'REC',36,'#fff','start')}</g>`,'top:90px')+W('IT SEES THE SAME THING','#fff',560,44,'',43.0);
- if(k==='risk')h=W('BIGGER RISK','#ff5a4e',230,96,'',47.2)+SV(IL('volume-off',480,250,210,50.3,'NO SOUND NEEDED'),'top:170px','');
+ if(k==='risk')h=W('BIGGER RISK','#ff5a4e',230,96,'br',47.2)+SV(IL('volume-off',480,250,210,50.3,'NO SOUND NEEDED'),'top:170px','');
  if(k==='lips')h=SVI(LIPS(480,210,52.8)+POP(53.3,`${I('volume-off',680,90,100,'#ff5a4e','','rgba(13,13,13,.7)')}`),'top:90px','lp');
  if(k==='imagine')h=SV(IL('device-cctv',300,210,210,61.5,'CCTV')+IL('spy',580,210,210,63.85,'WRONG HANDS','#ff5a4e','','#ff5a4e')+POP(66.3,`${TX(730,240,'+',90,'#fff')}`)+POP(66.6,RL(840,210,150)),'top:90px');
  if(k==='fix')h=W('FOR NOW, DO THIS','#FFD84D',250,56,'',69.5)+SV(IL('hand-stop',250,250,200,71.3,'COVER YOUR LIPS')+IL('keyboard',710,250,200,74.6,'HIDE YOUR HAND','#FFD84D'),'top:190px');
  if(k==='good')h=W('GOOD NEWS','#7ee08a',230,80,'',76.6)+SV(IL('hourglass-high',250,250,200,77.8,'TAKES TIME NOW')+POP(79.6,I('arrow-right',480,250,90,'#fff'))+IL('bolt',710,250,200,80.0,'FASTER SOON','#FFD84D'),'top:190px');
  if(k==='safe')h=SV(IL('shield-check',480,210,250,84.4,'BUILD THE HABIT NOW','#7ee08a'),'top:90px');
- if(k==='cta')h=SVI(IL('alert-triangle' in TI?'alert-triangle':'message-2',330,210,200,87.5,'BIGGER PROBLEMS?','#ff5a4e')+IL('bulb' in TI?'bulb':'shield-check',630,210,200,89.8,'BETTER FIXES?','#FFD84D'),'top:90px','c1')+
+ if(k==='cta')h=SVI(IL('alert-triangle' in TI?'alert-triangle':'message-2',250,210,200,87.5,'BIGGER PROBLEMS?','#ff5a4e')+IL('bulb' in TI?'bulb':'shield-check',710,210,200,89.8,'BETTER FIXES?','#FFD84D'),'top:90px','c1')+
    W('COMMENT BELOW','#fff',520,46,'cm',91.3)+SVI(IL('send',480,210,240,92.6,'SEND TO THAT FRIEND','#FFD84D'),'top:90px','c2');
  if(el.dataset.k!==k+a){el.dataset.k=k+a;el.innerHTML=h}
  const out=cl((b-s)/.25);
@@ -58,6 +58,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const hk=$('hook');if(hk)hk.style.opacity=k==='h1'?1-eo(p(s,5.9,.3)):'';}
  if(k==='wproof')clip(s,'write',23.85,27.72,23.81,27.72);
  if(k==='tproof'){if(s<35.5)clip(s,'type2',32.95,35.31,32.95,37.8);else clip(s,'guess2',35.68,37.8,32.95,37.8)}
+ if(k==='risk'){const e=$('br');if(e)e.style.opacity=Math.min(+e.style.opacity,1-eo(p(s,50.0,.3)))}
  if(k==='cam'){const cm=$('cam');if(cm)cm.style.transform=`rotate(${Math.sin(s*1.3)*9}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1)}
  if(k==='lips'){const o=Math.abs(Math.sin(s*6.5))*Math.abs(Math.sin(s*2.1+1));const lo=`M-95 0 C-50 ${40+70*o} 50 ${40+70*o} 95 0`,up=`M-95 0 C-60 ${-38-18*o} -25 ${-48-18*o} 0 ${-30-18*o} C25 ${-48-18*o} 60 ${-38-18*o} 95 0`;
    ['ll','ll2'].forEach(i=>{const e=$(i);if(e)e.setAttribute('d',lo)});['lu','lu2'].forEach(i=>{const e=$(i);if(e)e.setAttribute('d',up)});
