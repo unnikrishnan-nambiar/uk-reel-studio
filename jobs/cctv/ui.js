@@ -20,7 +20,7 @@ const LIPS=(x,y,t0)=>POP(t0,`<g transform="translate(${x},${y})"><circle r="150"
  <path id="ll" d="M-95 0 C-50 40 50 40 95 0" fill="none" stroke="#0d0d0d" stroke-width="22" stroke-linecap="round"/>
  <path id="ll2" d="M-95 0 C-50 40 50 40 95 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`);
 // proof clips: persistent preloaded frame stacks (credit kept on the card)
-const CLIPS={write:[90,'@practicalyai'],type:[120,'@matt.socials'],guess:[90,'@matt.socials']};
+const CLIPS={write:[71,'@practicalyai',540,960,150],type2:[80,'@matt.socials',500,928,150],guess2:[90,'@matt.socials',660,589,200],lips:[168,'@chatgpttricks',940,521,170]};
 (function(){const mk=()=>{if(document.getElementById('clipbox'))return;const d=document.createElement('div');d.id='clipbox';
  d.style.cssText='position:absolute;inset:0;opacity:0;pointer-events:none;z-index:5';
  let h='<div id="cscrim" style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.25) 62%,rgba(0,0,0,0) 75%)"></div><div id="ccard" style="position:absolute;left:270px;top:150px;width:540px;height:960px;border-radius:40px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #0d0d0d,0 0 0 9px rgba(255,255,255,.85),0 24px 60px rgba(0,0,0,.6)">';
@@ -30,11 +30,11 @@ const CLIPS={write:[90,'@practicalyai'],type:[120,'@matt.socials'],guess:[90,'@m
 let _cf=null;
 function clip(s,name,t0,t1,a,b){const box=$('clipbox');if(!box)return;const n=CLIPS[name][0];const i=Math.max(1,Math.min(n,1+Math.floor((s-t0)*30)));
  const key=name+i;if(_cf!==key){box.querySelectorAll('.cf').forEach(e=>{e.style.visibility=(e.dataset.c===name&&+e.dataset.i===i)?'visible':'hidden'});_cf=key}
- $('ccredt').textContent='Clip: '+CLIPS[name][1];
+ $('ccredt').textContent='Clip: '+CLIPS[name][1];{const [,,w,h,tp]=CLIPS[name];const cc=$('ccard');cc.style.left=(1080-w)/2+'px';cc.style.width=w+'px';cc.style.height=h+'px';cc.style.top=tp+'px';$('ccred').style.top=(tp+h+22)+'px'}
  const q=eo(p(s,a,.35))*(1-eo(p(s,b-.3,.3)));box.style.opacity=q;$('ccard').style.transform=`translateY(${(1-eo(p(s,a,.45)))*50}px) scale(${.92+.08*eo(p(s,a,.45))})`}
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const sb=$('sub');if(sb){sb.style.top='1318px';sb.style.fontSize='40px';}}
- {const box=$('clipbox');if(box&&k!=='wproof'&&k!=='tproof')box.style.opacity=0}
+ {const box=$('clipbox');if(box&&k!=='wproof'&&k!=='tproof'&&!(k==='lips'&&s>=55.6))box.style.opacity=0}
  if(k==='joke')h=SV(IL('dialpad',480,210,230,9.95,'HOW YOU TYPE YOUR PIN'),'top:90px');
  if(k==='model')h=SV(POP(12.55,RL(480,200,200)),'top:90px')+W('NEW MODEL','#FFD84D',500,50,'',13.0);
  if(k==='wrote')h=SV(IL('writing',300,210,210,15.1,'WRITES ON PAPER')+POP(17.0,I('arrow-right',480,210,100,'#fff'))+IL('video',660,210,210,17.7,'SENDS A VIDEO'),'top:90px');
@@ -44,8 +44,7 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  if(k==='cam')h=SV(`<g class="pop" data-t0="41.2" opacity="0"><path id="beam" d="M480 230 L300 470 L660 470 Z" fill="rgba(255,216,77,.18)" stroke="rgba(255,216,77,.55)" stroke-width="3"/>${I('device-cctv',480,170,240,'#fff','cam','rgba(13,13,13,.55)')}</g>`+
    `<g class="pop" data-t0="41.4" opacity="0"><circle id="rec" cx="640" cy="80" r="16" fill="#ff4b4b" stroke="#0d0d0d" stroke-width="5"/>${TX(668,94,'REC',36,'#fff','start')}</g>`,'top:90px')+W('IT SEES THE SAME THING','#fff',560,44,'',43.0);
  if(k==='risk')h=W('BIGGER RISK','#ff5a4e',230,96,'',47.2)+SV(IL('volume-off',480,250,210,50.3,'NO SOUND NEEDED'),'top:170px','');
- if(k==='lips')h=SVI(LIPS(480,210,52.8)+POP(53.3,`${I('volume-off',680,90,100,'#ff5a4e','','rgba(13,13,13,.7)')}`),'top:90px','lp')+
-   SVI(POP(57.1,RL(300,210,180))+POP(57.6,`<g transform="translate(400,140)"><rect width="330" height="140" rx="36" fill="#fff" stroke="#0d0d0d" stroke-width="6"/><text x="165" y="90" text-anchor="middle" font-family="IN" font-weight="800" font-size="54" fill="#0d0d0d">DECODED</text></g>`)+OK(720,120,58.4,96),'top:90px','gp');
+ if(k==='lips')h=SVI(LIPS(480,210,52.8)+POP(53.3,`${I('volume-off',680,90,100,'#ff5a4e','','rgba(13,13,13,.7)')}`),'top:90px','lp');
  if(k==='imagine')h=SV(IL('device-cctv',300,210,210,61.5,'CCTV')+IL('spy',580,210,210,63.85,'WRONG HANDS','#ff5a4e','','#ff5a4e')+POP(66.3,`${TX(730,240,'+',90,'#fff')}`)+POP(66.6,RL(840,210,150)),'top:90px');
  if(k==='fix')h=W('FOR NOW, DO THIS','#FFD84D',250,56,'',69.5)+SV(IL('hand-stop',250,250,200,71.3,'COVER YOUR LIPS')+IL('keyboard',710,250,200,74.6,'HIDE YOUR HAND','#FFD84D'),'top:190px');
  if(k==='good')h=W('GOOD NEWS','#7ee08a',230,80,'',76.6)+SV(IL('hourglass-high',250,250,200,77.8,'TAKES TIME NOW')+POP(79.6,I('arrow-right',480,250,90,'#fff'))+IL('bolt',710,250,200,80.0,'FASTER SOON','#FFD84D'),'top:190px');
@@ -58,10 +57,10 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  el.querySelectorAll('.pop').forEach(g=>{const t0=+g.dataset.t0;const q=eo(p(s,t0,.35));g.setAttribute('opacity',q*out);g.setAttribute('transform',`translate(0,${(1-q)*20})`)});
  {const hk=$('hook');if(hk)hk.style.opacity=k==='h1'?1-eo(p(s,5.9,.3)):'';}
  if(k==='wproof')clip(s,'write',23.85,27.72,23.81,27.72);
- if(k==='tproof'){if(s<35.5)clip(s,'type',32.95,35.31,32.95,37.8);else clip(s,'guess',35.68,37.8,32.95,37.8)}
+ if(k==='tproof'){if(s<35.5)clip(s,'type2',32.95,35.31,32.95,37.8);else clip(s,'guess2',35.68,37.8,32.95,37.8)}
  if(k==='cam'){const cm=$('cam');if(cm)cm.style.transform=`rotate(${Math.sin(s*1.3)*9}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1)}
  if(k==='lips'){const o=Math.abs(Math.sin(s*6.5))*Math.abs(Math.sin(s*2.1+1));const lo=`M-95 0 C-50 ${40+70*o} 50 ${40+70*o} 95 0`,up=`M-95 0 C-60 ${-38-18*o} -25 ${-48-18*o} 0 ${-30-18*o} C25 ${-48-18*o} 60 ${-38-18*o} 95 0`;
    ['ll','ll2'].forEach(i=>{const e=$(i);if(e)e.setAttribute('d',lo)});['lu','lu2'].forEach(i=>{const e=$(i);if(e)e.setAttribute('d',up)});
-   const l=$('lp'),g=$('gp');if(l)l.style.opacity=1-eo(p(s,56.9,.3));if(g)g.style.opacity=eo(p(s,57.0,.3))}
+   const l=$('lp');if(l)l.style.opacity=1-eo(p(s,55.4,.3));if(s>=55.6)clip(s,'lips',55.7,61.19,55.7,61.19)}
  if(k==='cta'){const c1=$('c1'),c2=$('c2'),cm=$('cm');const f=1-eo(p(s,92.3,.3));if(c1)c1.style.opacity=f;if(cm)cm.style.opacity=Math.min(+cm.style.opacity,f);if(c2)c2.style.opacity=eo(p(s,92.5,.3))}
 }
