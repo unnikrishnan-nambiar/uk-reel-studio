@@ -49,15 +49,20 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const sb=$('sub');if(sb){sb.style.top='1318px';sb.style.fontSize='40px';}}
  splitClip(s);
  {const sb=$('sub');if(sb&&inSplit(s))sb.style.top='990px'}
- if(k==='joke'){const KX=610,KY=20,KS=84,KG=14,keys=['1','2','3','4','5','6','7','8','9','*','0','#'];let g='';
-  g+=`<polygon id="beam" points="200,110 ${KX-10},${KY} ${KX-10},${KY+4*(KS+KG)}" fill="rgba(255,216,77,.14)" stroke="rgba(255,216,77,.5)" stroke-width="3"/>`;
-  keys.forEach((t,i)=>{const x=KX+(i%3)*(KS+KG),y=KY+Math.floor(i/3)*(KS+KG);g+=`<g><rect id="k${t==='*'?'s':t==='#'?'h':t}" x="${x}" y="${y}" width="${KS}" height="${KS}" rx="20" fill="rgba(13,13,13,.62)" stroke="#0d0d0d" stroke-width="5"/><rect x="${x+3}" y="${y+3}" width="${KS-6}" height="${KS-6}" rx="17" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>${TX(x+KS/2,y+KS/2+15,t,44,'#fff')}</g>`});
-  g+=`<rect id="scan" x="${KX-14}" y="${KY}" width="${3*KS+2*KG+28}" height="10" rx="5" fill="#ff4b4b" opacity="0"/>`;
-  for(let i=0;i<4;i++)g+=`<g><rect x="${285+i*80}" y="280" width="68" height="84" rx="16" fill="rgba(13,13,13,.7)" stroke="#0d0d0d" stroke-width="5"/><rect x="${288+i*80}" y="283" width="62" height="78" rx="13" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${TX(319+i*80,338,'',50,'#fff','middle','sl'+i)}</g>`;
-  g+=TX(437,262,'PIN',34,'#FFD84D','middle','plab');
-  g+=`<line x1="140" y1="170" x2="140" y2="300" stroke="#0d0d0d" stroke-width="14" stroke-linecap="round"/><line id="wire" x1="140" y1="170" x2="140" y2="300" stroke="#FFD84D" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/>`+`<g id="gpt" style="transform-box:fill-box;transform-origin:center">${RL(140,320,104)}</g>`+I('device-cctv',140,95,150,'#fff','cam','rgba(13,13,13,.55)')+`<circle id="rec" cx="225" cy="28" r="13" fill="#ff4b4b" stroke="#0d0d0d" stroke-width="4"/>`;
-  g+=TX(437,420,'',36,'#ff5a4e','middle','dec');
-  h=SVI(POP(6.65,g),'top:90px','tz');}
+ if(k==='joke'){const KX=20,KY=12,KS=62,KG=10,keys=['1','2','3','4','5','6','7','8','9','*','0','#'];let g='';
+  const kw=3*KS+2*KG,kh=4*KS+3*KG;
+  g+=`<polygon id="beam" points="300,110 ${KX+kw+4},${KY} ${KX+kw+4},${KY+kh}" fill="rgba(255,216,77,.14)" stroke="rgba(255,216,77,.55)" stroke-width="3"/>`;
+  keys.forEach((t,i)=>{const x=KX+(i%3)*(KS+KG),y=KY+Math.floor(i/3)*(KS+KG);g+=`<g><rect id="k${t==='*'?'s':t==='#'?'h':t}" x="${x}" y="${y}" width="${KS}" height="${KS}" rx="16" fill="rgba(13,13,13,.62)" stroke="#0d0d0d" stroke-width="5"/><rect x="${x+3}" y="${y+3}" width="${KS-6}" height="${KS-6}" rx="13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>${TX(x+KS/2,y+KS/2+12,t,34,'#fff')}</g>`});
+  g+=`<rect id="scan" x="${KX-10}" y="${KY}" width="${kw+20}" height="8" rx="4" fill="#ff4b4b" opacity="0"/>`;
+  g+=TX(KX+kw/2,KY+kh+46,'YOU TYPE',30,'#FFD84D');
+  // CCTV -> wire -> GPT
+  g+=I('device-cctv',360,110,124,'#fff','cam','rgba(13,13,13,.55)')+`<circle id="rec" cx="428" cy="44" r="11" fill="#ff4b4b" stroke="#0d0d0d" stroke-width="4"/>`+TX(360,222,'CCTV SEES',30,'#FFD84D');
+  g+=`<line x1="440" y1="110" x2="562" y2="110" stroke="#0d0d0d" stroke-width="14" stroke-linecap="round"/><line id="wire" x1="440" y1="110" x2="562" y2="110" stroke="#FFD84D" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/>`;
+  g+=`<g id="gpt" style="transform-box:fill-box;transform-origin:center">${RL(640,110,104)}</g>`+TX(640,222,'GPT DECODES',30,'#FFD84D');
+  // decoded PIN readout, centred under CCTV + GPT
+  for(let i=0;i<4;i++){const x=362+i*72;g+=`<g><rect x="${x}" y="262" width="62" height="78" rx="14" fill="rgba(13,13,13,.72)" stroke="#0d0d0d" stroke-width="5"/><rect x="${x+3}" y="265" width="56" height="72" rx="11" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${TX(x+31,317,'',46,'#fff','middle','sl'+i)}</g>`}
+  g+=TX(500,392,'',32,'#ff5a4e','middle','dec');
+  h=SVI(POP(6.65,`<g transform="translate(480,-6) scale(1.1) translate(-362,0)">${g}</g>`),'top:90px','tz');}
  if(k==='model')h=NUM(12.55,0.9,150,190,6.3,'d1','#FFD84D','n63')+W('NEW MODEL · LAST WEEK','#fff',370,44,'',12.9);
  if(k==='wrote')h=SV(IL('writing',300,210,210,15.1,'WRITES ON PAPER')+POP(17.0,I('arrow-right',480,210,100,'#fff'))+IL('video',660,210,210,17.7,'SENDS A VIDEO'),'top:90px');
  if(k==='hidden')h=SV(IL('file',230,210,190,19.05,'PAPER')+XM(320,120,19.9,96)+IL('pencil',480,210,190,20.45,'PEN TIP')+XM(570,120,21.5,96)+IL('hand-stop',730,210,190,22.05,'ONLY HAND','#FFD84D')+OK(820,120,22.4,96),'top:90px');
@@ -84,13 +89,17 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  el.querySelectorAll('.num').forEach(e=>{const q=eo(p(s,+e.dataset.t0,+e.dataset.d||.01));e.textContent=fmtN(+e.dataset.to*q,e.dataset.f)+e.dataset.suf;const sc=eo(p(s,+e.dataset.t0,.35));e.style.transform=`scale(${.7+.3*back(sc)})`});
  if(k==='good'){const g1=$('g1'),g2=$('g2');if(g1)g1.style.opacity=1-eo(p(s,79.75,.3));if(g2)g2.style.opacity=eo(p(s,79.9,.3))}
  if(k==='risk'){const e=$('n0');if(e)e.style.opacity=Math.min(+e.style.opacity,1)}
- if(k==='joke'){const PR=[['4',6.95],['7',7.3],['2',7.65],['9',8.0]];
-  PR.forEach(([d,t],i)=>{const kk=$('k'+d);if(kk){const q=s>=t&&s<t+.28;kk.setAttribute('fill',q?'#FFD84D':'rgba(13,13,13,.62)')}
-   const sl=$('sl'+i);if(sl){const rv=8.75+i*.3;sl.textContent=s>=rv?d:(s>=t?'•':'');sl.setAttribute('fill',s>=rv?'#ff5a4e':'#fff')}});
-  const sc=$('scan');if(sc){const a0=8.3,a1=9.9;const on=s>=a0&&s<a1;sc.setAttribute('opacity',on?.85:0);if(on){const ph=((s-a0)*1.6)%1;sc.setAttribute('y',20+ph*380)}}
+ if(k==='joke'){const PIN=['4','7','2','9'],PT=[6.95,7.3,7.65,8.0];
+  PIN.forEach((d,i)=>{const kk=$('k'+d);if(kk){const q=s>=PT[i]&&s<PT[i]+.28;kk.setAttribute('fill',q?'#FFD84D':'rgba(13,13,13,.62)')}
+   const sl=$('sl'+i);if(sl){const lock=8.85+i*.3;let t='–',c='rgba(255,255,255,.6)';
+    if(s>=lock){t=d;c='#ff5a4e'}else if(s>=8.3){t=String((Math.floor(s*24)*7+i*3)%10);c='#fff'}
+    sl.textContent=t;sl.setAttribute('fill',c)}});
+  const sc=$('scan');if(sc){const on=s>=8.3&&s<9.95;sc.setAttribute('opacity',on?.85:0);if(on)sc.setAttribute('y',12+((s-8.3)*1.6%1)*286)}
   const bm=$('beam');if(bm)bm.setAttribute('fill',s>=8.3?'rgba(255,75,75,.16)':'rgba(255,216,77,.14)');
-  const cm=$('cam');if(cm)cm.style.transform=`rotate(${s<8.3?Math.sin(s*1.4)*7:-4}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1);
-  {const w=$('wire');if(w){w.setAttribute('stroke-dashoffset',String(-s*60));w.setAttribute('stroke',s>=8.3?'#ff5a4e':'#FFD84D')}const gp=$('gpt');if(gp)gp.style.transform=`scale(${s>=8.3?1+.06*Math.abs(Math.sin(s*6)):1})`}const dc=$('dec');if(dc)dc.textContent=s>=9.95?'PIN DECODED':s>=8.3?'DECODING'+'.'.repeat(1+Math.floor(s*3)%3):'';}
+  const cm=$('cam');if(cm)cm.style.transform=`scaleX(-1) rotate(${Math.sin(s*1.4)*5}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1);
+  const w=$('wire');if(w){w.setAttribute('stroke-dashoffset',String(-s*60));w.setAttribute('stroke',s>=8.3?'#ff5a4e':'#FFD84D')}
+  const gp=$('gpt');if(gp)gp.style.transform=`scale(${s>=8.3&&s<10?1+.07*Math.abs(Math.sin(s*6)):1})`;
+  const dc=$('dec');if(dc)dc.textContent=s>=10.05?'PIN DECODED':s>=8.3?'DECODING'+'.'.repeat(1+Math.floor(s*3)%3):'';}
  if(k==='risk'){const e=$('br');if(e)e.style.opacity=Math.min(+e.style.opacity,1-eo(p(s,50.0,.3)))}
  if(k==='cam'){const cm=$('cam');if(cm)cm.style.transform=`rotate(${Math.sin(s*1.3)*9}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1)}
  if(k==='lips'){const o=Math.abs(Math.sin(s*6.5))*Math.abs(Math.sin(s*2.1+1));const lo=`M-95 0 C-50 ${40+70*o} 50 ${40+70*o} 95 0`,up=`M-95 0 C-60 ${-38-18*o} -25 ${-48-18*o} 0 ${-30-18*o} C25 ${-48-18*o} 60 ${-38-18*o} 95 0`;
