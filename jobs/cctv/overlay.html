@@ -123,8 +123,8 @@ const FS=inner=>`<div class="a fsc" style="inset:0;${FSBG}">${inner}</div>`;
 const CH=(t,bg='#FFD84D',fg='#0d0d0d',id='',st='')=>`<span ${id?`id="${id}"`:''} style="display:inline-block;font:800 40px IN;letter-spacing:.06em;color:${fg};background:${bg};border-radius:999px;padding:14px 30px;box-shadow:0 0 0 5px #0d0d0d,0 10px 24px rgba(0,0,0,.5);${st}">${t}</span>`;
 const PH=(inner,st)=>`<div class="a" style="${st};border-radius:64px;background:#0d0d0d;padding:20px;box-sizing:border-box;box-shadow:0 0 0 4px #2a2a2a,0 18px 44px rgba(0,0,0,.6)"><div style="width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;position:relative">${inner}</div></div>`;
 // CCTV privacy reel - WiFi template: full face, outline icons above the head, yellow chest words, English subs, proof-clip cards.
-const BIG=[[6.8,8.2,'JOKE?'],[10.0,12.22,'YOUR PIN'],[12.6,14.51,'NEW MODEL'],[22.1,23.53,'ONLY THE HAND'],[26.4,27.72,'EXACTLY'],[36.0,37.8,'EVEN PASSWORDS'],
- [39.2,41.1,'UPI PIN'],[41.6,43.0,'CCTV'],[51.0,52.7,'NO SOUND'],[54.1,55.6,'ONLY LIPS'],[60.4,61.19,'SHOCKED'],
+const BIG=[[6.8,8.2,'JOKE?'],[10.0,12.22,'YOUR PIN'],[22.1,23.53,'ONLY THE HAND'],[26.4,27.72,'EXACTLY'],[36.0,37.8,'EVEN PASSWORDS'],
+ [39.2,41.1,'UPI PIN'],[41.6,43.0,'CCTV'],[54.1,55.6,'ONLY LIPS'],[60.4,61.19,'SHOCKED'],
  [63.8,65.88,'WRONG HANDS'],[68.28,69.05,'GAME OVER'],[73.3,74.5,'COVER LIPS'],[75.3,76.31,'HIDE IT'],[80.5,83.2,'FASTER'],
  [85.4,86.96,'STAY SAFE'],[91.6,92.55,'COMMENT'],[93.0,95.18,'SEND IT']];
 const REDW=['GAME OVER','WRONG HANDS','BIGGER RISK'];
@@ -156,22 +156,25 @@ function clip(s,name,t0,t1,a,b){const box=$('clipbox');if(!box)return;const n=CL
  const key=name+i;if(_cf!==key){box.querySelectorAll('.cf').forEach(e=>{e.style.visibility=(e.dataset.c===name&&+e.dataset.i===i)?'visible':'hidden'});_cf=key}
  $('ccredt').textContent='Clip: '+CLIPS[name][1];{const [,,w,h,tp]=CLIPS[name];const cc=$('ccard');cc.style.left=(1080-w)/2+'px';cc.style.width=w+'px';cc.style.height=h+'px';cc.style.top=tp+'px';$('ccred').style.top=(tp+h+22)+'px'}
  const q=eo(p(s,a,.35))*(1-eo(p(s,b-.3,.3)));box.style.opacity=q;$('ccard').style.transform=`translateY(${(1-eo(p(s,a,.45)))*50}px) scale(${.92+.08*eo(p(s,a,.45))})`}
+// power numbers: big counting figure (real numbers only)
+const NUM=(t0,dur,top,sz,to,fmt,col,id,suf='')=>`<div class="a num" id="${id}" data-t="${t0}" data-t0="${t0}" data-d="${dur}" data-to="${to}" data-f="${fmt}" data-suf="${suf}" style="left:0;right:0;top:${top}px;text-align:center;font:800 ${sz}px/1 IN;color:${col};-webkit-text-stroke:${Math.round(sz/7)}px #0d0d0d;paint-order:stroke fill;letter-spacing:-.02em;filter:drop-shadow(0 10px 20px rgba(0,0,0,.55));opacity:0">0</div>`;
+function fmtN(v,f){if(f==='d1')return v.toFixed(1);if(f==='ms'){const t=Math.round(v);return Math.floor(t/60)+'m '+String(t%60).padStart(2,'0')+'s'}return String(Math.round(v))}
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const sb=$('sub');if(sb){sb.style.top='1318px';sb.style.fontSize='40px';}}
  {const box=$('clipbox');if(box&&k!=='wproof'&&k!=='tproof'&&!(k==='lips'&&s>=55.6))box.style.opacity=0}
  if(k==='joke')h=SV(IL('dialpad',480,210,230,9.95,'HOW YOU TYPE YOUR PIN'),'top:90px');
- if(k==='model')h=SV(POP(12.55,RL(480,200,200)),'top:90px')+W('NEW MODEL','#FFD84D',500,50,'',13.0);
+ if(k==='model')h=NUM(12.55,0.9,150,190,6.3,'d1','#FFD84D','n63')+W('NEW MODEL · LAST WEEK','#fff',370,44,'',12.9);
  if(k==='wrote')h=SV(IL('writing',300,210,210,15.1,'WRITES ON PAPER')+POP(17.0,I('arrow-right',480,210,100,'#fff'))+IL('video',660,210,210,17.7,'SENDS A VIDEO'),'top:90px');
  if(k==='hidden')h=SV(IL('file',230,210,190,19.05,'PAPER')+XM(320,120,19.9,96)+IL('pencil',480,210,190,20.45,'PEN TIP')+XM(570,120,21.5,96)+IL('hand-stop',730,210,190,22.05,'ONLY HAND','#FFD84D')+OK(820,120,22.4,96),'top:90px');
  if(k==='keys')h=SV(IL('keyboard',330,210,230,28.15,'SAME TEST')+IL('device-mobile',630,210,200,30.3,'SCREEN HIDDEN')+XM(730,110,30.85,96),'top:90px')+W('ONLY THE HAND MOVES','#fff',520,44,'',31.4);
  if(k==='shop')h=SV(IL('credit-card',330,210,220,38.3,'CARD PIN')+IL('dialpad',630,210,220,39.7,'UPI PIN','#FFD84D'),'top:90px');
  if(k==='cam')h=SV(`<g class="pop" data-t0="41.2" opacity="0"><path id="beam" d="M480 230 L300 470 L660 470 Z" fill="rgba(255,216,77,.18)" stroke="rgba(255,216,77,.55)" stroke-width="3"/>${I('device-cctv',480,170,240,'#fff','cam','rgba(13,13,13,.55)')}</g>`+
    `<g class="pop" data-t0="41.4" opacity="0"><circle id="rec" cx="640" cy="80" r="16" fill="#ff4b4b" stroke="#0d0d0d" stroke-width="5"/>${TX(668,94,'REC',36,'#fff','start')}</g>`,'top:90px')+W('IT SEES THE SAME THING','#fff',560,44,'',43.0);
- if(k==='risk')h=W('BIGGER RISK','#ff5a4e',230,96,'br',47.2)+SV(IL('volume-off',480,250,210,50.3,'NO SOUND NEEDED'),'top:170px','');
+ if(k==='risk')h=W('BIGGER RISK','#ff5a4e',230,96,'br',47.2)+NUM(50.25,0.01,170,200,0,'i','#ff5a4e','n0')+W('SOUND NEEDED','#fff',400,50,'',50.4);
  if(k==='lips')h=SVI(LIPS(480,210,52.8)+POP(53.3,`${I('volume-off',680,90,100,'#ff5a4e','','rgba(13,13,13,.7)')}`),'top:90px','lp');
  if(k==='imagine')h=SV(IL('device-cctv',300,210,210,61.5,'CCTV')+IL('spy',580,210,210,63.85,'WRONG HANDS','#ff5a4e','','#ff5a4e')+POP(66.3,`${TX(730,240,'+',90,'#fff')}`)+POP(66.6,RL(840,210,150)),'top:90px');
- if(k==='fix')h=W('FOR NOW, DO THIS','#FFD84D',250,56,'',69.5)+SV(IL('hand-stop',250,250,200,71.3,'COVER YOUR LIPS')+IL('keyboard',710,250,200,74.6,'HIDE YOUR HAND','#FFD84D'),'top:190px');
- if(k==='good')h=W('GOOD NEWS','#7ee08a',230,80,'',76.6)+SV(IL('hourglass-high',250,250,200,77.8,'TAKES TIME NOW')+POP(79.6,I('arrow-right',480,250,90,'#fff'))+IL('bolt',710,250,200,80.0,'FASTER SOON','#FFD84D'),'top:190px');
+ if(k==='fix')h=NUM(69.45,0.5,130,120,2,'i','#FFD84D','n2',' HABITS')+SV(IL('hand-stop',250,250,200,71.3,'COVER YOUR LIPS')+IL('keyboard',710,250,200,74.6,'HIDE YOUR HAND','#FFD84D'),'top:190px');
+ if(k==='good')h=W('GOOD NEWS','#7ee08a',150,64,'gn',76.6)+`<div id='g1' class='a' style='inset:0'>`+NUM(77.75,1.8,250,150,409,'ms','#fff','n649')+W('TO DECODE 1 TYPED SENTENCE','#FFD84D',420,40,'',78.0)+`</div>`+SVI(IL('bolt',480,270,230,80.0,'FASTER SOON','#FFD84D'),'top:190px','g2');
  if(k==='safe')h=SV(IL('shield-check',480,210,250,84.4,'BUILD THE HABIT NOW','#7ee08a'),'top:90px');
  if(k==='cta')h=SVI(IL('alert-triangle' in TI?'alert-triangle':'message-2',250,210,200,87.5,'BIGGER PROBLEMS?','#ff5a4e')+IL('bulb' in TI?'bulb':'shield-check',710,210,200,89.8,'BETTER FIXES?','#FFD84D'),'top:90px','c1')+
    W('COMMENT BELOW','#fff',520,46,'cm',91.3)+SVI(IL('send',480,210,240,92.6,'SEND TO THAT FRIEND','#FFD84D'),'top:90px','c2');
@@ -182,6 +185,9 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const hk=$('hook');if(hk)hk.style.opacity=k==='h1'?1-eo(p(s,5.9,.3)):'';}
  if(k==='wproof')clip(s,'write',23.85,27.72,23.81,27.72);
  if(k==='tproof'){if(s<35.5)clip(s,'type2',32.95,35.31,32.95,37.8);else clip(s,'guess2',35.68,37.8,32.95,37.8)}
+ el.querySelectorAll('.num').forEach(e=>{const q=eo(p(s,+e.dataset.t0,+e.dataset.d||.01));e.textContent=fmtN(+e.dataset.to*q,e.dataset.f)+e.dataset.suf;const sc=eo(p(s,+e.dataset.t0,.35));e.style.transform=`scale(${.7+.3*back(sc)})`});
+ if(k==='good'){const g1=$('g1'),g2=$('g2');if(g1)g1.style.opacity=1-eo(p(s,79.75,.3));if(g2)g2.style.opacity=eo(p(s,79.9,.3))}
+ if(k==='risk'){const e=$('n0');if(e)e.style.opacity=Math.min(+e.style.opacity,1)}
  if(k==='risk'){const e=$('br');if(e)e.style.opacity=Math.min(+e.style.opacity,1-eo(p(s,50.0,.3)))}
  if(k==='cam'){const cm=$('cam');if(cm)cm.style.transform=`rotate(${Math.sin(s*1.3)*9}deg)`;const r=$('rec');if(r)r.setAttribute('opacity',(Math.floor(s*2)%2)?.25:1)}
  if(k==='lips'){const o=Math.abs(Math.sin(s*6.5))*Math.abs(Math.sin(s*2.1+1));const lo=`M-95 0 C-50 ${40+70*o} 50 ${40+70*o} 95 0`,up=`M-95 0 C-60 ${-38-18*o} -25 ${-48-18*o} 0 ${-30-18*o} C25 ${-48-18*o} 60 ${-38-18*o} 95 0`;
