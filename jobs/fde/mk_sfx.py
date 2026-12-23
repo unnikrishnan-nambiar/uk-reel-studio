@@ -64,7 +64,7 @@ def rise(t, g):   # riser that peaks on body time of t (works across cuts); trim
     e = body(t); i1 = int(e * SR); x = RISER[-min(len(RISER), i1):]; out[i1 - len(x):i1] += (x * g)[:, None]
 rise(2.88, .2); rise(40.02, .24); rise(84.85, .2)
 for t in (38.67, 53.95): put(t, WOOSH, 0.10)
-for t in (8.75, 12.2, 12.98, 13.68, 15.5, 19.38, 26.5, 31.15, 34.86, 46.1, 50.45, 60.45, 70.1, 75.05, 80.95, 83.2, 84.97, 85.14, 85.31, 90.3): put(t, CLICK, 0.15)
+for t in (0.97, 1.32, 2.1, 8.75, 12.2, 12.98, 13.68, 15.5, 19.38, 26.5, 31.15, 34.86, 46.1, 50.45, 60.45, 70.1, 75.05, 80.95, 83.2, 84.97, 85.14, 85.31, 90.3): put(t, CLICK, 0.15)
 o = out[: int(DUR * SR)]; o = o / max(1e-6, np.abs(o).max()) * 0.7
 D = os.path.dirname(os.path.abspath(__file__))
 with wave.open(f'{D}/sfx.wav', 'wb') as w:

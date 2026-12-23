@@ -22,6 +22,10 @@ const CNT=(x,y,sz,col,t0,d,to,pre='',suf='')=>P(t0,`<text class="cnt" data-t0="$
 const CODE=[['def ','build','(idea):'],['  app = ','AI','.write(idea)'],['  return ','app','']];
 function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  {const sb=$('sub');sb.style.fontSize='43px';sb.style.top='1392px';sb.style.left='50px';sb.style.right='50px'}
+ if(k==='h1'){const HV=window.HV||new URLSearchParams(location.search).get('hv')||'A';
+  if(HV==='A')h=V(P(0,TX(480,95,'Coding is dead,',108,W))+P(1.3,TX(480,212,'but not for you.',108,Y))+`<g id="stk" opacity="0">${LN('M604 62 H862',R,18)}</g>`+P(2.05,TX(270,325,'This is next:',72,W)+`<text class="cnt" data-t0="2.1" data-d=".7" data-to="19" data-pre="" data-suf="x jobs" x="515" y="330" text-anchor="start" font-family="IN" font-weight="800" font-size="96" letter-spacing="-.03em" fill="${G}" paint-order="stroke" stroke="#0d0d0d" stroke-width="17" stroke-linejoin="round">0</text>`));
+  if(HV==='B')h=V(P(0,IK('code',220,120,190,W)+TX(610,150,'is dead,',130,W))+`<g id="stk" opacity="0">${LN('M130 210 L310 30',R,22)}</g>`+P(0,TX(480,300,'but not for you.',90,Y),1.75)+CNT(480,225,250,Y,1.8,.8,19,'','x').replace('data-t1=""','data-t1=""')+P(2.0,TX(480,325,'JOBS. THIS IS NEXT',60,W))).replace('<g class="pop" data-t0="0"','<g class="pop" data-t0="0" data-hb="1"');
+  if(HV==='C')h=V(`<g id="ty"></g>`+P(1.3,TX(480,235,'but not for you.',92,Y),2.0)+P(2.1,TX(480,235,'This is next',92,Y)));}
  if(k==='sess')h=V(IT('presentation',250,170,200,3.65,'MY SESSION')+AR(395,560,170,4.4)+IT('question-mark',710,170,200,4.95,'HE ASKED',R));
  if(k==='secs')h=V(P(5.8,`<g id="cd"></g>`));
  if(k==='next')h=V(IT('code',270,170,210,8.0,'CODING')+AR(410,560,170,8.4)+P(8.75,TX(720,270,'?',300,R)));
@@ -51,6 +55,10 @@ function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
  el.querySelectorAll('.arw').forEach(g=>{const q=eo(p(s,+g.dataset.t0,.4)),x0=+g.dataset.x0;g.setAttribute('opacity',out*(q>0?1:0));g.setAttribute('transform',`translate(${x0*(1-q)},0) scale(${Math.max(q,.001)},1)`)});
  el.querySelectorAll('.cnt').forEach(e=>{e.textContent=e.dataset.pre+Math.round(+e.dataset.to*eo(p(s,+e.dataset.t0,+e.dataset.d)))+e.dataset.suf});
  const ez=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+ if(k==='h1'){const st=$('stk');if(st){const q=eo(p(s,.95,.3)),b=window.HV==='B'||/hv=B/.test(location.search);st.setAttribute('opacity',(q>0?1:0)*(b?1-p(s,1.55,.2):1)*out);st.style.clipPath=b?'none':'';const x0=b?130:604;st.setAttribute('transform',`translate(${x0*(1-q)},${b?210*(1-q):0}) scale(${Math.max(q,.001)},${b?Math.max(q,.001):1})`);
+   if(b){const e=el.querySelector('[data-hb]');e.setAttribute('opacity',(1-p(s,1.55,.2))*out)}}
+  const ty=$('ty');if(ty){const A='"dead"',B='"19x jobs"';let v,c1=R;if(s<1.75)v=A;else if(s<2.05)v=A.slice(0,Math.max(1,6-Math.floor((s-1.75)/.05)));else{v=B.slice(0,Math.floor((s-2.05)/.055)+1);c1=G}
+   const T=(x,t,col)=>`<text x="${x}" y="110" font-family="monospace" font-weight="700" font-size="88" paint-order="stroke" stroke="#0d0d0d" stroke-width="20" stroke-linejoin="round" fill="${col}">${t}</text>`;ty.innerHTML=T(5,'coding=',W)+T(5+53*7,v,c1)+((Math.floor(s*3)%2)||s>1.7?T(5+53*(7+v.length),'|',Y):'')}}
  if(k==='secs'){let n=Math.floor((s-5.85)*70),o='';CODE.forEach((L,i)=>{let x='';L.forEach((t,j)=>{const u=t.slice(0,Math.max(0,n)).replace(/ /g,'\u00a0');n-=t.length;x+=`<tspan fill="${j===1?Y:W}">${u}</tspan>`});o+=`<text x="110" y="${90+i*92}" font-family="monospace" font-weight="700" font-size="62" paint-order="stroke" stroke="#0d0d0d" stroke-width="15" stroke-linejoin="round">${x}</text>`});$('cd').innerHTML=o}
  if(k==='over'){const q=eo(p(s,19.3,.12));$('ov1').setAttribute('opacity',1-q);$('ov2').setAttribute('opacity',eo(p(s,19.36,.2))*out)}
  if(k==='proc'){const q=ez((s-20.95)/.8);$('chip').setAttribute('transform',`translate(${300+330*q},${90-40*Math.sin(Math.PI*q)})`)}
