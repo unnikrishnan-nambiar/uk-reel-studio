@@ -20,7 +20,7 @@ html,body{margin:0;background:transparent}
 .shot{display:block;width:936px;border-radius:14px}
 .bub{max-width:640px;font:700 38px/1.3 IN,ML;padding:20px 26px;border-radius:26px}
 /* hook: ONE box, yellow text on black, static */
-#hook{left:0;right:0;top:238px;text-align:center;color:#FFD84D;font:400 126px/1 AN;-webkit-text-stroke:18px #0d0d0d;paint-order:stroke fill;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}@font-face{font-family:AN;src:url(../../templates/fonts/anton-latin-400-normal.woff2)}#bot{font-family:AN!important;font-weight:400!important;letter-spacing:.005em!important}
+#hook{left:50%;top:190px;transform:translateX(-50%);width:max-content;max-width:1010px;text-align:center;background:#0d0d0d;color:#FFF06A;font:800 54px/1.16 IN;letter-spacing:-.02em;padding:24px 36px 30px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 /* subtitles: no box, line shown in full, then covered word by word */
 #sub{left:80px;right:140px;top:1370px;text-align:center;font:700 44px/1.38 ML,IN}
 #sub b{font-weight:700;position:relative;display:inline-block;margin:0 .12em;color:#fff;
@@ -29,7 +29,7 @@ html,body{margin:0;background:transparent}
 </style></head><body><div id="st">
 <div id="B" class="a" style="inset:0"><div id="top" class="word"></div></div>
 <div id="T" class="a" style="inset:0">
-  <div id="fade" class="a" style="left:0;right:0;top:1200px;height:720px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.22) 55%,rgba(0,0,0,.32))"></div>
+  <div id="fade" class="a" style="left:0;right:0;top:1200px;height:720px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45) 55%,rgba(0,0,0,.6))"></div>
   <div id="ui" class="a" style="inset:0"></div>
   <div id="top2" class="word"></div>
   <div id="bot" class="word"></div>
@@ -43,87 +43,88 @@ const $=id=>document.getElementById(id);const cl=(x,a=0,b=1)=>Math.max(a,Math.mi
 const eo=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const p=(t,a,d=.4)=>cl((t-a)/d);
 // edit order (source in/out). Must match segs.py ALL.
-const SEGS=[[0.53, 7.53], [7.83, 10.54], [10.85, 14.69], [14.94, 17.41], [17.75, 20.02], [20.02, 23.05], [23.33, 26.11], [26.31, 28.1], [28.47, 31.99], [32.52, 38.04], [38.65, 42.01], [42.31, 47.68], [47.97, 52.8], [53.83, 58.21], [59.0, 64.71], [64.91, 70.91], [71.69, 76.78], [76.95, 82.48], [83.04, 87.97], [88.26, 91.11]];
+const SEGS=[[0.53, 7.53], [7.83, 10.54], [10.85, 14.69], [14.94, 17.41], [17.75, 20.02], [20.02, 23.05], [23.33, 26.11], [26.31, 28.1], [28.47, 31.99], [32.52, 38.04], [38.65, 42.01], [42.31, 47.68], [47.97, 52.8], [53.83, 58.21], [59.0, 64.71], [64.91, 70.91], [71.69, 76.78], [76.95, 82.48], [83.04, 87.97], [88.26, 91.85]];
 function src(t){let b=0;for(const [a,e] of SEGS){const d=e-a;if(t<b+d)return a+(t-b);b+=d}return SEGS[SEGS.length-1][1]}
 // ---------- cues (SOURCE time): [a, b, top word (behind head), bottom word, ui] ----------
 const CUES=[[0.53,3.57,'','','h1'],[3.57,5.74,'','','sess'],[5.74,7.53,'','','secs'],[7.83,10.54,'','','next'],[10.85,14.69,'','','langs'],[14.94,17.41,'','','five'],
  [17.75,20.02,'','','over'],[20.02,23.05,'','','proc'],[23.33,28.10,'','','demand'],[28.47,31.99,'','','moved'],[32.52,35.32,'','','fde'],[35.32,38.04,'','','trend'],
  [38.65,42.01,'','','x19'],[42.31,44.75,'','','experts'],[44.75,47.68,'','','cant'],[47.97,52.80,'','','gap'],[53.83,58.21,'','','go'],[59.0,64.71,'','','prog'],
- [64.91,70.91,'','','eq'],[71.69,76.78,'','','ind'],[76.95,80.62,'','','course'],[80.62,82.48,'','','two'],[83.04,86.8,'','','cta'],[86.8,91.11,'','','fs']];
+ [64.91,70.91,'','','eq'],[71.69,76.78,'','','ind'],[76.95,80.62,'','','course'],[80.62,82.48,'','','two'],[83.04,86.8,'','','cta'],[86.8,91.85,'','','fs']];
 
 function cue(s){return CUES.find(c=>s>=c[0]&&s<c[1])}
-const HOOK={h1:'CODING DEAD?<span style="font-size:88px;color:#fff;line-height:1;display:block;margin-top:14px">YOU STILL GET <span style="color:#FFD84D">19X</span> MORE JOBS</span><span style="display:block;margin-top:16px;font:800 40px/1 IN;letter-spacing:.14em;color:#fff;-webkit-text-stroke:10px #0d0d0d">BUT NOT FROM HOME</span>'};
+const HOOK={h1:'Coding is dead, but not for you.<br>This is next: 19x jobs'};
 // ---------- subtitles (SOURCE time) ----------
 const SUB=[
- [0.55,1.38,"Coding is dead"],
- [1.38,2.33,"അങ്ങനെയാണെങ്കിൽ coding"],
- [2.33,3.55,"പഠിച്ചവരൊക്കെ ഇനി എന്ത് ചെയ്യും?"],
- [3.6,4.77,"കഴിഞ്ഞ ആഴ്ച session-ൽ"],
- [4.77,5.7,"ഒരാൾ ചോദിച്ചതാണ്"],
- [5.76,7.53,"AI ഇപ്പോ seconds കൊണ്ട് code എഴുതും"],
- [7.95,9.08,"അപ്പോ ഇനി എന്താണ് next?"],
- [9.08,9.95,"Coding ഒക്കെ പഠിക്കേണ്ട"],
- [9.95,10.54,"ആവശ്യമുണ്ടോ?"],
- [10.88,12.2,"പല ആൾക്കാരും ആലോചിച്ചിട്ടുണ്ടാവും"],
- [12.2,14.69,"Python പഠിച്ചു, Java പഠിച്ചു, C++ പഠിച്ചു"],
- [14.97,17.41,"ഇതൊക്കെ ഇപ്പോ AI 5 മിനിറ്റിൽ ചെയ്യും"],
- [17.78,19.3,"സോ coding ശരിക്കും അവസാനിച്ചോ?"],
- [19.3,20.02,"Actually ഇല്ല"],
- [20.05,21.01,"Code എഴുതുന്ന process"],
- [21.01,21.9,"മാത്രമേ മാറിയിട്ടുള്ളൂ"],
- [21.9,23.05,"Coding ഇപ്പോ AI ചെയ്യും"],
- [23.35,24.5,"പക്ഷേ എന്ത് build ചെയ്യണം"],
- [24.5,25.15,"അത് business-ൽ"],
- [25.15,26.11,"എങ്ങനെ work ആക്കണം"],
- [26.33,26.88,"ഇത് അറിയുന്ന"],
- [26.88,28.1,"ആൾക്കാർക്കാണ് ഇപ്പോ demand"],
- [28.5,29.31,"Coding-ന്റെ സ്ഥലം"],
- [29.31,30.35,"മാറുകയാണ് ചെയ്തത്"],
- [30.35,31.99,"Coding-ന്റെ roles മാറുകയാണ് ചെയ്തത്"],
- [32.55,34.1,"അതിന്റെ ഏറ്റവും നല്ല ഉദാഹരണമാണ്"],
- [34.1,35.3,"Forward Deployed Engineer"],
- [35.33,36.75,"2 കൊല്ലം മുന്നേ ഈ role"],
- [36.75,38.04,"trending അല്ലായിരുന്നു"],
- [38.68,40.0,"പക്ഷേ കഴിഞ്ഞ കൊല്ലം"],
- [40.0,42.01,"19 ഇരട്ടിയാണ് ഈ role-ന്റെ വളർച്ച"],
- [42.35,43.19,"എല്ലാ industry-യിലും"],
- [43.19,44.2,"domain experts ഉണ്ടാവും"],
- [44.2,45.14,"പക്ഷേ അവർക്ക് AI ഒരു"],
- [45.14,46.05,"programmer-നെ പോലെ"],
- [46.05,46.85,"നന്നായി use ചെയ്യാൻ"],
- [46.85,47.68,"പറ്റിക്കൊള്ളണമെന്നില്ല"],
- [48.0,49.07,"ഈ പ്രശ്നം പരിഹരിക്കാൻ"],
- [49.07,49.65,"വേണ്ടിയിട്ടാണ്"],
- [49.65,51.32,"AI companies Forward Deployed"],
- [51.32,52.8,"Engineer role ഉണ്ടാക്കിയത്"],
- [53.86,54.78,"ഈ role-ലെ ആൾക്കാർ"],
- [54.78,55.8,"ആ company-യിൽ പോയി"],
- [55.8,57.15,"അവർക്ക് വേണ്ട രീതിയിൽ"],
- [57.15,58.21,"solution build ചെയ്യും"],
- [59.03,60.75,"Programmers ആണ് ഈ role-ലേക്ക്"],
- [60.75,62.15,"ഏറ്റവും കൂടുതൽ മാറുന്നത്"],
- [62.15,63.3,"കാരണം അവർക്ക്"],
- [63.3,64.71,"coding experience ഉണ്ട്"],
- [64.95,66.55,"Coding experience ഉള്ള ഒരാൾക്ക്"],
- [66.55,69.1,"ഈ skill set പെട്ടെന്ന് എടുക്കാൻ പറ്റും"],
- [69.1,70.06,"Domain knowledge മാത്രം"],
- [70.06,70.91,"build ചെയ്താൽ മതി"],
- [71.75,73.45,"AI വേണ്ട companies-ൽ പോയി"],
- [73.45,75.0,"അവർക്ക് വേണ്ട solutions"],
- [75.0,75.82,"Industry specific ആയി"],
- [75.82,76.78,"build ചെയ്തു കൊടുക്കാം"],
- [76.97,78.14,"Claude-ന്റെ company തന്നെ"],
- [78.14,79.3,"ഇതിനൊരു course ഇറക്കി"],
- [79.3,79.98,"ഞാൻ ആ course ഈ"],
- [79.98,80.6,"ആഴ്ച ചെയ്യുന്നുണ്ട്"],
- [80.6,82.48,"വേറെയും 2 free courses ഉണ്ട്"],
- [83.1,84.8,"ഈ 3 course-ന്റെ link വേണമെങ്കിൽ"],
- [84.8,85.88,"FD എന്ന് comment ചെയ്യ്,"],
- [85.88,86.8,"DM-ൽ അയച്ചുതരാം"],
- [86.8,87.97,"Code പഠിച്ച friend"],
- [88.28,89.35,"ഇനി എന്ത് എന്ന് tension"],
- [89.35,90.3,"അടിക്കുന്നുണ്ടെങ്കിൽ"],
- [90.3,91.11,"വേഗം അയച്ചുകൊടുക്ക്"]];
+ [0.55, 1.38, "Coding is dead"],
+ [1.38, 2.33, "അങ്ങനെയാണെങ്കിൽ coding"],
+ [2.33, 3.55, "പഠിച്ചവരൊക്കെ ഇനി എന്ത് ചെയ്യും?"],
+ [3.6, 4.77, "കഴിഞ്ഞ ആഴ്ച session-ൽ"],
+ [4.77, 5.7, "ഒരാൾ ചോദിച്ചതാണ്"],
+ [5.76, 7.53, "AI ഇപ്പോ seconds കൊണ്ട് code എഴുതും"],
+ [7.95, 9.08, "അപ്പോ ഇനി എന്താണ് next?"],
+ [9.08, 9.95, "Coding ഒക്കെ പഠിക്കേണ്ട"],
+ [9.95, 10.54, "ആവശ്യമുണ്ടോ?"],
+ [10.88, 12.2, "പല ആൾക്കാരും ആലോചിച്ചിട്ടുണ്ടാവും"],
+ [12.2, 14.69, "Python പഠിച്ചു, Java പഠിച്ചു, C++ പഠിച്ചു"],
+ [14.97, 17.41, "ഇതൊക്കെ ഇപ്പോ AI 5 മിനിറ്റിൽ ചെയ്യും"],
+ [17.78, 19.3, "സോ coding ശരിക്കും അവസാനിച്ചോ?"],
+ [19.3, 20.02, "Actually ഇല്ല"],
+ [20.05, 21.01, "Code എഴുതുന്ന process"],
+ [21.01, 21.9, "മാത്രമേ മാറിയിട്ടുള്ളൂ"],
+ [21.9, 23.05, "Coding ഇപ്പോ AI ചെയ്യും"],
+ [23.35, 24.5, "പക്ഷേ എന്ത് build ചെയ്യണം"],
+ [24.5, 25.15, "അത് business-ൽ"],
+ [25.15, 26.11, "എങ്ങനെ work ആക്കണം"],
+ [26.33, 26.88, "ഇത് അറിയുന്ന"],
+ [26.88, 28.1, "ആൾക്കാർക്കാണ് ഇപ്പോ demand"],
+ [28.5, 29.31, "Coding-ന്റെ സ്ഥലം"],
+ [29.31, 30.35, "മാറുകയാണ് ചെയ്തത്"],
+ [30.35, 31.99, "Coding-ന്റെ roles മാറുകയാണ് ചെയ്തത്"],
+ [32.55, 34.1, "അതിന്റെ ഏറ്റവും നല്ല ഉദാഹരണമാണ്"],
+ [34.1, 35.3, "Forward Deployed Engineer"],
+ [35.33, 36.75, "2 കൊല്ലം മുന്നേ ഈ role"],
+ [36.75, 38.04, "trending അല്ലായിരുന്നു"],
+ [38.68, 40.0, "പക്ഷേ കഴിഞ്ഞ കൊല്ലം"],
+ [40.0, 42.01, "19 ഇരട്ടിയാണ് ഈ role-ന്റെ വളർച്ച"],
+ [42.35, 43.19, "എല്ലാ industry-യിലും"],
+ [43.19, 44.2, "domain experts ഉണ്ടാവും"],
+ [44.2, 45.14, "പക്ഷേ അവർക്ക് AI ഒരു"],
+ [45.14, 46.05, "programmer-നെ പോലെ"],
+ [46.05, 46.85, "നന്നായി use ചെയ്യാൻ"],
+ [46.85, 47.68, "പറ്റിക്കൊള്ളണമെന്നില്ല"],
+ [48.0, 49.07, "ഈ പ്രശ്നം പരിഹരിക്കാൻ"],
+ [49.07, 49.65, "വേണ്ടിയിട്ടാണ്"],
+ [49.65, 50.45, "AI companies"],
+ [50.45, 51.9, "Forward Deployed Engineer"],
+ [51.9, 52.8, "എന്ന role ഉണ്ടാക്കിയത്"],
+ [53.86, 54.78, "ഈ role-ലെ ആൾക്കാർ"],
+ [54.78, 55.8, "ആ company-യിൽ പോയി"],
+ [55.8, 57.15, "അവർക്ക് വേണ്ട രീതിയിൽ"],
+ [57.15, 58.21, "solution build ചെയ്യും"],
+ [59.03, 60.75, "Programmers ആണ് ഈ role-ലേക്ക്"],
+ [60.75, 62.15, "ഏറ്റവും കൂടുതൽ മാറുന്നത്"],
+ [62.15, 63.3, "കാരണം അവർക്ക്"],
+ [63.3, 64.71, "coding experience ഉണ്ട്"],
+ [64.95, 66.55, "Coding experience ഉള്ള ഒരാൾക്ക്"],
+ [66.55, 69.1, "ഈ skill set പെട്ടെന്ന് എടുക്കാൻ പറ്റും"],
+ [69.1, 70.06, "Domain knowledge മാത്രം"],
+ [70.06, 70.91, "build ചെയ്താൽ മതി"],
+ [71.75, 73.45, "AI വേണ്ട companies-ൽ പോയി"],
+ [73.45, 75.0, "അവർക്ക് വേണ്ട solutions"],
+ [75.0, 75.82, "Industry specific ആയി"],
+ [75.82, 76.78, "build ചെയ്തു കൊടുക്കാം"],
+ [76.97, 78.14, "Claude-ന്റെ company തന്നെ"],
+ [78.14, 79.3, "ഇതിനൊരു course ഇറക്കി"],
+ [79.3, 79.98, "ഞാൻ ആ course ഈ"],
+ [79.98, 80.6, "ആഴ്ച ചെയ്യുന്നുണ്ട്"],
+ [80.6, 82.48, "വേറെയും 2 free courses ഉണ്ട്"],
+ [83.1, 84.8, "ഈ 3 course-ന്റെ link വേണമെങ്കിൽ"],
+ [84.8, 85.88, "FDE എന്ന് comment ചെയ്യ്,"],
+ [85.88, 86.8, "DM-ൽ അയച്ചുതരാം"],
+ [86.8, 87.97, "Code പഠിച്ച friend"],
+ [88.28, 89.35, "ഇനി എന്ത് എന്ന് tension"],
+ [89.35, 90.3, "അടിക്കുന്നുണ്ടെങ്കിൽ"],
+ [90.3, 91.3, "വേഗം അയച്ചുകൊടുക്ക്"]];
 function subAt(s){return SUB.find(c=>s>=c[0]&&s<c[1])}
 function setSub(s){const el=$('sub');const c=subAt(s);if(!c){el.innerHTML='';el.dataset.k='';return}
   if(el.dataset.k!==c[2]){el.dataset.k=c[2];el.innerHTML=c[2].split(' ').map(w=>`<b>${w}<i>${w}</i></b>`).join(' ')}
@@ -158,63 +159,70 @@ const FSBG='background:#0f0f12;background-image:radial-gradient(circle at 50% 38
 const FS=inner=>`<div class="a fsc" style="inset:0;${FSBG}">${inner}</div>`;
 const CH=(t,bg='#FFD84D',fg='#0d0d0d',id='',st='')=>`<span ${id?`id="${id}"`:''} style="display:inline-block;font:800 40px IN;letter-spacing:.06em;color:${fg};background:${bg};border-radius:999px;padding:14px 30px;box-shadow:0 0 0 5px #0d0d0d,0 10px 24px rgba(0,0,0,.5);${st}">${t}</span>`;
 const PH=(inner,st)=>`<div class="a" style="${st};border-radius:64px;background:#0d0d0d;padding:20px;box-sizing:border-box;box-shadow:0 0 0 4px #2a2a2a,0 18px 44px rgba(0,0,0,.6)"><div style="width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;position:relative">${inner}</div></div>`;
-// FDE reel - WiFi template. Full face: icons/labels y 245-480 above the head, Anton chest words. Split: explainer y 250-750, face below y 840.
-const BIG=[[1.12,2.3,'DEAD?'],[2.88,3.57,'WHAT NOW?'],[8.35,9.1,'WHAT’S NEXT?'],[34.2,35.3,'NEW ROLE'],[42.9,44.7,'DOMAIN EXPERTS'],[50.6,52.8,'FDE'],[75.05,76.78,'CUSTOM BUILT'],[84.85,86.8,'COMMENT FD'],[88.4,90.2,'WORRIED FRIEND?'],[90.3,91.11,'SEND IT']];
-const REDW=['DEAD?','WORRIED FRIEND?'];
-const SPL=[[20.02,28.10],[38.65,42.01],[53.83,58.21],[64.91,70.91]];const inSplit=s=>SPL.some(([a,b])=>s>=a-1e-3&&s<b);
-function big(s){const bt=$('bot');const g=inSplit(s)?null:BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt.innerHTML='';bt.dataset.k='';return}setWord(bt,g[2],104,900);bt.style.top='1250px';
- if(REDW.includes(g[2]))[...bt.children].forEach(sp=>sp.style.backgroundImage='linear-gradient(#ff5a4e,#ff5a4e)');animWord(bt,s,g[0],g[1])}
-const Y='#FFD84D',R='#ff5a4e',G='#7ee08a',DK='rgba(13,13,13,.62)';
-const C=inner=>`<svg class="a" style="left:0;top:0;overflow:visible;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))" width="1080" height="1920" viewBox="0 0 1080 1920">${inner}</svg>`;
+// FDE reel v2 - true WiFi template: full face throughout, large outline animations floating over the top (no cards),
+// big Inter chest word on every beat, hook in ONE black box.
+const Y='#FFD84D',R='#ff4b72',G='#45dd6c',W='#fff';
+// chest words: [from, to, text, colour]
+const BIG=[[1.0,3.57,'WHAT NOW?',Y],[3.7,5.74,'MY SESSION',Y],[5.95,7.53,'IN SECONDS',Y],[8.0,10.54,'NEXT?',Y],[11.0,12.2,'YEARS',Y],[12.3,14.69,'LEARNED',Y],[15.1,17.41,'AI DOES IT',Y],
+ [17.95,19.3,'OVER?',R],[19.38,20.02,'NO.',G],[20.2,21.9,'ONLY TYPING',Y],[21.95,23.05,'AI CODES',Y],[23.5,24.55,'WHAT TO BUILD',Y],[24.7,26.11,'MAKE IT WORK',Y],[26.4,28.1,'IN DEMAND',Y],
+ [28.7,30.35,'NEW PLACE',Y],[30.45,31.99,'NEW ROLES',Y],[34.2,35.3,'FDE',Y],[35.5,38.04,'NOT TRENDING',Y],[38.8,39.95,'LAST YEAR',Y],[40.05,42.01,'19X JOBS',Y],
+ [42.5,44.75,'EXPERTS',Y],[44.9,47.68,'STUCK WITH AI',R],[48.1,50.4,'THE GAP',R],[50.5,52.8,'FDE FIXES IT',Y],[54.0,55.8,'GOES THERE',Y],[55.9,58.21,'BUILDS IT',Y],
+ [59.2,62.1,'PROGRAMMERS',Y],[62.25,64.71,'CAN CODE',Y],[65.1,66.5,'YOU CODE?',Y],[66.6,69.05,'EASY SWITCH',Y],[69.15,70.91,'ADD DOMAIN',Y],[71.9,74.95,'SOLUTIONS',Y],[75.05,76.78,'CUSTOM BUILT',Y],
+ [77.1,79.25,'CLAUDE COURSE',Y],[79.35,80.55,'THIS WEEK',Y],[80.75,82.48,'FREE',Y],[83.2,84.75,'WANT LINKS?',Y],[84.85,86.8,'COMMENT FDE',Y],[86.95,88.2,'CODER FRIEND',Y],[88.35,90.2,'TENSION?',R],[90.3,91.85,'SEND IT',Y]];
+function big(s){const bt=$('bot');const g=BIG.find(x=>s>=x[0]&&s<x[1]);if(!g){bt.innerHTML='';bt.dataset.k='';return}
+ setWord(bt,g[2],g[2].length>9?112:136,900);bt.style.top='1254px';[...bt.children].forEach(sp=>sp.style.backgroundImage=`linear-gradient(${g[3]},${g[3]})`);animWord(bt,s,g[0],g[1])}
+const LN=(d,col,w,id='',ex='')=>`<g ${id?`id="${id}"`:''} style="transform-box:fill-box;transform-origin:center"><path d="${d}" fill="none" stroke="#0d0d0d" stroke-width="${w+12}" stroke-linecap="round" stroke-linejoin="round" ${ex}/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/></g>`;
+const V=inner=>`<svg class="a" style="left:60px;top:175px;overflow:visible;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))" width="960" height="440" viewBox="0 0 960 440">${inner}</svg>`;
 const P=(t0,inner,t1='')=>`<g class="pop" data-t0="${t0}" data-t1="${t1}" opacity="0">${inner}</g>`;
-const IC=(n,x,y,sz,t0,label,col='#fff',lcol=Y,t1='',ls=34)=>P(t0,I(n,x,y,sz,col,'',DK)+(label?TX(x,y+sz*.62+ls+8,label,ls,lcol):''),t1);
-const LT=(n,x,y,sz,t0,label,ls=34)=>P(t0,LO(n,x,y,sz)+(label?TX(x,y+sz*.5+ls+12,label,ls,'#fff'):''));
-const AN=(x,y,t,sz,col,t0,t1='',an='middle')=>P(t0,`<text x="${x}" y="${y}" text-anchor="${an}" font-family="AN" font-size="${sz}" fill="${col}" paint-order="stroke" stroke="#0d0d0d" stroke-width="${Math.max(10,sz/8)}" stroke-linejoin="round">${t}</text>`,t1);
-const LB=(x,y,t,sz,col,t0,t1='',an='middle')=>P(t0,TX(x,y,t,sz,col,an).replace('style="','letter-spacing=".06em" style="'),t1);
-const AR=(x0,x1,y,t0,col=Y)=>`<g class="arw" data-t0="${t0}" data-x0="${x0}" data-x1="${x1}" opacity="0"><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#0d0d0d" stroke-width="20" stroke-linecap="round"/><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${col}" stroke-width="9" stroke-linecap="round"/><path d="M${x1-24} ${y-24} L${x1} ${y} L${x1-24} ${y+24}" fill="none" stroke="#0d0d0d" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x1-24} ${y-24} L${x1} ${y} L${x1-24} ${y+24}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-const CNT=(x,y,sz,col,t0,d,to,pre='',suf='',id='',an='middle')=>P(t0,`<text class="cnt" ${id?`id="${id}"`:''} data-t0="${t0}" data-d="${d}" data-to="${to}" data-pre="${pre}" data-suf="${suf}" x="${x}" y="${y}" text-anchor="${an}" font-family="AN" font-size="${sz}" fill="${col}" paint-order="stroke" stroke="#0d0d0d" stroke-width="${sz/8}" stroke-linejoin="round">0</text>`);
-const BG=()=>`<div class="a" style="left:0;top:0;width:1080px;height:840px;${FSBG}"></div><div class="a" style="left:0;top:834px;width:1080px;height:6px;background:${Y}"></div>`;
-const CODE=[['def ','build','(idea):'],['  app = ','AI',' .write(idea)'],['  return ','app','']];
-function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';const sb=$('sub');
- sb.style.fontSize='41px';sb.style.top=inSplit(s)?'758px':'1378px';sb.style.left='60px';sb.style.right='60px';
- if(k==='sess')h=C(IC('presentation',330,322,130,3.65,'MY SESSION')+AR(440,640,322,4.4)+IC('question-mark',750,322,130,4.95,'HE ASKED ME','#fff'));
- if(k==='secs')h=C(P(5.8,`<g id="cd"></g>`)+LB(540,436,'AI WRITES IT IN SECONDS',40,Y,6.25));
- if(k==='next')h=C(IC('code',350,322,130,8.0,'CODING')+AR(460,640,322,8.35)+IC('question-mark',750,322,130,8.7,'STILL LEARN IT?',R));
- if(k==='langs')h=C(LT('python',270,315,128,12.2,'PYTHON')+LT('openjdk',540,315,128,12.98,'JAVA')+LT('cplusplus',810,315,128,13.68,'C++')+[[330,12.5],[600,13.25],[870,14.0]].map(([x,t])=>P(t,I('check',x,262,58,G,'',DK))).join('')+LB(540,300,'YEARS OF LEARNING',44,'#fff',10.95,12.1));
- if(k==='five')h=C(CNT(540,392,170,Y,15.55,.7,5,'',' MIN')+LB(540,470,'NOW AI DOES IT',40,'#fff',15.9));
- if(k==='over')h=C(AN(540,400,'IS CODING OVER?',132,R,18.0,19.25)+AN(540,415,'NO.',200,G,19.35));
- if(k==='proc')h=BG()+C(IC('user',220,470,170,20.1,'YOU','#fff','#fff')+AR(345,735,470,20.9)+IC('robot',860,470,170,21.35,'AI',Y)+P(20.3,`<g id="chip">${I('file-code',0,0,92,Y,'',DK)}</g>`)+LB(540,300,'ONLY THE TYPING MOVED',46,'#fff',20.6)+LB(540,690,'AI WRITES THE CODE',46,Y,21.95));
- if(k==='demand')h=BG()+C(IC('hammer',280,400,170,23.5,'WHAT TO BUILD?','#fff',Y,'',38)+IC('briefcase',800,400,170,24.65,'MAKE IT WORK','#fff',Y,'',38)+LB(800,606,'IN A BUSINESS',38,Y,24.95)+P(26.75,I('check',375,300,76,G,'',DK)+I('check',895,300,76,G,'',DK))+AN(540,730,'THIS IS IN DEMAND',104,Y,27.0));
- if(k==='moved')h=C(P(28.55,`<path d="M330 372 Q540 210 750 372" fill="none" stroke="#0d0d0d" stroke-width="16" stroke-linecap="round"/><path d="M330 372 Q540 210 750 372" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>`+I('device-laptop',240,330,110,'#fff','',DK)+TX(240,444,'YOUR DESK',32,'#fff')+I('building-skyscraper',840,330,110,'#fff','',DK)+TX(840,444,'THEIR OFFICE',32,Y),30.3)+P(28.8,`<g id="pin">${I('map-pin',0,0,86,R,'',DK)}</g>`,30.3)+IC('code',300,322,120,30.4,'PROGRAMMER','#fff','#fff')+AR(405,665,322,30.85)+IC('user-code',780,322,120,31.2,'NEW ROLE',Y));
- if(k==='fde')h=C(AN(300,362,'FORWARD',118,'#fff',34.12)+AN(730,362,'DEPLOYED',118,'#fff',34.5)+AN(540,478,'ENGINEER',118,Y,34.86)+IC('sparkles',540,330,130,32.7,'BEST EXAMPLE','#fff',Y,34.05));
- if(k==='trend')h=C(CNT(330,400,170,'#fff',35.4,.5,2,'','')+LB(330,462,'YEARS AGO',38,'#fff',35.5)+P(36.2,I('trending-up',740,322,130,'#9a9a9a','',DK)+TX(740,444,'NOT TRENDING',34,Y)));
- if(k==='x19')h=BG()+C(LB(360,300,'FDE JOB POSTINGS · INDIA',38,'#fff',38.8)+CNT(330,560,260,Y,39.95,1.1,19,'','X')+LB(330,630,'IN ONE YEAR',44,'#fff',40.6)+P(38.75,`<line x1="660" y1="690" x2="1010" y2="690" stroke="#fff" stroke-width="5"/><rect x="700" y="668" width="110" height="22" rx="4" fill="#9a9a9a"/><rect id="b19" x="860" y="668" width="110" height="22" rx="8" fill="${Y}"/>`+TX(755,732,'2025',30,'#fff')+TX(915,732,'2026',30,Y))+P(41.0,`<text x="330" y="690" text-anchor="middle" font-family="IN" font-weight="600" font-size="24" fill="#bbb">Source: Indeed, June 2025 to June 2026</text>`));
- if(k==='experts')h=C(IC('building-hospital',260,322,128,42.45,'HOSPITAL')+IC('building-bank',540,322,128,42.8,'BANK')+IC('building-factory-2',820,322,128,43.15,'FACTORY'));
- if(k==='cant')h=C(IC('user-check',310,322,130,44.8,'EXPERT','#fff','#fff')+AR(420,650,322,45.2,R)+IC('robot',760,322,130,45.1,'AI',Y)+P(46.1,I('x',535,322,96,R,'','rgba(13,13,13,.85)')));
- if(k==='gap')h=C(IC('user-check',220,322,126,48.05,'EXPERT','#fff','#fff')+IC('robot',860,322,126,48.5,'AI',Y)+P(48.9,`<line x1="320" y1="322" x2="760" y2="322" stroke="#0d0d0d" stroke-width="18" stroke-linecap="round"/><line id="gl" x1="320" y1="322" x2="760" y2="322" stroke="${R}" stroke-width="7" stroke-dasharray="6 20" stroke-linecap="round"/>`)+LB(540,262,'THE GAP',38,R,49.0,50.35)+P(50.45,I('user-code',540,322,140,Y,'',"#0d0d0d")+TX(540,452,'FILLS THE GAP',36,Y)));
- if(k==='go')h=BG()+C(P(53.9,`<path d="M240 520 Q540 400 840 520" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 22" stroke-linecap="round"/>`+I('device-laptop',200,560,140,'#fff','',DK)+TX(200,694,'DESK',36,'#fff')+I('building-skyscraper',870,560,140,'#fff','bld',DK)+TX(870,694,'THE COMPANY',36,Y))+P(54.0,`<g id="fd">${I('user-code',0,0,120,Y,'',"#0d0d0d")}</g>`)+LB(540,270,'FDE GOES THERE',48,'#fff',54.5,56.9)+LB(540,270,'BUILDS WHAT THEY NEED',48,Y,57.0)+P(57.2,I('settings-automation',540,590,140,G,'',DK)));
- if(k==='prog')h=C(IC('user-code',280,322,130,59.1,'PROGRAMMERS')+AR(395,680,322,60.0)+IC('rocket' in TI?'rocket':'bolt',800,322,130,60.5,'FDE',Y,Y,'',44)+LB(540,268,'BIGGEST SOURCE',34,'#fff',61.2,62.8)+P(63.0,I('check',355,262,62,G,'',DK)));
- if(k==='eq')h=BG()+C(IC('code',190,430,150,65.0,'CODING','#fff','#fff')+P(65.6,I('check',270,345,70,G,'',DK))+P(66.3,I('plus',365,430,80,'#fff'))+IC('building-bank',540,430,150,66.7,'DOMAIN','#fff',Y)+P(69.4,I('check',620,345,70,G,'',DK))+P(70.0,I('equal',715,430,80,'#fff'))+IC('user-code',890,430,150,70.15,'FDE',Y,Y,'',44)+P(69.05,`<rect x="390" y="604" width="300" height="34" rx="17" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="4"/><rect id="kb" x="396" y="610" width="0" height="22" rx="11" fill="${Y}"/>`)+LB(540,700,'YOU ALREADY HAVE HALF',46,'#fff',65.4,69.0)+LB(540,700,'JUST BUILD THIS',46,Y,69.15));
- if(k==='ind')h=C([['building-hospital',260,'HOSPITAL',71.8],['building-bank',540,'BANK',72.15],['building-factory-2',820,'FACTORY',72.5]].map(([n,x,l,t],i)=>IC(n,x,322,128,t,l)+P(75.05+i*.18,I('sparkles',x+70,262,66,Y,'','#0d0d0d'))).join(''));
- if(k==='course')h=C(LT('claude',330,315,140,77.0,'FROM ANTHROPIC',34)+IC('school',750,315,130,78.2,'FDE COURSE',Y)+P(79.45,I('check',835,258,62,G,'',DK)));
- if(k==='two')h=C(CNT(540,390,170,Y,80.95,.4,2,'+',' MORE')+LB(540,468,'FREE COURSES',44,'#fff',81.4));
- if(k==='cta')h=C(P(83.15,'',84.75)+P(83.2,`<g id="g3">${TX(540,466,'COURSE LINKS',44,'#fff')}</g>`,84.75)+P(83.2,`<text class="cnt" data-t0="83.25" data-d=".5" data-to="3" data-pre="" data-suf=" FREE" x="540" y="390" text-anchor="middle" font-family="AN" font-size="170" fill="${Y}" paint-order="stroke" stroke="#0d0d0d" stroke-width="22" stroke-linejoin="round">0</text>`,84.75))+`<div id="cbar" class="a" style="left:190px;top:290px;width:700px;height:116px;border-radius:999px;background:rgba(18,18,22,.88);box-shadow:0 0 0 4px #0d0d0d,0 14px 34px rgba(0,0,0,.5);display:flex;align-items:center;gap:24px;padding:0 30px;box-sizing:border-box;opacity:0"><span style="width:62px;height:62px;border-radius:50%;background:conic-gradient(#ff4b72,#9a6bff,#2fd0f2,#ffc21f,#ff4b72)"></span><span id="cmt" style="font:800 56px IN;color:${Y}"></span><span id="cur" style="width:5px;height:58px;background:#fff"></span><span style="flex:1"></span><span style="font:700 34px IN;color:#5aa9ff">Post</span></div>`;
- if(k==='fs')h=C(IC('user-code',310,322,130,86.95,'LEARNED CODE','#fff','#fff')+IC('mood-nervous',310+230,322,0.01,88.3,'')+AR(425,655,322,88.4)+IC('send',770,322,130,88.8,'SEND THIS',Y));
+// big bare outline icon (no disc), thick black outline like the WiFi router/houses
+const IK=(n,x,y,sz,col)=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/24})" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d0d0d" stroke-width="${1.7+300/sz}">${TI[n]}</g><g stroke="${col}" stroke-width="1.7">${TI[n]}</g></g>`;
+const IT=(n,x,y,sz,t0,lab,col=W,lc=Y,t1='')=>P(t0,IK(n,x,y,sz,col)+(lab?TX(x,y+sz/2+48,lab,38,lc):''),t1);
+const LT=(n,x,y,sz,t0,lab)=>P(t0,LO(n,x,y,sz)+TX(x,y+sz/2+50,lab,38,W));
+const AR=(x0,x1,y,t0,col=W)=>`<g class="arw" data-t0="${t0}" data-x0="${x0}" opacity="0">${LN(`M${x0} ${y} H${x1} M${x1-34} ${y-34} L${x1} ${y} L${x1-34} ${y+34}`,col,13)}</g>`;
+const CNT=(x,y,sz,col,t0,d,to,pre='',suf='')=>P(t0,`<text class="cnt" data-t0="${t0}" data-d="${d}" data-to="${to}" data-pre="${pre}" data-suf="${suf}" x="${x}" y="${y}" text-anchor="middle" font-family="IN" font-weight="800" letter-spacing="-.03em" font-size="${sz}" fill="${col}" paint-order="stroke" stroke="#0d0d0d" stroke-width="${sz/6}" stroke-linejoin="round">0</text>`);
+const CODE=[['def ','build','(idea):'],['  app = ','AI','.write(idea)'],['  return ','app','']];
+function ui(s,c){big(s);const k=c[4],el=$('ui'),a=c[0],b=c[1];let h='';
+ {const sb=$('sub');sb.style.fontSize='43px';sb.style.top='1392px';sb.style.left='50px';sb.style.right='50px'}
+ if(k==='sess')h=V(IT('presentation',250,170,200,3.65,'MY SESSION')+AR(395,560,170,4.4)+IT('question-mark',710,170,200,4.95,'HE ASKED',R));
+ if(k==='secs')h=V(P(5.8,`<g id="cd"></g>`));
+ if(k==='next')h=V(IT('code',270,170,210,8.0,'CODING')+AR(410,560,170,8.4)+P(8.75,TX(720,270,'?',300,R)));
+ if(k==='langs')h=V(LT('python',190,160,190,12.2,'PYTHON')+LT('openjdk',480,160,190,12.98,'JAVA')+LT('cplusplus',770,160,190,13.68,'C++')+IT('school',480,170,220,10.95,'',W,Y,12.1));
+ if(k==='five')h=V(CNT(480,240,250,Y,15.5,.7,5,'',' MIN')+P(15.9,TX(480,330,'AI, SAME WORK',46,W)));
+ if(k==='over')h=V(`<g id="ov1">${P(17.8,IK('code',480,170,260,W))}${`<g class="pop" data-t0="18.3" data-t1="" opacity="0">${LN('M340 300 L620 40',R,24)}</g>`}</g>`+`<g id="ov2" opacity="0">${LN('M350 180 l90 95 l185 -205',G,34)}</g>`);
+ if(k==='proc')h=V(IT('user',170,180,210,20.1,'YOU',W,W)+AR(300,630,180,20.8)+IT('robot',780,180,220,21.3,'AI',Y)+P(20.4,`<g id="chip">${IK('file-code',0,0,120,Y)}</g>`));
+ if(k==='demand')h=V(IT('hammer',250,160,210,23.45,'WHAT TO BUILD',W)+IT('briefcase',710,160,210,24.65,'MAKE IT WORK',W)+P(26.5,LN('M330 60 l22 24 l46 -52',G,16)+LN('M790 60 l22 24 l46 -52',G,16)));
+ if(k==='moved')h=V(P(28.55,LN('M230 230 Q480 -20 730 230','#fff',7,'','stroke-dasharray="2 24"')+IK('device-laptop',170,230,170,W)+TX(170,365,'DESK',38,W)+IK('building-skyscraper',800,230,170,W)+TX(800,365,'COMPANY',38,Y),30.3)+P(28.8,`<g id="pin">${IK('map-pin',0,0,130,R)}</g>`,30.3)+IT('code',230,170,200,30.4,'PROGRAMMER',W,W)+AR(375,560,170,30.8)+IT('user-code',730,170,210,31.15,'FDE',Y));
+ if(k==='fde')h=V(IT('sparkles',480,170,220,32.65,'BEST EXAMPLE',Y,W,34.0)+P(34.12,TX(480,95,'Forward',104,W))+P(34.5,TX(480,205,'Deployed',104,W))+P(34.86,TX(480,315,'Engineer',104,Y)));
+ if(k==='trend')h=V(LN('M150 60 V340 H830',W,12)+`<path id="fl0" d="M170 300 L330 290 L490 302 L650 292 L810 298" fill="none" stroke="#0d0d0d" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="0 100"/><path id="fl" d="M170 300 L330 290 L490 302 L650 292 L810 298" fill="none" stroke="#9aa3d6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="0 100"/>`+P(35.45,TX(490,190,'2 years ago',88,W)));
+ if(k==='x19')h=V(P(38.7,LN('M600 370 H950',W,10)+`<rect x="640" y="346" width="110" height="24" fill="#9aa3d6" stroke="#0d0d0d" stroke-width="8"/><rect id="b19" x="800" y="346" width="110" height="24" fill="${Y}" stroke="#0d0d0d" stroke-width="8"/>`+TX(695,418,'2025',34,W)+TX(855,418,'2026',34,Y))+CNT(280,240,250,Y,39.95,1.1,19,'','x')+P(40.4,TX(280,315,'FDE JOBS, INDIA',40,W))+P(41.0,TX(280,365,'Source: Indeed',26,'#d5d5d5')));
+ if(k==='experts')h=V(IT('building-hospital',170,165,200,42.45,'HOSPITAL')+IT('building-bank',480,165,200,42.8,'BANK')+IT('building-factory-2',790,165,200,43.15,'FACTORY'));
+ if(k==='cant')h=V(IT('user-check',220,180,210,44.85,'EXPERT',W,W)+AR(350,590,180,45.2,R)+IT('robot',740,180,220,45.05,'AI',Y)+P(46.1,LN('M425 130 L515 230 M515 130 L425 230',R,20)));
+ if(k==='gap')h=V(IT('user-check',150,180,190,48.05,'EXPERT',W,W)+IT('robot',810,180,200,48.4,'AI',Y)+P(48.8,`<g id="gl">${LN('M270 180 H690',R,9,'','stroke-dasharray="2 30"')}</g>`)+`<g id="gl2" opacity="0">${LN('M270 180 H690',G,12)}</g>`+P(50.45,`<circle cx="480" cy="180" r="98" fill="#0d0d0d"/>`+IK('user-code',480,180,150,Y)+TX(480,335,'FDE',46,Y)));
+ if(k==='go')h=V(P(53.9,LN('M230 250 Q480 10 730 250','#fff',7,'','stroke-dasharray="2 24"')+IK('device-laptop',160,260,160,W)+IK('building-skyscraper',810,240,220,W)+TX(810,398,'THE COMPANY',38,Y))+P(54.0,`<g id="fd">${IK('user-code',0,0,150,Y)}</g>`)+P(56.6,`<g id="gear">${IK('settings',480,270,150,G)}</g>`));
+ if(k==='prog')h=V(IT('user-code',230,170,210,59.1,'PROGRAMMERS')+AR(375,560,170,60.0)+P(60.45,TX(740,215,'FDE',150,Y))+P(62.6,LN('M310 60 l22 24 l46 -52',G,16)));
+ if(k==='eq')h=V(IT('code',150,165,190,65.0,'CODING',W,W)+P(65.6,LN('M225 60 l20 22 l42 -48',G,14))+P(66.3,LN('M310 165 H370 M340 135 V195',W,13))+IT('building-bank',490,165,190,66.7,'DOMAIN',W)+P(69.9,LN('M625 150 H685 M625 185 H685',W,13))+P(70.1,TX(840,208,'FDE',116,Y))+P(69.05,`<rect x="380" y="318" width="220" height="34" rx="17" fill="#3a3f66" stroke="#0d0d0d" stroke-width="8"/><rect id="kb" x="384" y="322" width="0" height="26" rx="13" fill="${G}"/>`));
+ if(k==='ind')h=V([['building-hospital',170,'HOSPITAL',71.8],['building-bank',480,'BANK',72.15],['building-factory-2',790,'FACTORY',72.5]].map(([n,x,l,t],i)=>IT(n,x,165,200,t,l)+P(75.05+i*.18,LN(`M${x+80} 50 l20 22 l42 -48`,G,15))).join(''));
+ if(k==='course')h=V(LT('claude',250,165,210,77.0,'CLAUDE')+AR(405,520,165,77.9)+IT('school',680,165,230,78.2,'FDE COURSE',Y));
+ if(k==='two')h=V(CNT(480,230,250,Y,80.95,.4,2,'+','')+P(81.3,TX(480,325,'FREE COURSES',56,W)));
+ if(k==='cta')h=V(`<g id="ct1">${CNT(480,230,250,Y,83.2,.5,3,'','')}${P(83.5,TX(480,325,'COURSE LINKS',56,W))}</g><g id="ct2" opacity="0">${TX(480,75,'COMMENT',62,W)}${TX(480,315,'',250,Y,'middle','cmt')}</g>`);
+ if(k==='fs')h=V(`<g id="f1">${IT('user-code',300,170,210,86.9,'CODER FRIEND',W)}${IT('mood-nervous',680,170,210,88.35,'WHAT NEXT?',R)}</g><g id="f2" opacity="0"><circle cx="270" cy="170" r="110" fill="none" stroke="#0d0d0d" stroke-width="34"/><circle cx="270" cy="170" r="110" fill="none" stroke="${Y}" stroke-width="22"/>${LN('M270 115 V225 M215 170 H325',Y,22)}${TX(270,350,'FOLLOW',46,Y)}<g id="pl"><g transform="translate(600,70) scale(9)"><path d="M3 11 L21 3 L14 21 L11 13 Z" fill="${Y}" stroke="#0d0d0d" stroke-width="1.6" stroke-linejoin="round"/></g></g>${TX(705,350,'SEND',46,Y)}</g>`);
  if(el.dataset.k!==k+a){el.dataset.k=k+a;el.innerHTML=h}
- const out=inSplit(s)?1:cl((b-s)/.18);
- el.querySelectorAll('.pop').forEach(g=>{const t0=+g.dataset.t0,q=p(s,t0,.32),t1=g.dataset.t1?1-p(s,+g.dataset.t1-.2,.2):1;g.setAttribute('opacity',eo(q)*out*t1);let bb=g._c;if(!bb){const r=g.getBBox();bb=g._c=[r.x+r.width/2,r.y+r.height/2]}const sc=.72+.28*back(q);g.setAttribute('transform',`translate(${bb[0]*(1-sc)},${bb[1]*(1-sc)}) scale(${sc})`)});
- el.querySelectorAll('.arw').forEach(g=>{const q=eo(p(s,+g.dataset.t0,.4));g.setAttribute('opacity',out*(q>0?1:0));const x0=+g.dataset.x0;g.setAttribute('transform',`translate(${x0*(1-q)},0) scale(${Math.max(q,.001)},1)`)});
+ const last=k==='fs',out=last?1:cl((b-s)/.12);
+ el.querySelectorAll('.pop').forEach(g=>{const q=p(s,+g.dataset.t0,.32),t1=g.dataset.t1?1-p(s,+g.dataset.t1-.2,.2):1;g.setAttribute('opacity',eo(q)*out*t1);let bb=g._c;if(!bb){const r=g.getBBox();bb=g._c=[r.x+r.width/2,r.y+r.height/2]}const sc=.75+.25*back(q),dy=(1-eo(q))*40;g.setAttribute('transform',`translate(${bb[0]*(1-sc)},${bb[1]*(1-sc)+dy}) scale(${sc})`)});
+ el.querySelectorAll('.arw').forEach(g=>{const q=eo(p(s,+g.dataset.t0,.4)),x0=+g.dataset.x0;g.setAttribute('opacity',out*(q>0?1:0));g.setAttribute('transform',`translate(${x0*(1-q)},0) scale(${Math.max(q,.001)},1)`)});
  el.querySelectorAll('.cnt').forEach(e=>{e.textContent=e.dataset.pre+Math.round(+e.dataset.to*eo(p(s,+e.dataset.t0,+e.dataset.d)))+e.dataset.suf});
- {const hk=$('hook');hk.style.opacity=k==='h1'?cl((3.55-s)/.12):''}
- if(k==='secs'){let n=Math.floor((s-5.85)*62),o='';CODE.forEach((L,i)=>{let x='';L.forEach((t,j)=>{const u=t.slice(0,Math.max(0,n)).replace(/ /g,'\u00a0');n-=t.length;x+=`<tspan fill="${j===1?Y:'#fff'}">${u}</tspan>`});o+=`<text x="250" y="${272+i*50}" font-family="monospace" font-weight="700" font-size="40" paint-order="stroke" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round">${x}</text>`});$('cd').innerHTML=o}
  const ez=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
- if(k==='proc'){const q=ez((s-21.0)/.8);$('chip').setAttribute('transform',`translate(${345+390*q},${388-70*Math.sin(Math.PI*q)})`)}
- if(k==='moved'){const q=ez((s-29.3)/.75);$('pin').setAttribute('transform',`translate(${330+420*q},${330-100*Math.sin(Math.PI*q)})`)}
- if(k==='x19'){const q=eo(p(s,39.95,1.1)),H=22+(418-22)*q;const e=$('b19');e.setAttribute('height',H);e.setAttribute('y',690-H)}
- if(k==='gap'){const e=$('gl');if(s>=50.45){e.setAttribute('stroke',G);e.setAttribute('stroke-dasharray','none')}else{e.setAttribute('stroke',R);e.setAttribute('stroke-dasharray','6 20')}}
- if(k==='go'){const q=ez((s-54.6)/1.2);const x=200+(840-200)*q,y=(1-q)*(1-q)*440+2*q*(1-q)*330+q*q*410;$('fd').setAttribute('transform',`translate(${x},${y})`)}
- if(k==='eq')$('kb').setAttribute('width',288*eo(p(s,69.2,.9)));
- if(k==='cta'){const q=eo(p(s,84.75,.3));$('cbar').style.opacity=q*out;$('cbar').style.transform=`scale(${.85+.15*back(p(s,84.75,.32))})`;$('cmt').textContent='FD'.slice(0,Math.floor(cl((s-85.0)/.35)*2));$('cur').style.opacity=(Math.floor(s*3)%2)?1:0}
+ if(k==='secs'){let n=Math.floor((s-5.85)*70),o='';CODE.forEach((L,i)=>{let x='';L.forEach((t,j)=>{const u=t.slice(0,Math.max(0,n)).replace(/ /g,'\u00a0');n-=t.length;x+=`<tspan fill="${j===1?Y:W}">${u}</tspan>`});o+=`<text x="110" y="${90+i*92}" font-family="monospace" font-weight="700" font-size="62" paint-order="stroke" stroke="#0d0d0d" stroke-width="15" stroke-linejoin="round">${x}</text>`});$('cd').innerHTML=o}
+ if(k==='over'){const q=eo(p(s,19.3,.12));$('ov1').setAttribute('opacity',1-q);$('ov2').setAttribute('opacity',eo(p(s,19.36,.2))*out)}
+ if(k==='proc'){const q=ez((s-20.95)/.8);$('chip').setAttribute('transform',`translate(${300+330*q},${90-40*Math.sin(Math.PI*q)})`)}
+ if(k==='moved'){const q=ez((s-29.3)/.75);$('pin').setAttribute('transform',`translate(${230+500*q},${175-125*Math.sin(Math.PI*q)})`)}
+ if(k==='trend'){const q=eo(p(s,36.0,1.4))*100;['fl0','fl'].forEach(i=>$(i).setAttribute('stroke-dasharray',`${q} 100`))}
+ if(k==='x19'){const q=eo(p(s,39.95,1.1)),H=18+(18*19-18)*q;const e=$('b19');e.setAttribute('height',H);e.setAttribute('y',370-H)}
+ if(k==='gap'){const q=eo(p(s,50.45,.25));$('gl').setAttribute('opacity',1-q);$('gl2').setAttribute('opacity',q*out)}
+ if(k==='go'){const q=ez((s-54.6)/1.1);const x=160+(690-160)*q,y=(1-q)*(1-q)*140+2*q*(1-q)*(-30)+q*q*150;$('fd').setAttribute('transform',`translate(${x},${y})`);const g=$('gear');g.style.transformBox='fill-box';g.style.transformOrigin='center';g.style.transform=`rotate(${(s-56.6)*120}deg)`}
+ if(k==='eq')$('kb').setAttribute('width',212*eo(p(s,69.2,.9)));
+ if(k==='cta'){const q=eo(p(s,84.75,.2));$('ct1').setAttribute('opacity',1-q);$('ct2').setAttribute('opacity',q*out);$('cmt').textContent='FDE'.slice(0,Math.floor(cl((s-84.95)/.5)*3))+((Math.floor(s*3)%2)?'|':'')}
+ if(k==='fs'){const q=eo(p(s,90.2,.25));$('f1').setAttribute('opacity',1-q);$('f2').setAttribute('opacity',q);const f=Math.max(0,s-91.1);$('pl').setAttribute('transform',`translate(${f*420},${-f*120})`)}
 }
 window.setCaps=()=>{};
 window.frame=t=>{const s=src(t),c=cue(s);

@@ -1,7 +1,7 @@
 # overlay frames (30 fps, transparent PNG): python3 ovr.py <k> <m>
 import sys,os
 from playwright.sync_api import sync_playwright
-k,m=int(sys.argv[1]),int(sys.argv[2]); N=2489; D=os.getcwd(); os.makedirs('ovT',exist_ok=True)
+k,m=int(sys.argv[1]),int(sys.argv[2]); N=2505; D=os.getcwd(); os.makedirs('ovT',exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1080,'height':1920}); pg.on('pageerror',lambda x:print('ERR',x,flush=True))
     pg.goto(f'file://{D}/overlay.html?pass=T'); pg.evaluate('document.fonts.ready')
